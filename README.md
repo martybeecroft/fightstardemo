@@ -31,3 +31,7 @@ Open either page and use the toolbar at the bottom: **Test**, **Edit** (click te
 - Sample data throughout. Seven of the ten fighters are placeholders.
 - Terms and Privacy are drafts for legal review.
 - No login: anyone with the link can edit and comment. Turn on Netlify password protection before sharing widely.
+
+## Deploys
+
+Both Netlify projects are linked to this repo. Every push to `main` redeploys `site/` to fsc-fighter-mind and `brief/` to fsc-fighter-mind-brief.
