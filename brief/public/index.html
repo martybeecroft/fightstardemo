@@ -174,7 +174,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Attempts</td>
-<td>30 per technique per user; each upload replaces and deletes the old clip; best score kept</td>
+<td>5 uploads per technique per user (50 max per season); every clip is kept so users can rewatch old attempts and ask the Mind about each one; best score counts</td>
 </tr>
 <tr>
 <td>Clip limits</td>
@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>My 10 moves</td>
-<td>One slot per technique with score, attempts used (x/30), challenge flags</td>
+<td>One tile per technique with best score, uploads used (x/5), challenge flags</td>
 </tr>
 <tr>
 <td>Top 10 to beat</td>
@@ -233,7 +233,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Upload</td>
-<td>60s and 100MB checks, attempt counter, replaces old clip, processing steps</td>
+<td>60s and 100MB checks, upload counter (x/5), processing steps; earlier clips stay saved</td>
 </tr>
 <tr>
 <td>Session</td>
@@ -389,7 +389,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>Decided 3 Dec 2026</td>
 </tr>
 <tr>
-<td>10 techniques, 30 attempts each, 60s and 100MB limits</td>
+<td>10 techniques, 5 uploads each (50 total), 60s and 100MB limits</td>
 <td><span class="pill ok">Decided</span></td>
 <td>Decided 3 Dec 2026</td>
 </tr>
@@ -495,10 +495,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <ul>
 <li>Fighter cards: blue-to-cyan gradient-map photos, scan lines, division in outline letters, auto-scrolling carousel with pause.</li>
 <li>Places-left bar and invite counter: red-edged, "Only X left", progress bar, days-left chip.</li>
-<li>Move tiles (10 slots): score, attempts x/30, Perfect 10 gold state, challenge flag, empty slot with benchmark.</li>
-<li>Session view: analysis overlay with corner brackets and timed callouts, key-moments timeline, score card with five bars, Mind chat with suggested questions.</li>
+<li>Move tiles (10 slots): best score, uploads x/5, Perfect 10 gold state, challenge flag, empty slot with benchmark.</li>
+<li>Session view: analysis overlay with corner brackets and timed callouts; a row of 5 upload slots under the video (thumbnail, score, BEST badge, next empty slot opens the uploader); tapping a slot replays that clip and switches the score card and Mind chat to it, with each clip keeping its own chat; key-moments timeline; score card with five bars; suggested questions including 'Compare with my best'.</li>
 <li>Top 10 list and technique player with breakdown and Mind chat.</li>
-<li>Upload sheet: four rule tiles (60s, 100MB, 30 attempts, 1 clip kept), drop zone, four-step processing state.</li>
+<li>Upload sheet: four rule tiles (60s, 100MB, 5 uploads per move, 50 per season), drop zone, four-step processing state.</li>
 <li>Sign-up modal with Apple, Google and email, 18+ and Terms checkboxes, waitlist state.</li>
 <li>Empty, error, full and sold-out states for every capped item.</li>
 </ul>
@@ -536,7 +536,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Attempt</td>
-<td>id, user, technique, attempt number 1 to 30, clip URL, duration, size, status, score, five sub-scores, key moments, created</td>
+<td>id, user, technique, attempt number 1 to 5, clip URL, duration, size, status, score, five sub-scores, key moments, created</td>
 </tr>
 <tr>
 <td>Best score</td>
@@ -572,7 +572,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <ol>
 <li>Sign-ups stop at 5,000; later sign-ups join the waitlist. Use an atomic counter so two people cannot take the last place.</li>
 <li>Mate invites stop at 5,000 across all users, again with an atomic counter.</li>
-<li>Each user has at most 30 attempts per technique; the 31st upload is refused.</li>
+<li>Each user has at most 5 uploads per technique (50 in total); the 6th upload on a technique is refused. All 5 clips are kept and can be replayed.</li>
 <li>A new upload deletes the previous clip for that technique once the new one is stored; the best score is kept.</li>
 <li>Clips over 60 seconds or 100MB are refused server-side as well as in the app.</li>
 <li>No uploads, scores or entries after 23:59 UK time on 28 February 2027.</li>
@@ -629,7 +629,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Attempts</td>
-<td>Attempt 30 accepted; attempt 31 refused; counter shows x/30 everywhere</td>
+<td>Upload 5 accepted; upload 6 refused; counter shows x/5 everywhere; all earlier clips replay and keep their own Mind chat</td>
 </tr>
 <tr>
 <td>Replace</td>
@@ -758,12 +758,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>Clips must be 60 seconds or shorter, 100MB or smaller, MP4 or MOV. Trim it or film at 1080p.</td>
 </tr>
 <tr>
-<td>I've used all 30 attempts. Can I have more?</td>
-<td>No. Each technique allows 30 attempts per season; your best score stands.</td>
+<td>I've used all 5 uploads on a technique. Can I have more?</td>
+<td>No. Each technique allows 5 uploads per season (50 in total); your best score stands and all 5 clips stay in your account to rewatch.</td>
 </tr>
 <tr>
 <td>Where did my old clip go?</td>
-<td>Each new upload replaces and deletes your previous clip for that technique. Your best score is kept.</td>
+<td>Every clip you upload is kept for the season (up to 5 per technique). Tap any of them in your session to rewatch it and ask the Mind about it. Your best score counts.</td>
 </tr>
 <tr>
 <td>My score seems wrong.</td>

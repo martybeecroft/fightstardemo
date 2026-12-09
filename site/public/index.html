@@ -512,7 +512,7 @@ a.lgl{color:var(--cyan)}
 .dm-opp{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--fl);border-radius:999px;padding:5px 14px 5px 5px;font-size:14px}
 .dm-opp img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 15%}
 .dm-opp small{display:block;color:var(--fs);font-size:12px}
-.dm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.dm-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
 .dm-stats div{background:var(--card);border:1px solid var(--fl);border-radius:14px;padding:12px 14px}
 .dm-stats b{display:block;font:900 italic 30px/1 "Barlow Condensed",sans-serif}
 .dm-stats b small{font-size:16px;color:var(--fs)}
@@ -607,6 +607,21 @@ a.lgl{color:var(--cyan)}
 .met .t i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:7px}
 .met .t i.lo{background:linear-gradient(90deg,#ff5e57,#ff9f43)}
 .met b{text-align:right;font-variant-numeric:tabular-nums}
+.slotsw{margin-top:12px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.slot{position:relative;border:1px solid var(--fl);border-radius:12px;overflow:hidden;background:var(--card);aspect-ratio:16/11;cursor:pointer;padding:0;color:var(--w);font:inherit;text-align:left}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .2s}
+.slot:hover img,.slot.on img{opacity:.95}
+.slot .sl{position:absolute;left:6px;top:5px;font-size:11px;font-weight:700;background:rgba(10,12,18,.75);padding:1px 6px;border-radius:5px}
+.slot .sv{position:absolute;right:6px;bottom:5px;font-weight:800;font-size:16px;text-shadow:0 1px 4px #000}
+.slot .bst{position:absolute;left:6px;bottom:6px;background:var(--gold);color:#1f1600;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;letter-spacing:.04em}
+.slot.on{box-shadow:0 0 0 2px var(--cyan);border-color:var(--cyan)}
+.slot.on::after{content:"▶ WATCHING";position:absolute;right:6px;top:5px;font-size:9px;font-weight:800;color:var(--cyan);letter-spacing:.06em;text-shadow:0 1px 3px #000}
+.slot.empty{border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--fs);font-size:12px;gap:2px;cursor:default}
+.slot.empty b{font-size:20px;line-height:1}
+.slot.next{border-color:var(--cyan);color:var(--cyan);cursor:pointer}
+.slot.next:hover{background:rgba(65,200,255,.08)}
+@media(max-width:560px){.slots{gap:5px}.slot .sv{font-size:13px}.slot.on::after{display:none}.slot .sl{font-size:10px}}
 .chat{background:var(--card);border:1px solid var(--fl);border-radius:18px;display:flex;flex-direction:column;max-height:430px}
 .chat header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--fl)}
 .chat header img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 15%;box-shadow:0 0 0 2px var(--cyan)}
@@ -1024,7 +1039,7 @@ a.lgl{color:var(--cyan)}
     <!-- moves -->
     <section class="dm-panel on" id="dm-moves">
       <div class="dm-head">
-        <div><h2 class="h h2">Your 10 moves</h2><p>One clip per move, scored out of 10, so the top possible total is 100. You get 30 attempts at each move: every new upload replaces your old clip and only your best score counts.</p></div>
+        <div><h2 class="h h2">Your 10 moves</h2><p>Each move is scored out of 10, so the top possible total is 100. You get 5 uploads per move (50 in total). Every clip is saved, so you can rewatch old attempts and ask the Mind about each one. Only your best score counts.</p></div>
         <button class="btn bl sm" type="button" id="dm-upnext">Upload next move</button>
       </div>
       <div class="dm-dash">
@@ -1039,7 +1054,7 @@ a.lgl{color:var(--cyan)}
 
     <!-- top 15 -->
     <section class="dm-panel" id="dm-top">
-      <div class="s1band"><span class="s1">Season one</span><div><h2 class="h h2">The Top 10 techniques you're trying to beat</h2><p>Each one comes from a Fightstar fighter and sets the benchmark score. You get 30 attempts at each technique; each new upload replaces your old clip and only your best score counts. Season one closes on 28 February 2027.</p></div></div>
+      <div class="s1band"><span class="s1">Season one</span><div><h2 class="h h2">The Top 10 techniques you're trying to beat</h2><p>Each one comes from a Fightstar fighter and sets the benchmark score. You get 5 uploads per technique (50 in total), all saved so you can rewatch them, and only your best score counts. Season one closes on 28 February 2027.</p></div></div>
       <div class="tpg">
         <div class="tp-list" id="tp-list"></div>
         <div class="tp-view" id="tp-view">
@@ -1068,7 +1083,11 @@ a.lgl{color:var(--cyan)}
         <div>
           <div class="player">
             <video id="ss-vid" muted loop playsinline autoplay></video>
-            <div class="hud"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span><span class="lab">FSC FIGHTER MIND · ANALYSED</span><span class="scan"></span><div id="ss-tags"></div></div>
+            <div class="hud"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span><span class="lab" id="ss-lab">FSC FIGHTER MIND · ANALYSED</span><span class="scan"></span><div id="ss-tags"></div></div>
+          </div>
+          <div class="slotsw">
+            <div class="mvnav"><b style="font-size:14px">Your uploads on this move</b><span style="font-size:12px;color:var(--fs)" id="ss-used">3 of 5 used · tap one to watch it</span></div>
+            <div class="slots" id="ss-slots"></div>
           </div>
           <div class="tline">
             <div class="mvnav"><b style="font-size:14px">Key moments</b><span style="font-size:12px;color:var(--fs)">Tap a moment to jump to it</span></div>
@@ -1085,7 +1104,7 @@ a.lgl{color:var(--cyan)}
         <div class="res">
           <div class="scard" id="ss-card"></div>
           <div class="chat">
-            <header><span class="fscav">FSC</span><div><b>FSC Fighter Mind</b><small>Built from 10 Fightstar fighters · powered by Minds</small></div></header>
+            <header><span class="fscav">FSC</span><div><b>FSC Fighter Mind</b><small id="ss-about">Built from 10 Fightstar fighters · powered by Minds</small></div></header>
             <div class="msgs" id="ss-msgs" aria-live="polite"></div>
             <div class="chips" id="ss-chips"></div>
             <form class="ask" id="ss-ask"><input id="ss-q" placeholder="Ask the FSC Fighter Mind about this clip" aria-label="Ask the FSC Fighter Mind"><button class="btn cy xs" type="submit">Send</button></form>
@@ -1120,7 +1139,7 @@ a.lgl{color:var(--cyan)}
       <div id="up-form">
         <label style="display:grid;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:var(--fs)">Move<select id="up-move" style="background:#0b0e15;border-color:var(--fl);color:var(--ink)"></select></label>
         <p id="up-note" style="font-size:13px;color:var(--fs);margin-top:8px"></p>
-        <div class="rules r4"><div><b>60s</b>max length</div><div><b>100MB</b>max size</div><div><b>30</b>attempts per move</div><div><b>1</b>clip kept per move</div></div>
+        <div class="rules r4"><div><b>60s</b>max length</div><div><b>100MB</b>max size</div><div><b>5</b>uploads per move</div><div><b>50</b>videos max per season</div></div>
         <label class="drop" id="up-drop" for="up-file"><b>Drop your training clip here</b><span>or tap to choose a video · MP4 or MOV · up to 60 seconds and 100MB</span><input type="file" id="up-file" accept="video/*" hidden></label>
         <p class="err" id="up-err" role="alert"></p>
         <div class="acts" style="justify-content:space-between"><button class="btn gh sm" type="button" id="up-sample">Use a sample clip</button><span style="font-size:12px;color:var(--fs);align-self:center">Demo: clips stay in your browser · <a href="#terms" class="lgl">Upload rules</a> · <a href="#privacy" class="lgl">Privacy</a></span></div>
@@ -1171,7 +1190,7 @@ a.lgl{color:var(--cyan)}
         <ul>
           <li>Clips must be 60 seconds or shorter and no larger than 100MB, in MP4 or MOV format.</li>
           <li>You can store one clip per technique: 10 clips at most at any time.</li>
-          <li>You get 30 attempts per technique per season. Each new upload replaces and permanently deletes your previous clip for that technique. Your best score is kept.</li>
+          <li>You can upload up to 5 clips per technique per season, 50 in total. All of your clips are kept in your account for the season so you can rewatch them and ask the FSC Fighter Mind about each one. Your best score on each technique counts. You can delete any clip at any time.</li>
           <li>Only upload clips of yourself. Do not upload clips showing other people unless they have agreed to it, and never anyone under 18.</li>
           <li>Clips must not contain nudity, violence against others, hateful content, or anything illegal.</li>
         </ul>
@@ -1543,9 +1562,19 @@ const M=[
 const D={cur:'round',tab:'moves',done:[],lbmode:'all',lbmove:'round',mate:0,
  inc:[{who:'Ade O.',mv:'teep',to:9.1,st:'open'},{who:'Callum R.',mv:'round',to:9.0,st:'open'}],
  out:[{who:'Jordan K.',mv:'jab',to:8.9,st:'waiting'},{who:'Tyrese M.',mv:'dleg',to:9.1,st:'won'}],posted:{shadow:true}};
-const LIM={mb:100,sec:60,tries:30};
-M.forEach((m,i)=>{m.orig=m.s;m.vid=m.s!=null?CLIP[m.clip]:null;m.tries=m.s==null?0:[4,7,3,12,0,0,9,5,2,0][i]||3});
-const left=m=>LIM.tries-m.tries;
+const LIM={mb:100,sec:60,tries:5};
+/* every upload is kept: up to 5 per move, 50 per user */
+const rh=s=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
+const AGO=['just now','yesterday','3 days ago','5 days ago','1 week ago'];
+M.forEach((m,i)=>{m.orig=m.s;m.att=[];
+ const n=m.s==null?0:[3,5,2,5,0,0,4,3,2,0][i]||2;
+ for(let k=0;k<n;k++){let sc=k===n-1?m.s:Math.max(5.6,+(m.s-(n-1-k)*0.45-rh(i*13+k)*0.3).toFixed(1));
+  m.att.push({s:sc,vid:CLIP[m.clip],th:TH[m.clip],ago:k===n-1?(m.ago||'today'):AGO[Math.min(4,n-k)],m:m.m.map((v,j)=>Math.min(10,Math.max(5.5,+(v+(sc-m.s)+(rh(i*7+k*3+j)-.5)*.4).toFixed(1)))),chat:[]})}
+ if(i===3&&n===5){const a=m.att;a[4].s=8.3;a[3].s=m.s;a[4].m=a[4].m.map(v=>Math.max(5.5,+(v-.4).toFixed(1)))}
+ m.sel=Math.max(0,m.att.length-1);m.tries=m.att.length;m.vid=m.att.length?m.att[m.sel].vid:null});
+const left=m=>LIM.tries-m.att.length;
+const bestIx=m=>m.att.reduce((b,a,k)=>a.s>m.att[b].s?k:b,0);
+const curA=()=>{const m=mv(D.cur);return m&&m.att[m.sel]};
 const used=()=>M.filter(m=>m.s!=null),total=()=>+used().reduce((a,m)=>a+m.s,0).toFixed(1);
 const p10s=()=>M.filter(m=>m.s>=10).length,wins=()=>D.out.filter(c=>c.st==='won').length+D.inc.filter(c=>c.st==='won').length;
 const entries=()=>p10s()+wins();
@@ -1568,14 +1597,14 @@ addEventListener('hashchange',show);
 addEventListener('load',()=>{if(location.hash==='#demo'){scrollTo(0,0);setTimeout(()=>scrollTo(0,0),50)}});
 const setTab=t=>{D.tab=t;$$('#dm-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('.dm-panel').forEach(p=>p.classList.toggle('on',p.id==='dm-'+t));
  if(t==='session')drawSess();else $('#ss-vid').pause();if(t==='top')drawTop15();else $('#tp-vid').pause();if(t==='lb')drawLB();if(t==='mates')drawMates();
- const top=$('#dm-moves').parentElement.getBoundingClientRect().top+scrollY-(innerWidth<760?190:140);if(scrollY>top||t==='session')scrollTo({top})};
+ const hd=document.querySelector('header.top'),off=(getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0)+document.querySelector('#demo .sub').offsetHeight+10;const top=$('#dm-moves').parentElement.getBoundingClientRect().top+scrollY-off;if(scrollY>top||t==='session'||innerWidth<=760)scrollTo({top})};
 $('#dm-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 
 /* header */
 const drawTop=()=>{const u=used().length;
- $('#dm-stats').innerHTML=`<div><b>${u}<small>/10</small></b><span>Video slots used</span></div><div><b>${total()}<small>/100</small></b><span>Season total</span></div><div><b>${Math.max(...used().map(m=>m.s),0).toFixed(1)}</b><span>Best score</span></div><div><b>#${rank()}</b><span>Overall rank</span></div><div class="g"><b>${entries()}</b><span>Backstage entries</span></div>`;
+ $('#dm-stats').innerHTML=`<div><b>${u}<small>/10</small></b><span>Moves tried</span></div><div><b>${M.reduce((t,x)=>t+x.att.length,0)}<small>/50</small></b><span>Uploads used</span></div><div><b>${total()}<small>/100</small></b><span>Season total</span></div><div><b>${Math.max(...used().map(m=>m.s),0).toFixed(1)}</b><span>Best score</span></div><div><b>#${rank()}</b><span>Overall rank</span></div><div class="g"><b>${entries()}</b><span>Backstage entries</span></div>`;
  $('#dm-segs').innerHTML=M.map(m=>`<i class="${m.s!=null?'on':''} ${m.s>=10?'p10':''}" title="${esc(m.n)}"></i>`).join('');
- $('#dm-segl').textContent=u<10?`${10-u} of 10 slots left`:'All 10 slots used: re-upload any move to beat your score';
+ $('#dm-segl').textContent=u<10?`${10-u} of 10 moves still to try · ${50-M.reduce((t,x)=>t+x.att.length,0)} of 50 uploads left`:`All 10 moves tried · ${50-M.reduce((t,x)=>t+x.att.length,0)} of 50 uploads left to beat your scores`;
  $('#dm-ent').textContent=entries()};
 const board=()=>{const rows=MN.map((n,j)=>{const d=Math.max(3,10-Math.floor(j/4)-(r(j)<.5?1:0));return{n,t:+Math.min(d*9.6,(95-j*2.3-r(j+9)*1.4)).toFixed(1),d}});rows.push({n:'Sam Carter (you)',t:total(),d:used().length,me:1});return rows.sort((a,b)=>b.t-a.t)};
 const rank=()=>board().findIndex(x=>x.me)+1;
@@ -1601,30 +1630,49 @@ $('#dm-upnext').addEventListener('click',()=>{const n=M.find(m=>m.s==null);openU
 const vid=$('#ss-vid');
 $('#ss-pick').innerHTML=M.map((m,i)=>`<option value="${m.id}">${String(i+1).padStart(2,'0')} · ${esc(m.n)}${m.s==null?' (empty)':''}</option>`).join('');
 const drawSess=()=>{let m=mv(D.cur);if(m.s==null){const f=used().slice(-1)[0];if(f){D.cur=f.id;m=f}}
- const i=ix(m.id);$('#ss-pick').innerHTML=M.map((x,j)=>`<option value="${x.id}" ${x.s==null?'disabled':''}>${String(j+1).padStart(2,'0')} · ${esc(x.n)}${x.s==null?' (empty)':''}</option>`).join('');$('#ss-pick').value=m.id;
- $('#ss-title').textContent=m.n;$('#ss-sub').textContent=`Move ${i+1} of 10 · ${m.c} · uploaded ${m.ago||'today'} · attempt ${m.tries} of ${LIM.tries}`;$('#ss-re').textContent=left(m)>0?`Re-upload (${left(m)} attempts left)`:'No attempts left';$('#ss-re').disabled=left(m)<=0;
- if(vid.getAttribute('src')!==m.vid){vid.src=m.vid;vid.play().catch(()=>{})}
+ const i=ix(m.id);$('#ss-pick').innerHTML=M.map((x,j)=>`<option value="${x.id}" ${x.s==null?'disabled':''}>${String(j+1).padStart(2,'0')} · ${esc(x.n)}${x.s==null?' (empty)':' · '+x.att.length+'/5'}</option>`).join('');$('#ss-pick').value=m.id;
+ if(m.sel==null||m.sel>=m.att.length)m.sel=m.att.length-1;
+ const a=m.att[m.sel],b=bestIx(m),isBest=m.sel===b;
+ $('#ss-title').textContent=m.n;$('#ss-sub').textContent=`Move ${i+1} of 10 · ${m.c} · watching upload ${m.sel+1} of ${LIM.tries} · ${a.ago}`;
+ $('#ss-re').textContent=left(m)>0?`Upload attempt ${m.att.length+1} of ${LIM.tries}`:`All ${LIM.tries} uploads used`;$('#ss-re').disabled=left(m)<=0;
+ $('#ss-lab').textContent=`ANALYSED · UPLOAD ${m.sel+1}/${LIM.tries}`;
+ $('#ss-used').textContent=`${m.att.length} of ${LIM.tries} used · tap one to watch it and ask the Mind about it`;
+ $('#ss-slots').innerHTML=Array.from({length:LIM.tries},(_,k)=>{const x=m.att[k];
+  if(x)return `<button type="button" class="slot${k===m.sel?' on':''}" data-slot="${k}" aria-label="Upload ${k+1}, scored ${x.s.toFixed(1)}${k===b?', your best':''}"><img src="${x.th}" alt=""><span class="sl">${k+1}</span>${k===b?'<span class="bst">BEST</span>':''}<span class="sv">${x.s.toFixed(1)}</span></button>`;
+  if(k===m.att.length)return `<button type="button" class="slot empty next" data-newup="${m.id}" aria-label="Upload attempt ${k+1}"><b>+</b>Upload ${k+1}</button>`;
+  return `<div class="slot empty" aria-hidden="true"><b>${k+1}</b>empty</div>`}).join('');
+ if(vid.getAttribute('src')!==a.vid){vid.src=a.vid;vid.play().catch(()=>{})}
  $('#ss-tags').innerHTML=m.tags.map((t,j)=>`<span class="tag ${t[2]?'':'bad'}" data-t="${t[0]}" style="left:${t[3]};top:${t[4]}">${esc(t[1])}</span>`).join('');
  const dur=vid.duration&&isFinite(vid.duration)?vid.duration:4.6;
  $('#ss-bar').innerHTML='<span class="pr" id="ss-pr"></span>'+m.marks.map(k=>`<button type="button" class="${k[2]?'':'bad'}" style="left:${Math.min(96,k[0]/dur*100)}%" data-seek="${k[0]}" aria-label="${esc(k[1])}" title="${esc(k[1])}"></button>`).join('');
  $('#ss-leg').innerHTML=m.marks.map(k=>`<button type="button" class="${k[2]?'':'bad'}" data-seek="${k[0]}">${k[2]?'✓':'✗'} ${esc(k[1])}</button>`).join('');
- const sc=m.last!=null?m.last:m.s;const p10=sc>=10;const prev=m.prevS;
+ const sc=a.s,p10=sc>=10,prev=m.sel>0?m.att[m.sel-1].s:null;
  $('#ss-card').className='scard'+(p10?' p10':'');
- $('#ss-card').innerHTML=`<div class="big">${sc.toFixed(1)}<small>/10</small></div><div class="meta2"><span class="stars">${stars(sc)}</span><span>${p10?'<b style="color:var(--gold)">Perfect 10 · +1 backstage entry</b>':`Benchmark ${m.bm.toFixed(1)} · ${esc(m.fn)}`}</span>${prev!=null?`<span>${sc>=prev?'+':''}${(sc-prev).toFixed(1)} on your last upload${sc<m.s?' · best '+m.s.toFixed(1)+' kept':''}</span>`:''}<span>Rank on this move: #${moveRank(m.id)}</span></div><div class="mets">${MET.map((n,j)=>`<div class="met"><span>${n}</span><span class="t"><i class="${m.m[j]<7.5?'lo':''}" style="width:${m.m[j]*10}%"></i></span><b>${m.m[j].toFixed(1)}</b></div>`).join('')}</div>`;
- $('#ss-msgs').innerHTML='';say('m',m.fb,0);
- $('#ss-chips').innerHTML=['How do I fix it?','Give me a drill',`How does ${first(m)} do it?`,'What do I need for #1?'].map((q,j)=>`<button type="button" data-q="${j}">${q}</button>`).join('');
+ $('#ss-card').innerHTML=`<div class="big">${sc.toFixed(1)}<small>/10</small></div><div class="meta2"><span class="stars">${stars(sc)}</span><span>${p10?'<b style="color:var(--gold)">Perfect 10 · +1 backstage entry</b>':`Benchmark ${m.bm.toFixed(1)} · ${esc(m.fn)}`}</span><span>${isBest?'<b style="color:var(--gold)">Your best on this move · this score counts</b>':`Upload ${m.sel+1} · your best is ${m.s.toFixed(1)} (upload ${b+1})`}</span>${prev!=null?`<span>${sc>=prev?'+':''}${(sc-prev).toFixed(1)} on upload ${m.sel}</span>`:''}<span>Rank on this move: #${moveRank(m.id)}</span></div><div class="mets">${MET.map((n,j)=>`<div class="met"><span>${n}</span><span class="t"><i class="${a.m[j]<7.5?'lo':''}" style="width:${a.m[j]*10}%"></i></span><b>${a.m[j].toFixed(1)}</b></div>`).join('')}</div>`;
+ $('#ss-about').textContent=`Talking about upload ${m.sel+1} of ${LIM.tries} · scored ${sc.toFixed(1)}`;
+ $('#ss-q').placeholder=`Ask the FSC Fighter Mind about upload ${m.sel+1}`;
+ if(!a.chat.length)a.chat.push(['m',intro(m,m.sel)]);
+ $('#ss-msgs').innerHTML='';a.chat.forEach(([w,t])=>{const d=document.createElement('div');d.className='msg '+w;d.textContent=t;$('#ss-msgs').appendChild(d)});$('#ss-msgs').scrollTop=1e6;
+ $('#ss-chips').innerHTML=['How do I fix it?','Give me a drill',`How does ${first(m)} do it?`,isBest?'What do I need for #1?':'Compare with my best'].map((q,j)=>`<button type="button" data-q="${j}">${q}</button>`).join('');
  $('#ss-p10').disabled=!p10;$('#ss-p10').textContent=p10?(D.posted[m.id]?'Posted to #Perfect10s ✓':'Post to #Perfect10s'):'Post to #Perfect10s (10/10 only)';
  $('#ss-mp').classList.remove('on');
 };
-const say=(who,t,delay=700)=>{const box=$('#ss-msgs');
+const weakest=a=>{let k=0;a.m.forEach((v,j)=>{if(v<a.m[k])k=j});return k};
+const intro=(m,k)=>{const a=m.att[k],b=bestIx(m);if(k===m.att.length-1&&k===b)return m.fb;
+ if(k===b)return `Upload ${k+1} is still your best at ${a.s.toFixed(1)}. Rewatch it: this is the version to copy. ${m.fix}`;
+ const w=MET[weakest(a)];return `Upload ${k+1} scored ${a.s.toFixed(1)}, ${(m.s-a.s).toFixed(1)} under your best. The biggest gap is ${w.toLowerCase()} (${a.m[weakest(a)].toFixed(1)}). ${m.fix}`};
+$('#ss-slots').addEventListener('click',e=>{const n=e.target.closest('[data-newup]');if(n){openUp(n.dataset.newup);return}
+ const b=e.target.closest('[data-slot]');if(!b)return;const m=mv(D.cur);m.sel=+b.dataset.slot;drawSess();vid.currentTime=0;vid.play().catch(()=>{})});
+const say=(who,t,delay=700)=>{const box=$('#ss-msgs');const A=curA();if(A)A.chat.push([who,t]);
  if(who==='u'||!delay){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;return}
  const ty=document.createElement('div');ty.className='msg m typing';ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);box.scrollTop=box.scrollHeight;
- setTimeout(()=>{ty.remove();const d=document.createElement('div');d.className='msg m';d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight},delay)};
-const answer=(m,j)=>{if(j===0)return m.fix;if(j===1)return m.drill;if(j===2)return m.k;
+ setTimeout(()=>{ty.remove();if(curA()!==A)return;const d=document.createElement('div');d.className='msg m';d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight},delay)};
+const answer=(m,j)=>{const a=m.att[m.sel],b=bestIx(m);if(j===0)return m.fix;if(j===1)return m.drill;if(j===2)return m.k;
+ if(m.sel!==b){const B=m.att[b];const g=MET.map((n,q)=>[n,B.m[q]-a.m[q]]).sort((x,y)=>y[1]-x[1])[0];return `Upload ${b+1} (${B.s.toFixed(1)}) beats this one (${a.s.toFixed(1)}) mostly on ${g[0].toLowerCase()}: +${g[1].toFixed(1)}. Watch them back to back. ${m.fix}`}
  const top=moveBoard(m.id)[0];return m.s>=top.s?`You're already #1 on this move. Keep it.`:`Top score on this move is ${top.s.toFixed(1)} by ${top.n}. You need ${(top.s-m.s+0.1).toFixed(1)} more. Start with this: ${m.fix}`};
 $('#ss-chips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const m=mv(D.cur);say('u',b.textContent);say('m',answer(m,+b.dataset.q))});
 $('#ss-ask').addEventListener('submit',e=>{e.preventDefault();const q=$('#ss-q').value.trim();if(!q)return;$('#ss-q').value='';const m=mv(D.cur);say('u',q);const l=q.toLowerCase();
- say('m',/drill|practi|train/.test(l)?m.drill:/kenu|how does/.test(l)?m.k:/fix|wrong|better|improve|guard|hand|balance|speed/.test(l)?m.fix:/score|rank|#1|top/.test(l)?answer(m,3):`Good question. On this clip, the main thing is: ${m.fix} Send me another take when you've worked on it.`)});
+ const a=m.att[m.sel];say('m',/drill|practi|train/.test(l)?m.drill:/kenu|how does/.test(l)?m.k:/compare|best|differen|last time|better than/.test(l)?answer(m,3):/fix|wrong|improve|guard|hand|balance|speed/.test(l)?m.fix:/score|rank|#1|top/.test(l)?answer(m,3):`Good question. On upload ${m.sel+1} (${a.s.toFixed(1)}), the main thing is: ${m.fix}${left(m)>0?` You have ${left(m)} upload${left(m)>1?'s':''} left on this move.`:''}`)});
 vid.addEventListener('timeupdate',()=>{const t=vid.currentTime,d=vid.duration||4.6;const pr=$('#ss-pr');if(pr)pr.style.width=(t/d*100)+'%';
  $$('#ss-tags .tag').forEach(g=>{const s=+g.dataset.t;g.classList.toggle('on',t>=s&&t<s+1.6)})});
 vid.addEventListener('loadedmetadata',()=>{if(D.tab==='session'){const m=mv(D.cur),d=vid.duration;$$('#ss-bar button').forEach((b,j)=>{b.style.left=Math.min(96,m.marks[j][0]/d*100)+'%'})}});
@@ -1663,8 +1711,8 @@ $('#dmm-list').addEventListener('click',e=>{const b=e.target.closest('[data-mt]'
 let upId=null,busy=false;
 const sheet=$('#dm-up');
 const openUp=id=>{upId=id;busy=false;$('#up-form').hidden=false;$('#up-prog').hidden=true;$('#up-err').textContent='';
- $('#up-move').innerHTML=M.map((m,i)=>`<option value="${m.id}">${String(i+1).padStart(2,'0')} · ${esc(m.n)}${m.s!=null?' · replaces '+m.s.toFixed(1):' · empty slot'}</option>`).join('');$('#up-move').value=id;note();sheet.classList.add('on');setTimeout(()=>$('#up-move').focus(),30)};
-const note=()=>{const m=mv($('#up-move').value);const c=chalFor(m.id);const out=left(m)<=0;$('#up-note').innerHTML=(out?`<b style="color:#ff8a8a">You've used all ${LIM.tries} attempts on ${esc(m.n.toLowerCase())} this season.</b> Your best score of ${m.s.toFixed(1)} stands.`:`Attempt <b>${m.tries+1} of ${LIM.tries}</b> on this move. `+(m.s!=null?`Your new clip replaces the old one (best score ${m.s.toFixed(1)} is kept).`:`Uses 1 of your ${10-used().length} empty slots.`))+(c&&!out?` Beat ${c.to.toFixed(1)} to win ${esc(c.who)}'s challenge.`:'');
+ $('#up-move').innerHTML=M.map((m,i)=>`<option value="${m.id}">${String(i+1).padStart(2,'0')} · ${esc(m.n)}${m.s!=null?' · '+m.att.length+'/5 used · best '+m.s.toFixed(1):' · empty'}</option>`).join('');$('#up-move').value=id;note();sheet.classList.add('on');setTimeout(()=>$('#up-move').focus(),30)};
+const note=()=>{const m=mv($('#up-move').value);const c=chalFor(m.id);const out=left(m)<=0;$('#up-note').innerHTML=(out?`<b style="color:#ff8a8a">You've used all ${LIM.tries} uploads on ${esc(m.n.toLowerCase())} this season.</b> Your best score of ${m.s.toFixed(1)} counts, and all ${LIM.tries} clips stay in your session to rewatch.`:`Upload <b>${m.att.length+1} of ${LIM.tries}</b> on this move. `+(m.s!=null?`Your earlier clips stay saved, so you can rewatch them and ask the Mind about each one. Your best score (${m.s.toFixed(1)}) counts.`:`Your first try at this move. ${50-M.reduce((t,x)=>t+x.att.length,0)} of your 50 season uploads left.`))+(c&&!out?` Beat ${c.to.toFixed(1)} to win ${esc(c.who)}'s challenge.`:'');
  $('#up-drop').style.display=out?'none':'';$('#up-sample').style.display=out?'none':''};
 $('#up-move').addEventListener('change',e=>{upId=e.target.value;note()});
 const closeUp=()=>{if(busy)return;sheet.classList.remove('on')};
@@ -1688,16 +1736,19 @@ let sampleRun=false;
 const run=(url,th,name,seed)=>{busy=true;$('#up-form').hidden=true;$('#up-prog').hidden=false;$('#up-fn').textContent=name;
  const st=$$('#up-steps div');st.forEach(s=>s.className='');const bar=$('#up-bar');bar.style.width='0%';
  let k=0;const next=()=>{if(k>0)st[k-1].className='ok';if(k<st.length){st[k].className='on';bar.style.width=((k+1)/st.length*100)+'%';k++;setTimeout(next,k===1?900:800)}else finish(url,th,seed)};next()};
-const finish=(url,th,seed)=>{const m=mv(upId);const prev=m.s;m.tries++;if(m.vid&&m.vid.startsWith('blob:'))URL.revokeObjectURL(m.vid);
+const finish=(url,th,seed)=>{const m=mv(upId);const prev=m.s;
  let s=+(7.3+r(seed%9973+ix(m.id))*2.4).toFixed(1);
  if(m.id==='shadow')s=10.0;
  const cc=chalFor(m.id);if(sampleRun&&cc)s=Math.min(9.9,+(cc.to+0.2).toFixed(1));sampleRun=false;
  if(prev!=null&&s<prev&&r(seed)<.6)s=Math.min(9.9,+(prev+0.2+r(seed+1)*0.4).toFixed(1));
- m.prevS=prev;m.s=Math.max(prev||0,s);m.last=s;m.vid=url;m.th=th||TH[m.clip];m.ago='just now';
- m.m=m.m.map((v,j)=>Math.min(10,Math.max(5.5,+(s+(r(seed+j)-.5)*1.4).toFixed(1))));
+ const mets=m.m.map((v,j)=>Math.min(10,Math.max(5.5,+(s+(r(seed+j)-.5)*1.4).toFixed(1))));
+ m.att.forEach(x=>{if(x.ago==='just now')x.ago='today'});
+ m.att.push({s,vid:url,th:th||TH[m.clip],ago:'just now',m:mets,chat:[]});m.sel=m.att.length-1;m.tries=m.att.length;
+ m.s=Math.max(prev||0,s);m.vid=url;m.th=th||TH[m.clip];m.ago='just now';m.m=mets;
+ if(!(prev!=null&&s<prev))m.fb=s>=10?m.fb:`Upload ${m.att.length} scored ${s.toFixed(1)}${prev!=null?`, ${(s-prev)>=0?'+':''}${(s-prev).toFixed(1)} on your best`:''}. Biggest thing to work on: ${MET[weakest(m.att[m.sel])].toLowerCase()}. ${m.fix}`;
  const c=chalFor(m.id);let msg=`${m.n} scored ${s.toFixed(1)}`;
  if(c){if(s>c.to){c.st='won';msg+=` · you beat ${c.who}'s ${c.to.toFixed(1)}: +1 entry`}else msg+=` · ${c.who}'s ${c.to.toFixed(1)} still stands`}
- if(prev!=null&&s<prev)msg+=` · best ${prev.toFixed(1)} kept`;msg+=` · attempt ${m.tries}/${LIM.tries}, old clip replaced`;
+ if(prev!=null&&s<prev)msg+=` · best ${prev.toFixed(1)} kept`;msg+=` · upload ${m.att.length}/${LIM.tries} saved`;
  busy=false;sheet.classList.remove('on');D.cur=m.id;drawTop();drawGrid();setTab('session');toast(msg);
  if(s>=10){const b=$('#dm-p10');b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1800)}};
 
@@ -1712,7 +1763,7 @@ const drawTop15=()=>{const m=mv(D.top);
  $('#tp-steps').innerHTML=m.stp.map(x=>`<li>${esc(x)}</li>`).join('');
  const me=m.s==null?'You haven\'t uploaded this one yet.':m.s>=m.bm?`Your best ${m.s.toFixed(1)} beats the benchmark.`:`Your best is ${m.s.toFixed(1)}, ${(m.bm-m.s).toFixed(1)} off the benchmark.`;
  $('#tp-me').textContent=me;
- $('#tp-up').textContent=m.s==null?'Upload your attempt':left(m)>0?`Upload again (${left(m)} of ${LIM.tries} left)`:'No attempts left';$('#tp-up').disabled=m.s!=null&&left(m)<=0;
+ $('#tp-up').textContent=m.s==null?'Upload your attempt':left(m)>0?`Upload again (${left(m)} of ${LIM.tries} left)`:`All ${LIM.tries} uploads used`;$('#tp-up').disabled=m.s!=null&&left(m)<=0;
  $('#tp-mine').hidden=m.s==null;
  $('#tp-msgs').innerHTML='';sayT(`This is ${m.fn}'s ${m.n.toLowerCase()}, one of season one's Top 10. Ask me what makes it work.`,0);
  $('#tp-chips').innerHTML=['Why is it so good?','Break it down','Common mistakes','How do I compare?'].map((q,k)=>`<button type="button" data-tq="${k}">${q}</button>`).join('')};
@@ -1779,8 +1830,57 @@ body.rv-comment *{cursor:crosshair!important}
 body.rv-edit .rv-help,body.rv-comment .rv-help{display:block}
 @media print{.rv-bar,.rv-pin,.rv-side,.rv-help{display:none}}
 </style>
+<style id="mobile">
+/* ---------- phone layout ---------- */
+.menu,.sub .tabs{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+#rv-tog{display:none}
+@media(min-width:761px){.rv-bar{flex-wrap:nowrap}}
+@media(max-width:760px){
+ header.top{position:relative}
+ .sub{top:0}
+ .fm-band{scroll-margin-top:80px}
+ .tp-view{scroll-margin-top:130px}
+ .lg-doc h2{scroll-margin-top:20px}
+ .menu a{font-size:17px;padding:9px 10px}
+ input,select,textarea{font-size:16px!important}
+ #dm-session .dm-head .mvnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;width:100%;gap:8px}
+ #dm-session .dm-head .mvnav select{width:100%;min-width:0;padding:0 10px}
+ .slots{gap:6px}
+ .slot .bst{left:auto;right:4px;top:4px;bottom:auto;font-size:9px}
+ .slot .sv{right:5px;bottom:4px}
+ .slotsw .mvnav{display:block}
+ .slotsw .mvnav span{display:block;margin-top:2px}
+ .dm-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dm-stats div:last-child{grid-column:auto!important}
+ .rv-bar{left:auto!important;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));transform:none!important;padding:4px;max-width:none}
+ .rv-bar>*{display:none!important}
+ .rv-bar>#rv-tog{display:inline-flex!important;align-items:center;gap:6px;background:#41C8FF;color:#06101c;font-weight:800}
+ .rv-bar.open{left:12px!important;right:12px;border-radius:18px;padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .rv-bar.open>*:not(.sep):not([hidden]){display:flex!important;align-items:center;justify-content:center;background:#151b28;min-height:44px}
+ .rv-bar.open>#rv-tog{grid-column:1/-1;background:#2a3346;color:#e8ecf4}
+ .rv-bar.open [data-v=demo],.rv-bar.open [data-m=test]{background:#E5283A!important;color:#fff}
+ .rv-bar.open .save{background:#FFC83D!important;color:#1a1300}
+ .rv-bar.open button.on{box-shadow:0 0 0 2px #41C8FF inset}
+ .rv-help{bottom:auto;top:10px}
+ #fighter-mind .sub .wrap{flex-wrap:wrap;padding-block:8px;gap:6px;min-height:0}
+ #fighter-mind .sub .tabs{order:3;flex:1 1 100%}
+ #fighter-mind .sub .acct{flex:1 1 100%;display:flex;gap:8px;margin:0}
+ #fighter-mind .sub .acct>*:not(:empty){flex:1}
+ #fighter-mind .sub .acct .btn{width:100%;justify-content:center}
+ .fm-band{scroll-margin-top:120px}
+ .rv-side{width:100%}
+}
+@media(max-width:400px){
+ .wrap{padding:0 14px}
+ h1,h2,h3,.h{overflow-wrap:anywhere}
+ .dm-stats b{font-size:26px}
+ .slot .sl{font-size:9px;padding:0 4px}
+ .slot .sv{font-size:12px}
+}
+</style>
 <div class="rv-help" id="rv-help"></div>
 <div class="rv-bar" id="rv-bar" role="toolbar" aria-label="Review tools">
+  <button id="rv-tog" type="button" aria-expanded="false">✎ Review</button>
   <button data-v="home" title="Show the homepage">Homepage</button>
   <button data-v="fm" title="Show the Fighter Mind page">Fighter Mind</button>
   <button data-v="demo" title="Show the logged-in demo">Demo</button>
@@ -1918,7 +2018,7 @@ $('#rv-clear').addEventListener('click',()=>{if(!D.comments.length&&!changes().l
 /* save */
 const build=()=>{const cl=document.documentElement.cloneNode(true);
   cl.querySelectorAll('.rv-pin,.rv-pop').forEach(x=>x.remove());
-  cl.querySelectorAll('#pf,#fl,#fd,#lb-body,#mlist,#bars,#clist,#how,#xl,#dm-grid,#dm-stats,#dm-segs,#dm-inc,#dm-latest,#tp-list,#tp-who,#tp-steps,#tp-msgs,#ss-tags,#ss-msgs,#ss-card,#dl-body,#dmm-list,#dmm-body,#dmm-ch,#ss-pick,#dl-move').forEach(x=>{x.innerHTML=''});
+  cl.querySelectorAll('#pf,#fl,#fd,#lb-body,#mlist,#bars,#clist,#how,#xl,#dm-grid,#dm-stats,#dm-segs,#dm-inc,#dm-latest,#tp-list,#tp-who,#tp-steps,#tp-msgs,#ss-tags,#ss-msgs,#ss-card,#ss-slots,#dl-body,#dmm-list,#dmm-body,#dmm-ch,#ss-pick,#dl-move').forEach(x=>{x.innerHTML=''});
   cl.querySelectorAll('video').forEach(v=>v.removeAttribute('src'));
   cl.querySelectorAll('[data-oh]').forEach(x=>{if(x.getAttribute('data-oh').length>4000)x.removeAttribute('data-oh')});
   cl.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
@@ -1991,5 +2091,12 @@ setTimeout(()=>{pins();count()},400);
 }
 </script>
 
+<script>
+(()=>{const bar=document.getElementById('rv-bar'),t=document.getElementById('rv-tog');if(!bar||!t)return;
+ const set=o=>{bar.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.textContent=o?'✕ Close review tools':'✎ Review'};
+ t.addEventListener('click',e=>{e.stopPropagation();set(!bar.classList.contains('open'))});
+ bar.addEventListener('click',e=>{if(innerWidth<=760&&e.target.closest('button')&&e.target.closest('button')!==t)setTimeout(()=>set(false),120)});
+})();
+</script>
 </body>
 </html>
