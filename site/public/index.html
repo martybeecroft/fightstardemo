@@ -771,7 +771,7 @@ a.lgl{color:var(--cyan)}
           <h2 class="h h1" id="promo-h" style="font-size:clamp(44px,6.6vw,88px)">Train against <span class="blue">Fightstar's best</span></h2>
           <p class="lead">Join season one and shoot your training on your phone. The FSC Fighter Mind, one AI built from the techniques of 10 FightStar fighters, scores every rep, tells you what to fix, and puts you on the leaderboard. Beat your mates in season one and win two backstage passes to Fightstar's next event at The O2 in 2027.</p>
           <div class="ctas">
-            <a class="btn bl" href="#fighter-mind">Join FSC Fighter Mind free</a>
+            <a class="btn bl" href="#fighter-mind" data-signin="up">Sign up</a>
             <a class="btn demo" href="#demo">Try the logged-in demo</a>
             <a class="btn gh" href="#fighter-mind" data-jump="lb">See the leaderboard</a>
           </div>
@@ -914,7 +914,7 @@ a.lgl{color:var(--cyan)}
       </div>
       <div class="acct">
         <a class="btn demo sm" href="#demo">Try the demo</a>
-        <span class="so-only"><button class="btn bl sm" type="button" data-signin>Sign in</button></span>
+        <span class="so-only"><button class="btn bl sm" type="button" data-signin="up">Sign up</button></span>
         <div class="si-only" id="acct-in"></div>
       </div>
     </div>
@@ -927,7 +927,7 @@ a.lgl{color:var(--cyan)}
           <p class="eye">FSC Fighter Mind · Season one</p>
           <h1 class="h h1">Train against <span class="blue">Fightstar's best</span></h1>
           <p class="lead">Shoot your training on your phone. The FSC Fighter Mind, built from the techniques of 10 Fightstar fighters, scores every rep out of 10, tells you what to fix, and ranks you against everyone else. Season one: 10 techniques to beat. Free to join.</p>
-          <div class="ctas"><button class="btn bl" type="button" data-signin="up">Create free account</button><a class="btn demo" href="#demo">Try the logged-in demo</a></div>
+          <div class="ctas"><button class="btn bl" type="button" data-signin="up">Sign up</button><a class="btn demo" href="#demo">Try the logged-in demo</a></div>
         </div>
         <div class="si-only">
           <p class="eye">Your corner</p>
@@ -961,7 +961,7 @@ a.lgl{color:var(--cyan)}
 
   <section class="fm-band mates-band" id="ma">
     <div class="wrap">
-      <div class="mhead"><div><p class="eye">Compare your mates</p><h2 class="h h2">Beat your mates. <span class="blue">Then call them out.</span></h2></div><p class="si-only mock">Your mates</p><p class="so-only mock">Sample scores · sign in to see yours</p></div>
+      <div class="mhead"><div><p class="eye">Compare your mates</p><h2 class="h h2">Beat your mates. <span class="blue">Then call them out.</span></h2></div><p class="si-only mock">Your mates</p><p class="so-only mock">Sample scores · sign up to see yours</p></div>
       <div class="mc">
         <div class="mtop">
           <div class="mlist" id="mlist"></div>
@@ -1020,7 +1020,7 @@ a.lgl{color:var(--cyan)}
           <div class="entries">
             <div class="si-only"><strong id="c-ent">3</strong></div>
             <div><b class="si-only">Your entries so far</b><b class="so-only">How to enter</b><br><small style="color:var(--fs)">Every 10/10 you score = 1 entry.</small></div>
-            <button class="btn cy sm so-only" type="button" data-signin="up" style="margin-left:auto">Join to enter</button>
+            <button class="btn cy sm so-only" type="button" data-signin="up" style="margin-left:auto">Sign up</button>
           </div>
           <p class="capline" data-cap="ends" style="margin-top:10px"></p><p class="mock" style="margin-top:4px">Event date in 2027 to be confirmed by Fightstar.</p>
         </div>
@@ -1373,9 +1373,9 @@ a.lgl{color:var(--cyan)}
   <div class="dlg">
     <div class="top"><img src="a/fsc_logo.png" alt="Fightstar Championship"><button class="x" type="button" id="m-x" aria-label="Close">×</button></div>
     <h2 class="h h2" id="m-h" style="font-size:40px">Step into <span class="blue">the Mind</span></h2>
-    <p style="color:var(--fs);margin-top:8px">Sign in to track your scores, climb the leaderboard and challenge your mates.</p>
+    <p style="color:var(--fs);margin-top:8px">Sign up to track your scores, climb the leaderboard and challenge your mates.</p>
     <div data-cap="signup" class="capsm"></div>
-    <div class="seg" id="m-tab" style="margin-top:18px"><button type="button" class="on" data-t="in">Sign in</button><button type="button" data-t="up">Create account</button></div>
+    <div class="seg" id="m-tab" style="margin-top:18px"><button type="button" class="on" data-t="up">Sign up</button><button type="button" data-t="in">I have an account</button></div>
     <div class="soc2"><button type="button" data-quick>Continue with Apple</button><button type="button" data-quick>Continue with Google</button></div>
     <div class="or">or with email</div>
     <form id="m-f" novalidate>
@@ -1385,7 +1385,7 @@ a.lgl{color:var(--cyan)}
       <label class="chk" id="m-al" for="m-a" hidden><input id="m-a" type="checkbox"> I'm 18 or over</label>
       <label class="chk" id="m-tl" for="m-t" hidden><input id="m-t" type="checkbox"> <span>I agree to the <a href="#terms" class="lgl">Terms</a> and have read the <a href="#privacy" class="lgl">Privacy Policy</a></span></label>
       <p class="err" id="m-err" role="alert"></p>
-      <button class="btn bl" type="submit" id="m-go">Sign in</button>
+      <button class="btn bl" type="submit" id="m-go">Sign up</button>
       <button class="btn gh" type="button" id="m-later">Maybe later</button>
       <p class="mock">Demo only: nothing is sent or stored except your first name in this browser. <a href="#terms" class="lgl">Terms</a> · <a href="#privacy" class="lgl">Privacy</a></p>
     </form>
@@ -1502,7 +1502,7 @@ $('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-mate]')
 const pickMove=e=>{const b=e.target.closest('[data-mv]');if(!b)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();S.move=+b.dataset.mv;drawM()};
 $('#bars').addEventListener('click',pickMove);$('#bars').addEventListener('keydown',pickMove);
 const drawC=()=>{$('#clist').innerHTML=S.chal.length?S.chal.map(c=>{const a=+c.s,b=+c.t;const st=a>b?['ok','You\'re ahead']:a<b?['no','They\'re ahead']:['w','Level'];return `<div class="ci"><span class="av" style="width:30px;height:30px;font-size:15px;background:linear-gradient(135deg,#ff9f43,#ff5e57)">${esc(c.m[0])}</span><span><b>${esc(c.m)}</b> · ${esc(c.mv.toLowerCase())} · you <b>${c.s}</b> vs <b>${c.t}</b></span><span class="pill ${st[0]}" style="margin-left:auto">${st[1]}</span></div>`}).join(''):''};
-$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('in');return}const m=MATES[S.mate];
+$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up');return}const m=MATES[S.mate];
   shareChallenge(MOVES[S.move],MY[S.move],()=>{if(!S.chal.some(c=>c.m===m.n&&c.mv===MOVES[S.move]))S.chal.unshift({m:m.n,mv:MOVES[S.move],s:MY[S.move].toFixed(1),t:m.s[S.move].toFixed(1)});drawC()})});
 
 /* how + more minds */
@@ -1550,13 +1550,13 @@ const paintUser=()=>{
 };
 document.addEventListener('click',e=>{
   if(e.target.closest('#logout')){S.user=null;S.chal=[];S.more.clear();save();paintUser();drawC();drawX();toast('You have logged out');}
-  const s=e.target.closest('[data-signin]');if(s)openM(s.dataset.signin==='up'?'up':'in');
+  const s=e.target.closest('[data-signin]');if(s)openM(s.dataset.signin==='in'?'in':'up');
   const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);
 });
-let mode='in',lastFocus=null;
+let mode='up',lastFocus=null;
 const setMode=m=>{mode=m;$$('#m-tab button').forEach(b=>b.classList.toggle('on',b.dataset.t===m));
   $('#m-nl').hidden=m!=='up';$('#m-al').hidden=m!=='up';$('#m-tl').hidden=m!=='up';
-  $('#m-go').textContent=m==='up'?'Create free account':'Sign in';$('#m-p').autocomplete=m==='up'?'new-password':'current-password';$('#m-err').textContent=''};
+  $('#m-go').textContent=m==='up'?'Sign up':'Sign in';$('#m-p').autocomplete=m==='up'?'new-password':'current-password';$('#m-err').textContent=''};
 const openM=m=>{lastFocus=document.activeElement;setMode(m);$('#modal').classList.add('on');setTimeout(()=>$(m==='up'?'#m-n':'#m-e').focus(),30)};
 const closeM=()=>{$('#modal').classList.remove('on');$('#m-p').value='';if(lastFocus&&lastFocus.focus)lastFocus.focus()};
 $('#m-tab').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setMode(b.dataset.t)});
