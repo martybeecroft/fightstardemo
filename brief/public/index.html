@@ -922,7 +922,10 @@ const help={test:'',edit:'Edit: click any outlined text on the page to change it
 /* editable targets */
 const markEditable=()=>{
   $$(DATA).forEach(z=>z.classList.add('rv-data-zone'));
-  const els=$$(TXT).filter(el=>!el.closest(UI)&&tx(el)&&!(el.matches('a,button,label')&&el.querySelector(TXT)));
+  const own=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  const SKIP='script,style,noscript,option,select,textarea,input,svg,svg *,title';
+  const els=[...new Set([...$$(TXT).filter(el=>!el.closest(UI)&&tx(el)&&!(el.matches('a,button,label')&&el.querySelector(TXT))),
+    ...$$('body *').filter(el=>!el.closest(UI)&&!el.matches(SKIP)&&own(el))])];
   const set=new Set(els);
   els.forEach(el=>{let p=el.parentElement,top=true;while(p){if(set.has(p)){top=false;break}p=p.parentElement}if(top){el.setAttribute('data-rv-ed','');el.contentEditable='true';el.spellcheck=true}});
   $$('img').filter(i=>!i.closest(UI)&&!i.closest(DATA)).forEach(i=>i.setAttribute('data-rv-img',''));
