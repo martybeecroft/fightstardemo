@@ -402,6 +402,13 @@ tr.me td{border-bottom-color:rgba(65,200,255,.3)}
 .xm img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 24px -4px rgba(65,200,255,.55)}
 .xm p{color:var(--fs);font-size:15px}
 .xm .btn{margin-top:auto}
+.mstudio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:30px;background:linear-gradient(120deg,rgba(43,123,255,.14),rgba(65,200,255,.05) 55%,transparent),var(--card);border:1px solid var(--fl);border-radius:22px;padding:28px 30px}
+.mav{display:flex;padding-left:16px}
+.mav img{width:76px;height:76px;border-radius:50%;margin-left:-16px;border:3px solid var(--bg);box-shadow:0 0 24px -4px rgba(65,200,255,.55)}
+.mtx p{color:var(--fs);font-size:16px;margin-top:8px;max-width:640px}
+.mtags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.mtags li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(65,200,255,.08);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(65,200,255,.3)}
+@media(max-width:860px){.mstudio{grid-template-columns:1fr;gap:16px;padding:22px}.mstudio .btn{width:100%;justify-content:center}}
 .xm.on .btn{background:transparent;color:var(--cyan);box-shadow:inset 0 0 0 1.5px var(--cyan)}
 @media(max-width:860px){.more{grid-template-columns:1fr}}
 /* modal */
@@ -1003,7 +1010,15 @@ a.lgl{color:var(--cyan)}
     <div class="wrap">
       <p class="eye">Build your corner</p>
       <h2 class="h h2">Load more <span class="blue">Minds</span></h2>
-      <div class="more" id="xl"></div>
+      <div class="mstudio">
+        <div class="mav" aria-hidden="true"><img src="a/roundel_nu.png" alt=""><img src="a/roundel_pt.png" alt=""><img src="a/roundel_mk.png" alt=""></div>
+        <div class="mtx">
+          <h3 class="h h3">Your whole corner, one Mind at a time</h3>
+          <p>The FSC Fighter Mind handles your technique. Awaken more Minds for the rest of your training: nutrition, strength and conditioning, recovery, or one built around your own coach and gym. It takes about a minute and needs no coding.</p>
+          <ul class="mtags"><li>Nutrition</li><li>Strength &amp; conditioning</li><li>Recovery</li><li>Your coach or gym</li></ul>
+        </div>
+        <a class="btn bl" id="mstudio-go" href="https://www.hellominds.ai" target="_blank" rel="noopener">Explore Minds Studio ↗</a>
+      </div>
     </div>
   </section>
 </main>
@@ -1444,9 +1459,7 @@ $('#inv-b').addEventListener('click',()=>{const v=$('#inv').value.trim().replace
 /* how + more minds */
 $('#how').innerHTML=[[IMG.s1,'Shoot it','Film your pads, bag work or sparring on your phone and upload the clip.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC Fighter Mind how to fix it.'],[IMG.s3,'Beat your mates','Compare scores, send challenges, climb the weekly table.'],[IMG.s4,'Land 10/10s','Post your perfect 10s. Each one is an entry to win backstage.']]
  .map((s,i)=>`<div><img src="${s[0]}" alt="${s[1]} screen"><span style="color:var(--cyan);font:900 italic 17px/1 'Barlow Condensed',sans-serif">Step ${i+1}</span><h3 class="h h3">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-const X=[['pt','Personal Trainer Mind','Strength and conditioning planned around your training week.'],['nu','Nutrition Mind','Fuel for training days, recovery and fight week.'],['mk','Make your own Mind','Build a Mind for your own coach or gym, with the cues they always shout.']];
-const drawX=()=>{$('#xl').innerHTML=X.map(x=>`<div class="xm${S.more.has(x[0])?' on':''}"><img src="${IMG[x[0]]}" alt=""><h3 class="h h3">${x[1]}</h3><p>${x[2]}</p><button class="btn bl sm" type="button" data-x="${x[0]}">${S.more.has(x[0])?'Loaded ✓':'Load this Mind'}</button></div>`).join('')};
-$('#xl').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(!S.user){openM('in');return}S.more.has(b.dataset.x)?S.more.delete(b.dataset.x):S.more.add(b.dataset.x);drawX()});
+const drawX=()=>{};
 
 /* subnav */
 const car=(id)=>{const t=$(id),w=t.closest('.car');t.classList.add('auto');
@@ -1906,7 +1919,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D={comments:[],images:[]};try{D=Object.assign(D,JSON.parse($('#rv-data').textContent))}catch(e){}
 let mode='test',dirty=false;
 const UI='.rv-bar,.rv-side,.rv-pop,.rv-pin,.rv-help,#rv-file';
-const DATA='#demo,#pf,#fl,#lb-body,#mlist,#bars,#clist,#how,#xl,#acct-in,#toast';
+const DATA='#demo,#pf,#fl,#lb-body,#mlist,#bars,#clist,#how,#acct-in,#toast';
 const TXT='h1,h2,h3,h4,p,li,summary,a,button,label,time,small,b,strong,th,td,.eye,.lead,.meta,.live,.ev .d,.stats span,.partners span,.legal span,.chip span';
 const pth=el=>{const a=[];while(el&&el!==document.body){let i=1,s=el;while(s=s.previousElementSibling)i++;a.unshift(el.tagName.toLowerCase()+':nth-child('+i+')');el=el.parentElement}return 'body>'+a.join('>')};
 const find=p=>{try{return document.querySelector(p)}catch(e){return null}};
@@ -2018,7 +2031,7 @@ $('#rv-clear').addEventListener('click',()=>{if(!D.comments.length&&!changes().l
 /* save */
 const build=()=>{const cl=document.documentElement.cloneNode(true);
   cl.querySelectorAll('.rv-pin,.rv-pop').forEach(x=>x.remove());
-  cl.querySelectorAll('#pf,#fl,#fd,#lb-body,#mlist,#bars,#clist,#how,#xl,#dm-grid,#dm-stats,#dm-segs,#dm-inc,#dm-latest,#tp-list,#tp-who,#tp-steps,#tp-msgs,#ss-tags,#ss-msgs,#ss-card,#ss-slots,#dl-body,#dmm-list,#dmm-body,#dmm-ch,#ss-pick,#dl-move').forEach(x=>{x.innerHTML=''});
+  cl.querySelectorAll('#pf,#fl,#fd,#lb-body,#mlist,#bars,#clist,#how,#dm-grid,#dm-stats,#dm-segs,#dm-inc,#dm-latest,#tp-list,#tp-who,#tp-steps,#tp-msgs,#ss-tags,#ss-msgs,#ss-card,#ss-slots,#dl-body,#dmm-list,#dmm-body,#dmm-ch,#ss-pick,#dl-move').forEach(x=>{x.innerHTML=''});
   cl.querySelectorAll('video').forEach(v=>v.removeAttribute('src'));
   cl.querySelectorAll('[data-oh]').forEach(x=>{if(x.getAttribute('data-oh').length>4000)x.removeAttribute('data-oh')});
   cl.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
