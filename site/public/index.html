@@ -1074,7 +1074,7 @@ a.lgl{color:var(--cyan)}
         <div class="dm-grid" id="dm-grid"></div>
         <aside class="rail">
           <div class="card2"><h3>Challenges</h3><div id="dm-inc"></div></div>
-          <div class="card2"><h3>Backstage entries</h3><div class="ent"><strong id="dm-ent">2</strong><p>Every 10/10 = 1 entry. Every challenge you win = 1 bonus entry. Winner drawn after season one closes on 28 Feb.</p></div></div>
+          <div class="card2"><h3>Backstage entries</h3><div class="ent"><strong id="dm-ent">2</strong><p>Every 10/10 = 1 entry. Every challenge you win = 1 bonus entry. Winner drawn after season one closes at 11:59pm on 28 Feb 2027.</p></div></div>
           <div class="card2"><h3>Latest from the FSC Fighter Mind</h3><div id="dm-latest"></div></div>
         </aside>
       </div>
@@ -1082,7 +1082,7 @@ a.lgl{color:var(--cyan)}
 
     <!-- top 15 -->
     <section class="dm-panel" id="dm-top">
-      <div class="s1band"><span class="s1">Season one</span><div><h2 class="h h2">The Top 10 techniques you're trying to beat</h2><p>Each one comes from a Fightstar fighter and sets the benchmark score. You get 5 uploads per technique (50 in total), all saved so you can rewatch them, and only your best score counts. Season one closes on 28 February 2027.</p></div></div>
+      <div class="s1band"><span class="s1">Season one</span><div><h2 class="h h2">The Top 10 techniques you're trying to beat</h2><p>Each one comes from a Fightstar fighter and sets the benchmark score. You get 5 uploads per technique (50 in total), all saved so you can rewatch them, and only your best score counts. Season one closes at 11:59pm (UK time) on 28 February 2027.</p></div></div>
       <div class="tpg">
         <div class="tp-list" id="tp-list"></div>
         <div class="tp-view" id="tp-view">
@@ -1208,7 +1208,7 @@ a.lgl{color:var(--cyan)}
 
         <h2 id="t3">3. Season one</h2>
         <ul>
-          <li>Season one runs from launch (date to be confirmed) until 23:59 UK time on 28 February 2027.</li>
+          <li>Season one runs from launch (date to be confirmed) until 11:59pm UK time on 28 February 2027. Uploads, scores, invites and entries after that time do not count.</li>
           <li>The FSC Fighter Mind scores your clips against 10 techniques ("the Top 10"), each taken from a Fightstar fighter.</li>
           <li>Each technique is scored out of 10, so the maximum season total is 100.</li>
           <li>We may pause or end the season early, or change the techniques, if we need to for technical, safety or legal reasons. We will tell you if we do.</li>
@@ -1244,7 +1244,7 @@ a.lgl{color:var(--cyan)}
         <ul>
           <li>The prize is two backstage passes, one for the winner and one for a guest, to Fightstar's next event at The O2, London, in 2027. It includes meeting fighters before the show and backstage access during it. The event date will be confirmed by Fightstar. Travel and accommodation are not included.</li>
           <li>No purchase is necessary. You earn one entry for every 10/10 score and one bonus entry for every mate challenge you win, up to a maximum (to be confirmed).</li>
-          <li>The draw takes place after season one closes on 28 February 2027 and the winner is picked at random from all valid entries, weighted by number of entries.</li>
+          <li>The draw takes place after season one closes at 11:59pm UK time on 28 February 2027 and the winner is picked at random from all valid entries, weighted by number of entries.</li>
           <li>We will contact the winner by email within 14 days of the draw. If they do not reply within 14 days, we may pick another winner.</li>
           <li>The prize cannot be exchanged for cash. The winner may be asked to take part in reasonable publicity.</li>
           <li>Full prize draw rules will be published before launch.</li>
@@ -1378,9 +1378,9 @@ const IMG={k:'a/fd_kenu.jpg',i:'a/fd_ihor.jpg',mo:'a/fd_modestas.jpg',pt:'a/roun
 const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),cap:5000,taken:3847,icap:5000,isent:4212,
  days(){return Math.max(0,Math.ceil((this.end-new Date())/864e5))},
  paint(){const n=x=>x.toLocaleString('en-GB'),left=this.cap-this.taken,il=this.icap-this.isent,d=this.days(),pct=Math.min(100,this.taken/this.cap*100);
-  document.querySelectorAll('[data-cap="signup"]').forEach(el=>{el.innerHTML=left>0?`<div class="capbar"><div class="ct"><span><b>${n(this.taken)} / ${n(this.cap)}</b> season one places taken</span><span class="hot">Only ${n(left)} left</span></div><div class="cb"><i style="width:${pct}%"></i></div><div class="ce">Capped at ${n(this.cap)} fighters · season one ends <b>28 Feb 2027</b> · ${d} days left</div></div>`:`<div class="capbar"><div class="ct"><span><b>Season one is full</b></span><span class="hot">Waitlist open</span></div><div class="ce">All ${n(this.cap)} places are taken. Join the waitlist for season two.</div></div>`});
+  document.querySelectorAll('[data-cap="signup"]').forEach(el=>{el.innerHTML=left>0?`<div class="capbar"><div class="ct"><span><b>${n(this.taken)} / ${n(this.cap)}</b> season one places taken</span><span class="hot">Only ${n(left)} left</span></div><div class="cb"><i style="width:${pct}%"></i></div><div class="ce">Capped at ${n(this.cap)} fighters · season one ends <b>11:59pm, 28 Feb 2027</b> · ${d} days left</div></div>`:`<div class="capbar"><div class="ct"><span><b>Season one is full</b></span><span class="hot">Waitlist open</span></div><div class="ce">All ${n(this.cap)} places are taken. Join the waitlist for season two.</div></div>`});
   document.querySelectorAll('[data-cap="invites"]').forEach(el=>{el.innerHTML=il>0?`<span class="hot">${n(il)} left</span><span><b>${n(this.isent)} of ${n(this.icap)}</b> season one mate invites sent. When they're gone, they're gone.</span>`:`<span class="hot">Sold out</span><span>All ${n(this.icap)} season one mate invites have been sent.</span>`});
-  document.querySelectorAll('[data-cap="ends"]').forEach(el=>{el.innerHTML=`<span class="hot">${d} days left</span><span>Season one ends <b>28 February 2027</b>. Only your best score on each move counts.</span>`})}};
+  document.querySelectorAll('[data-cap="ends"]').forEach(el=>{el.innerHTML=`<span class="hot">${d} days left</span><span>Season one ends <b>11:59pm, 28 February 2027</b>. Only your best score on each move counts.</span>`})}};
 let store={};try{store=JSON.parse(localStorage.getItem('fscfm')||'{}')}catch(e){}
 const S={user:store.user||null,opp:store.opp||'',chal:[],mate:0,move:1,mind:'all',per:'w',more:new Set()};
 const save=()=>{try{localStorage.setItem('fscfm',JSON.stringify({user:S.user}))}catch(e){}};
