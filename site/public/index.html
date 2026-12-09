@@ -362,6 +362,7 @@ tr.me td{border-bottom-color:rgba(65,200,255,.3)}
 .mc .mlist button small{display:none}
 .mc .mlist .sc{font-size:19px;margin-left:4px}
 .mc .inv{margin:0;flex:0 1 240px}
+.invnote{margin:0;flex:0 1 240px;font-size:13px;color:var(--fs);align-self:center}
 .mmid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center}
 .mc .vs .av{width:38px;height:38px;font-size:18px}
 .mc .bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;margin:0}
@@ -684,6 +685,14 @@ a.lgl{color:var(--cyan)}
 .dm-sheet{position:fixed;inset:0;z-index:65;display:none;place-items:center;background:rgba(3,5,9,.8);backdrop-filter:blur(6px);padding:16px}
 .dm-sheet.on{display:grid}
 .dm-sheet .dlg{width:min(520px,100%)}
+.shmsg{margin-top:14px;background:#0b0e15;border:1px solid var(--fl);border-radius:14px;padding:14px 16px}
+.shmsg p{font-size:16px;font-weight:600}
+.shmsg code{display:block;margin-top:6px;color:var(--cyan);font-size:13px;word-break:break-all}
+.shbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.shbtns .btn{justify-content:center;padding:0 8px}
+@media(max-width:480px){.shbtns{grid-template-columns:1fr 1fr}}
+.chi .vs2{font-size:12px;color:var(--fs);display:block;margin-top:2px}
+.chi .vs2 b{color:var(--ink)}
 .drop{margin-top:14px;border:2px dashed #2f3a50;border-radius:16px;padding:22px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--fs);font-size:14px;cursor:pointer}
 .drop.over{border-color:var(--cyan);background:rgba(65,200,255,.06)}
 .drop b{color:var(--ink);font-size:16px}
@@ -956,7 +965,7 @@ a.lgl{color:var(--cyan)}
       <div class="mc">
         <div class="mtop">
           <div class="mlist" id="mlist"></div>
-          <div class="inv"><input id="inv" placeholder="Add a mate" aria-label="Add a mate by username"><button class="btn cy sm" type="button" id="inv-b">Add</button></div>
+          <p class="invnote">Mates join from your challenge links. No usernames or searching.</p>
         </div>
         <p class="capline" data-cap="invites"></p>
         <div class="mmid">
@@ -965,7 +974,7 @@ a.lgl{color:var(--cyan)}
         </div>
         <div class="chal">
           <div><b id="chal-t">Challenge Jordan</b><br><small style="color:var(--fs)" id="chal-s"></small></div>
-          <button class="btn bl sm" type="button" id="chal-b">Challenge them</button>
+          <button class="btn bl sm" type="button" id="chal-b">Send challenge link</button>
         </div>
         <div class="clist" id="clist"></div>
       </div>
@@ -1010,7 +1019,7 @@ a.lgl{color:var(--cyan)}
           </ul>
           <div class="entries">
             <div class="si-only"><strong id="c-ent">3</strong></div>
-            <div><b class="si-only">Your entries so far</b><b class="so-only">How to enter</b><br><small style="color:var(--fs)">Every 10/10 = 1 entry. Win a mate challenge = 1 bonus entry.</small></div>
+            <div><b class="si-only">Your entries so far</b><b class="so-only">How to enter</b><br><small style="color:var(--fs)">Every 10/10 you score = 1 entry.</small></div>
             <button class="btn cy sm so-only" type="button" data-signin="up" style="margin-left:auto">Join to enter</button>
           </div>
           <p class="capline" data-cap="ends" style="margin-top:10px"></p><p class="mock" style="margin-top:4px">Event date in 2027 to be confirmed by Fightstar.</p>
@@ -1074,7 +1083,7 @@ a.lgl{color:var(--cyan)}
         <div class="dm-grid" id="dm-grid"></div>
         <aside class="rail">
           <div class="card2"><h3>Challenges</h3><div id="dm-inc"></div></div>
-          <div class="card2"><h3>Backstage entries</h3><div class="ent"><strong id="dm-ent">2</strong><p>Every 10/10 = 1 entry. Every challenge you win = 1 bonus entry. Winner drawn after season one closes at 11:59pm on 28 Feb 2027.</p></div></div>
+          <div class="card2"><h3>Backstage entries</h3><div class="ent"><strong id="dm-ent">2</strong><p>Every 10/10 you score = 1 entry. Winner drawn after season one closes at 11:59pm on 28 Feb 2027.</p></div></div>
           <div class="card2"><h3>Latest from the FSC Fighter Mind</h3><div id="dm-latest"></div></div>
         </aside>
       </div>
@@ -1150,7 +1159,7 @@ a.lgl{color:var(--cyan)}
 
     <!-- mates -->
     <section class="dm-panel" id="dm-mates">
-      <div class="dm-head"><div><h2 class="h h2">Mates &amp; challenges</h2><p>Compare all 10 moves side by side, then call them out on the ones you're winning.</p></div></div>
+      <div class="dm-head"><div><h2 class="h h2">Mates &amp; challenges</h2><p>Compare all 10 moves side by side. Send a challenge link on any move you've scored: you'll both see who's ahead.</p></div></div>
       <p class="capline" data-cap="invites" style="margin:-4px 0 12px"></p>
       <div class="matesg">
         <div class="rail"><div class="mlist2" id="dmm-list"></div><div class="card2"><h3>Challenges</h3><div id="dmm-ch"></div></div></div>
@@ -1231,8 +1240,8 @@ a.lgl{color:var(--cyan)}
 
         <h2 id="t7">7. Mates, challenges and the community</h2>
         <ul>
-          <li>You can invite friends ("mates") to join. Season one is capped at 5,000 mate invites in total across all users. Only invite people who you know would want to hear from us.</li>
-          <li>Mates you add can see your scores for each technique. Challenges are friendly competitions with no stake.</li>
+          <li>You can challenge friends ("mates") on a technique by sharing a link. Each new link uses one of the 5,000 season one mate invites shared by all users. Only send links to people you know.</li>
+          <li>When a mate opens your link and signs in, you can both see each other's best score on that technique. Challenges are friendly, with no stake and no prize entries.</li>
           <li>If you post to the #Perfect10s community channel, your clip, display name and score are visible to other users. You can delete your post at any time.</li>
           <li>Be respectful. We may remove content or suspend accounts that harass others or break these terms.</li>
         </ul>
@@ -1243,7 +1252,7 @@ a.lgl{color:var(--cyan)}
         <h2 id="t9">9. Season one prize draw</h2>
         <ul>
           <li>The prize is two backstage passes, one for the winner and one for a guest, to Fightstar's next event at The O2, London, in 2027. It includes meeting fighters before the show and backstage access during it. The event date will be confirmed by Fightstar. Travel and accommodation are not included.</li>
-          <li>No purchase is necessary. You earn one entry for every 10/10 score and one bonus entry for every mate challenge you win, up to a maximum (to be confirmed).</li>
+          <li>No purchase is necessary. You earn one entry for every 10/10 score, up to a maximum (to be confirmed). Mate challenges do not earn entries.</li>
           <li>The draw takes place after season one closes at 11:59pm UK time on 28 February 2027 and the winner is picked at random from all valid entries, weighted by number of entries.</li>
           <li>We will contact the winner by email within 14 days of the draw. If they do not reply within 14 days, we may pick another winner.</li>
           <li>The prize cannot be exchanged for cash. The winner may be asked to take part in reasonable publicity.</li>
@@ -1277,7 +1286,7 @@ a.lgl{color:var(--cyan)}
           <tr><td>Training clips</td><td>The videos you upload, which show your body and may show your face, voice and surroundings</td></tr>
           <tr><td>Analysis</td><td>Body-position data extracted from your clips, scores, star ratings, key moments, attempt counts</td></tr>
           <tr><td>Chats</td><td>The questions you ask the FSC Fighter Mind and its answers</td></tr>
-          <tr><td>Social</td><td>Your mates, invites you send (including the email or username you enter), challenges and #Perfect10s posts</td></tr>
+          <tr><td>Social</td><td>Challenge links you create, the mates who open them, and #Perfect10s posts. We don't ask for your mates' emails or usernames.</td></tr>
           <tr><td>Technical</td><td>Device and browser type, IP address, app version, crash logs, and cookies (see section 9)</td></tr>
           <tr><td>Marketing</td><td>Whether you opted in to news from Fightstar and Minds</td></tr>
         </tbody></table>
@@ -1345,6 +1354,21 @@ a.lgl{color:var(--cyan)}
 </footer>
 
 <!-- sign in modal -->
+<div class="dm-sheet" id="share" role="dialog" aria-modal="true" aria-labelledby="sh-h">
+  <div class="dlg">
+    <div class="top"><img src="a/fsc_logo.png" alt="Fightstar Championship"><button class="x" type="button" id="sh-x" aria-label="Close">×</button></div>
+    <h2 class="h h2" id="sh-h" style="font-size:34px">Challenge a mate</h2>
+    <p style="color:var(--fs);font-size:14px;margin-top:6px">Send this link however you like. When your mate opens it and signs in, you'll both see your best scores on this move.</p>
+    <div class="shmsg"><p id="sh-txt"></p><code id="sh-url"></code></div>
+    <div class="shbtns">
+      <a class="btn bl" id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn gh" id="sh-sms">Text</a>
+      <a class="btn gh" id="sh-mail">Email</a>
+      <button class="btn cy" type="button" id="sh-copy">Copy link</button>
+    </div>
+    <p class="capline" data-cap="invites" style="margin-top:12px"></p>
+  </div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
   <div class="dlg">
     <div class="top"><img src="a/fsc_logo.png" alt="Fightstar Championship"><button class="x" type="button" id="m-x" aria-label="Close">×</button></div>
@@ -1446,6 +1470,21 @@ segs('#lb-per','per','p');
 
 /* mates */
 const MY=[8.4,8.7,7.9,7.2,8.1,6.8];
+/* challenge a mate: one share link per move. No accept/decline, no expiry, no win state. */
+const shareChallenge=window.shareChallenge=(moveName,score,onShared)=>{
+ if(FSC.isent>=FSC.icap){toast('All 5,000 season one challenge links have gone.');return}
+ const code=Math.random().toString(36).slice(2,8).toUpperCase(),url=`fsc-fighter-mind.netlify.app/c/${code}`;
+ const txt=`Beat my ${(+score).toFixed(1)} ${moveName.toLowerCase()} on the FSC Fighter Mind`;
+ const sh=document.getElementById('share');sh.querySelector('#sh-txt').textContent=txt;sh.querySelector('#sh-url').textContent=url;
+ const full=encodeURIComponent(txt+': https://'+url);
+ sh.querySelector('#sh-wa').href='https://wa.me/?text='+full;sh.querySelector('#sh-sms').href='sms:?&body='+full;
+ sh.querySelector('#sh-mail').href='mailto:?subject='+encodeURIComponent(txt)+'&body='+full;
+ let done=false;const fin=how=>{if(done)return;done=true;FSC.isent++;FSC.paint();sh.classList.remove('on');toast(`${how}. Your mate joins when they open it (demo).`);onShared&&onShared(code)};
+ sh.querySelector('#sh-copy').onclick=()=>{try{navigator.clipboard.writeText('https://'+url).catch(()=>{})}catch(e){}fin('Link copied')};
+ ['#sh-wa','#sh-sms','#sh-mail'].forEach(k=>sh.querySelector(k).onclick=()=>setTimeout(()=>fin('Link shared'),50));
+ sh.classList.add('on')};
+document.getElementById('sh-x').addEventListener('click',()=>document.getElementById('share').classList.remove('on'));
+document.getElementById('share').addEventListener('click',e=>{if(e.target.id==='share')e.target.classList.remove('on')});
 const MATES=[{n:'Jordan K.',c:'Fight Factory',s:[8.1,8.2,8.3,6.9,7.6,7.4]},{n:'Ade O.',c:'London Shootfighters',s:[8.9,8.0,7.5,7.8,8.4,7.1]},{n:'Callum R.',c:'Kaobon',s:[7.6,8.9,7.2,6.5,7.9,6.2]},{n:'Tyrese M.',c:'Fight Factory',s:[8.0,7.4,8.1,7.0,7.2,7.9]}];
 const avg=a=>(a.reduce((x,y)=>x+y,0)/a.length);
 const drawM=()=>{
@@ -1462,13 +1501,12 @@ $('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-mate]')
   const m=MATES[S.mate];let best=0,bd=-9;MY.forEach((v,i)=>{if(v-m.s[i]>bd){bd=v-m.s[i];best=i}});S.move=best;drawM()});
 const pickMove=e=>{const b=e.target.closest('[data-mv]');if(!b)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();S.move=+b.dataset.mv;drawM()};
 $('#bars').addEventListener('click',pickMove);$('#bars').addEventListener('keydown',pickMove);
-const drawC=()=>{$('#clist').innerHTML=S.chal.length?S.chal.map((c,i)=>`<div class="ci"><span class="av" style="width:30px;height:30px;font-size:15px;background:linear-gradient(135deg,#ff9f43,#ff5e57)">${esc(c.m[0])}</span><span><b>${esc(c.m)}</b> · beat ${c.s} on ${c.mv.toLowerCase()}</span><span class="st">Waiting</span><button type="button" data-cx="${i}">Cancel</button></div>`).join(''):''};
-$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('in');return}const m=MATES[S.mate];S.chal.unshift({m:m.n,mv:MOVES[S.move],s:MY[S.move].toFixed(1)});drawC();toast(`Challenge created for ${m.n}. Mockup: nothing is sent.`)});
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!b)return;S.chal.splice(+b.dataset.cx,1);drawC()});
-$('#inv-b').addEventListener('click',()=>{const v=$('#inv').value.trim().replace(/^@/,'');if(!v){$('#inv').focus();return}if(FSC.isent>=FSC.icap){toast('All 5,000 season one mate invites have gone.');return}FSC.isent++;FSC.paint();MATES.push({n:v.slice(0,24),c:'Invite pending',s:MOVES.map((_,i)=>+(6.5+rnd(v.length+i)*2.2).toFixed(1))});$('#inv').value='';drawM();toast('Added '+v+' (mockup)')});
+const drawC=()=>{$('#clist').innerHTML=S.chal.length?S.chal.map(c=>{const a=+c.s,b=+c.t;const st=a>b?['ok','You\'re ahead']:a<b?['no','They\'re ahead']:['w','Level'];return `<div class="ci"><span class="av" style="width:30px;height:30px;font-size:15px;background:linear-gradient(135deg,#ff9f43,#ff5e57)">${esc(c.m[0])}</span><span><b>${esc(c.m)}</b> · ${esc(c.mv.toLowerCase())} · you <b>${c.s}</b> vs <b>${c.t}</b></span><span class="pill ${st[0]}" style="margin-left:auto">${st[1]}</span></div>`}).join(''):''};
+$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('in');return}const m=MATES[S.mate];
+  shareChallenge(MOVES[S.move],MY[S.move],()=>{if(!S.chal.some(c=>c.m===m.n&&c.mv===MOVES[S.move]))S.chal.unshift({m:m.n,mv:MOVES[S.move],s:MY[S.move].toFixed(1),t:m.s[S.move].toFixed(1)});drawC()})});
 
 /* how + more minds */
-$('#how').innerHTML=[[IMG.s1,'Shoot it','Film your pads, bag work or sparring on your phone and upload the clip.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC Fighter Mind how to fix it.'],[IMG.s3,'Beat your mates','Compare scores, send challenges, climb the weekly table.'],[IMG.s4,'Land 10/10s','Post your perfect 10s. Each one is an entry to win backstage.']]
+$('#how').innerHTML=[[IMG.s1,'Shoot it','Film your pads, bag work or sparring on your phone and upload the clip.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC Fighter Mind how to fix it.'],[IMG.s3,'Beat your mates','Send a challenge link on any move and see who\'s ahead.'],[IMG.s4,'Land 10/10s','Post your perfect 10s. Each one is an entry to win backstage.']]
  .map((s,i)=>`<div><img src="${s[0]}" alt="${s[1]} screen"><span style="color:var(--cyan);font:900 italic 17px/1 'Barlow Condensed',sans-serif">Step ${i+1}</span><h3 class="h h3">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const drawX=()=>{};
 
@@ -1584,8 +1622,8 @@ const M=[
   tags:[[0.6,'KNEE DRIVE ✓',1,'50%','56%'],[1.8,'LOOSE CLINCH',0,'34%','26%']],marks:[[0.6,'Knee drive',1],[1.8,'Loose clinch',0]]}
 ];
 const D={cur:'round',tab:'moves',done:[],lbmode:'all',lbmove:'round',mate:0,
- inc:[{who:'Ade O.',mv:'teep',to:9.1,st:'open'},{who:'Callum R.',mv:'round',to:9.0,st:'open'}],
- out:[{who:'Jordan K.',mv:'jab',to:8.9,st:'waiting'},{who:'Tyrese M.',mv:'dleg',to:9.1,st:'won'}],posted:{shadow:true}};
+ ch:[{who:'Ade O.',mv:'teep',by:'them'},{who:'Callum R.',mv:'round',by:'them'},{who:'Jordan K.',mv:'jab',by:'me'},{who:'Tyrese M.',mv:'dleg',by:'me'}],
+ posted:{shadow:true}};
 const LIM={mb:100,sec:60,tries:5};
 /* every upload is kept: up to 5 per move, 50 per user */
 const rh=s=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
@@ -1600,8 +1638,8 @@ const left=m=>LIM.tries-m.att.length;
 const bestIx=m=>m.att.reduce((b,a,k)=>a.s>m.att[b].s?k:b,0);
 const curA=()=>{const m=mv(D.cur);return m&&m.att[m.sel]};
 const used=()=>M.filter(m=>m.s!=null),total=()=>+used().reduce((a,m)=>a+m.s,0).toFixed(1);
-const p10s=()=>M.filter(m=>m.s>=10).length,wins=()=>D.out.filter(c=>c.st==='won').length+D.inc.filter(c=>c.st==='won').length;
-const entries=()=>p10s()+wins();
+const p10s=()=>M.filter(m=>m.s>=10).length;
+const entries=()=>p10s();
 const MATES=[{n:'Jordan K.',g:'Fight Factory'},{n:'Ade O.',g:'London Shootfighters'},{n:'Callum R.',g:'Kaobon'},{n:'Tyrese M.',g:'Fight Factory'}];
 const r=s=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
 MATES.forEach((t,k)=>{t.s=M.map((m,j)=>r(k*31+j*7+3)<.2?null:+(7.2+r(k*17+j*5)*2.5).toFixed(1));});
@@ -1634,19 +1672,24 @@ const board=()=>{const rows=MN.map((n,j)=>{const d=Math.max(3,10-Math.floor(j/4)
 const rank=()=>board().findIndex(x=>x.me)+1;
 
 /* moves grid */
-const chalFor=id=>D.inc.find(c=>c.mv===id&&c.st==='open');
+const theirBest=(who,id)=>{const t=MATES.find(x=>x.n===who);return t?t.s[ix(id)]:null};
+const chState=c=>{const a=mv(c.mv).s,b=theirBest(c.who,c.mv);return a==null?['w','Not tried yet']:b==null?['ok','Waiting for their first try']:a>b?['ok','You\'re ahead']:a<b?['no','They\'re ahead']:['w','Level']};
+/* the challenge on this move where a mate is ahead of you (drives the orange flag and upload hints) */
+const chalFor=id=>{const m=mv(id);const c=D.ch.filter(x=>x.mv===id).map(x=>({who:x.who,to:theirBest(x.who,id)})).filter(x=>x.to!=null&&(m.s==null||x.to>m.s)).sort((a,b)=>b.to-a.to)[0];return c||null};
+const chRows=()=>D.ch.length?D.ch.map(c=>{const st=chState(c),m=mv(c.mv),b=theirBest(c.who,c.mv);return `<div class="chi"><span class="av">${esc(c.who[0])}</span><div><b>${esc(c.who)}</b> · ${esc(m.n.toLowerCase())}<span class="vs2">You <b>${m.s!=null?m.s.toFixed(1):'–'}</b> vs <b>${b!=null?b.toFixed(1):'–'}</b> · ${c.by==='me'?'you challenged them':'they challenged you'}</span></div>${(st[1]==='They\'re ahead'||st[1]==='Not tried yet')&&left(m)>0?`<button class="btn cy xs" type="button" data-up="${c.mv}">Beat it</button>`:`<span class="pill ${st[0]}">${esc(st[1])}</span>`}</div>`}).join(''):'<p style="color:var(--fs);font-size:14px">No challenges yet. Open any move you\'ve scored and tap Challenge a mate.</p>';
+const startChallenge=id=>{const m=mv(id);if(m.s==null){toast('Score this move first, then challenge a mate on it.');return}
+ shareChallenge(m.n,m.s,()=>{const used=D.ch.filter(c=>c.mv===id).map(c=>c.who);const t=MATES.find(x=>!used.includes(x.n));
+  if(t)setTimeout(()=>{D.ch.unshift({who:t.n,mv:id,by:'me'});drawGrid();if(D.tab==='mates')drawMates();toast(`${t.n} opened your link: you're now comparing ${m.n.toLowerCase()} scores`)},2500)})};
 const drawGrid=()=>{
  $('#dm-grid').innerHTML=M.map((m,i)=>m.s!=null?`<button type="button" class="mv ${m.s>=10?'p10':''} ${chalFor(m.id)?'chl':''}" data-open="${m.id}" aria-label="${esc(m.n)}, scored ${m.s}"><img src="${m.th||TH[m.clip]}" alt=""><span class="no">${String(i+1).padStart(2,'0')}</span>${chalFor(m.id)?'':`<span class="sc">${m.s.toFixed(1)}</span>`}<span class="nm">${esc(m.n)}<small>${m.s>=10?'Perfect 10 · posted':esc(m.c)+' · '+esc(m.ago||'today')} · ${m.tries}/${LIM.tries}</small></span></button>`
   :`<button type="button" class="mv empty ${chalFor(m.id)?'chl':''}" data-up="${m.id}" aria-label="Upload ${esc(m.n)}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="plus">+</span><span class="nm">${esc(m.n)}<small>Empty slot · beat ${m.bm.toFixed(1)}</small></span></button>`).join('');
- const inc=D.inc.filter(c=>c.st==='open');
- $('#dm-inc').innerHTML=(inc.map(c=>`<div class="chi"><span class="av">${esc(c.who[0])}</span><div><b>${esc(c.who)}</b> challenged you<small>Beat ${c.to.toFixed(1)} on ${esc(mv(c.mv).n.toLowerCase())}</small></div><button class="btn cy xs" type="button" data-acc="${c.mv}">Accept</button></div>`).join('')+D.out.map(c=>`<div class="chi"><span class="av">${esc(c.who[0])}</span><div>You challenged <b>${esc(c.who)}</b><small>Beat your ${c.to.toFixed(1)} ${esc(mv(c.mv).n.toLowerCase())}</small></div><span class="pill ${c.st==='won'?'ok':c.st==='lost'?'no':'w'}">${c.st==='won'?'You won':c.st==='lost'?'They won':'Waiting'}</span></div>`).join(''))||'<p style="color:var(--fs);font-size:14px">No challenges.</p>';
+ $('#dm-inc').innerHTML=chRows();
  const L=mv(D.cur);$('#dm-latest').innerHTML=L&&L.s!=null?`<p style="font-size:14px"><b>${esc(L.n)} · ${L.s.toFixed(1)}</b></p><p class="msg m" style="max-width:none;margin-top:8px">${esc(L.fb)}</p><button class="btn gh xs" type="button" data-open="${L.id}" style="margin-top:10px">Open session</button>`:'';
 };
 document.getElementById('demo').addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){D.cur=o.dataset.open;setTab('session');return}
  const u=e.target.closest('[data-up]');if(u){openUp(u.dataset.up);return}
- const a=e.target.closest('[data-acc]');if(a){const id=a.dataset.acc;const m=mv(id);if(m.s==null)openUp(id);else{D.cur=id;setTab('session');toast('Challenge accepted: re-upload to beat '+chalFor(id).to.toFixed(1))}return}
- const c=e.target.closest('[data-chal]');if(c){sendChal(+c.dataset.mate,c.dataset.chal);return}
+ const c=e.target.closest('[data-chal]');if(c){startChallenge(c.dataset.chal);return}
 });
 $('#dm-upnext').addEventListener('click',()=>{const n=M.find(m=>m.s==null);openUp(n?n.id:D.cur)});
 
@@ -1707,9 +1750,8 @@ $('#ss-pick').addEventListener('change',e=>{D.cur=e.target.value;drawSess()});
 const step=d=>{const list=used();let k=list.findIndex(m=>m.id===D.cur)+d;k=(k+list.length)%list.length;D.cur=list[k].id;drawSess()};
 $('#ss-prev').addEventListener('click',()=>step(-1));$('#ss-next').addEventListener('click',()=>step(1));
 $('#ss-re').addEventListener('click',()=>openUp(D.cur));
-$('#ss-ch').addEventListener('click',()=>{const m=mv(D.cur);const p=$('#ss-mp');p.innerHTML=`<span style="font-size:13px;color:var(--fs)">Challenge to beat your ${m.s.toFixed(1)}:</span>`+MATES.map((t,k)=>`<button type="button" data-chal="${m.id}" data-mate="${k}">${esc(t.n)}</button>`).join('');p.classList.toggle('on')});
+$('#ss-ch').addEventListener('click',()=>startChallenge(D.cur));
 $('#ss-p10').addEventListener('click',()=>{const m=mv(D.cur);if(m.s<10)return;D.posted[m.id]=true;drawSess();toast('Posted to the #Perfect10s community channel')});
-const sendChal=(k,id)=>{const m=mv(id),t=MATES[k];D.out.unshift({who:t.n,mv:id,to:m.s,st:'waiting'});$('#ss-mp').classList.remove('on');drawGrid();if(D.tab==='mates')drawMates();toast(`Challenge sent to ${t.n}: beat ${m.s.toFixed(1)} on ${m.n.toLowerCase()} (demo)`)};
 
 /* leaderboards */
 const moveBoard=id=>{const j=ix(id),m=mv(id);const rows=MN.slice(0,20).map((n,q)=>({n,s:+(9.8-q*0.13-r(j*5+q)*0.1).toFixed(1)}));if(m.s!=null)rows.push({n:'Sam Carter (you)',s:m.s,me:1});return rows.sort((a,b)=>b.s-a.s)};
@@ -1728,7 +1770,7 @@ const drawMates=()=>{const t=MATES[D.mate];
  $('#dmm-h').textContent=t.n;
  $('#dmm-body').innerHTML=M.map((m,j)=>{const a=m.s,b=t.s[j];const cls=a!=null&&b!=null?(a>b?'ahead':a<b?'behind':''):'';
   return `<tr><td>${String(j+1).padStart(2,'0')} · ${esc(m.n)}</td><td class="n ${cls}">${a!=null?a.toFixed(1):'–'}</td><td class="n">${b!=null?b.toFixed(1):'–'}</td><td>${a!=null&&(b==null||a>b)?`<button class="btn bl xs" type="button" data-chal="${m.id}" data-mate="${D.mate}">Challenge</button>`:a==null?`<button class="btn gh xs" type="button" data-up="${m.id}">Upload</button>`:`<button class="btn gh xs" type="button" data-up="${m.id}">Beat it</button>`}</td></tr>`}).join('');
- $('#dmm-ch').innerHTML=$('#dm-inc').innerHTML};
+ $('#dmm-ch').innerHTML=chRows()};
 $('#dmm-list').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;D.mate=+b.dataset.mt;drawMates()});
 
 /* upload */
@@ -1736,7 +1778,7 @@ let upId=null,busy=false;
 const sheet=$('#dm-up');
 const openUp=id=>{upId=id;busy=false;$('#up-form').hidden=false;$('#up-prog').hidden=true;$('#up-err').textContent='';
  $('#up-move').innerHTML=M.map((m,i)=>`<option value="${m.id}">${String(i+1).padStart(2,'0')} · ${esc(m.n)}${m.s!=null?' · '+m.att.length+'/5 used · best '+m.s.toFixed(1):' · empty'}</option>`).join('');$('#up-move').value=id;note();sheet.classList.add('on');setTimeout(()=>$('#up-move').focus(),30)};
-const note=()=>{const m=mv($('#up-move').value);const c=chalFor(m.id);const out=left(m)<=0;$('#up-note').innerHTML=(out?`<b style="color:#ff8a8a">You've used all ${LIM.tries} uploads on ${esc(m.n.toLowerCase())} this season.</b> Your best score of ${m.s.toFixed(1)} counts, and all ${LIM.tries} clips stay in your session to rewatch.`:`Upload <b>${m.att.length+1} of ${LIM.tries}</b> on this move. `+(m.s!=null?`Your earlier clips stay saved, so you can rewatch them and ask the Mind about each one. Your best score (${m.s.toFixed(1)}) counts.`:`Your first try at this move. ${50-M.reduce((t,x)=>t+x.att.length,0)} of your 50 season uploads left.`))+(c&&!out?` Beat ${c.to.toFixed(1)} to win ${esc(c.who)}'s challenge.`:'');
+const note=()=>{const m=mv($('#up-move').value);const c=chalFor(m.id);const out=left(m)<=0;$('#up-note').innerHTML=(out?`<b style="color:#ff8a8a">You've used all ${LIM.tries} uploads on ${esc(m.n.toLowerCase())} this season.</b> Your best score of ${m.s.toFixed(1)} counts, and all ${LIM.tries} clips stay in your session to rewatch.`:`Upload <b>${m.att.length+1} of ${LIM.tries}</b> on this move. `+(m.s!=null?`Your earlier clips stay saved, so you can rewatch them and ask the Mind about each one. Your best score (${m.s.toFixed(1)}) counts.`:`Your first try at this move. ${50-M.reduce((t,x)=>t+x.att.length,0)} of your 50 season uploads left.`))+(c&&!out?` Beat ${c.to.toFixed(1)} to go ahead of ${esc(c.who)}.`:'');
  $('#up-drop').style.display=out?'none':'';$('#up-sample').style.display=out?'none':''};
 $('#up-move').addEventListener('change',e=>{upId=e.target.value;note()});
 const closeUp=()=>{if(busy)return;sheet.classList.remove('on')};
@@ -1771,7 +1813,7 @@ const finish=(url,th,seed)=>{const m=mv(upId);const prev=m.s;
  m.s=Math.max(prev||0,s);m.vid=url;m.th=th||TH[m.clip];m.ago='just now';m.m=mets;
  if(!(prev!=null&&s<prev))m.fb=s>=10?m.fb:`Upload ${m.att.length} scored ${s.toFixed(1)}${prev!=null?`, ${(s-prev)>=0?'+':''}${(s-prev).toFixed(1)} on your best`:''}. Biggest thing to work on: ${MET[weakest(m.att[m.sel])].toLowerCase()}. ${m.fix}`;
  const c=chalFor(m.id);let msg=`${m.n} scored ${s.toFixed(1)}`;
- if(c){if(s>c.to){c.st='won';msg+=` · you beat ${c.who}'s ${c.to.toFixed(1)}: +1 entry`}else msg+=` · ${c.who}'s ${c.to.toFixed(1)} still stands`}
+ if(c){msg+=s>c.to?` · you're now ahead of ${c.who} (${c.to.toFixed(1)})`:` · ${c.who} still ahead on ${c.to.toFixed(1)}`}
  if(prev!=null&&s<prev)msg+=` · best ${prev.toFixed(1)} kept`;msg+=` · upload ${m.att.length}/${LIM.tries} saved`;
  busy=false;sheet.classList.remove('on');D.cur=m.id;drawTop();drawGrid();setTab('session');toast(msg);
  if(s>=10){const b=$('#dm-p10');b.classList.add('on');setTimeout(()=>b.classList.remove('on'),1800)}};
@@ -1930,7 +1972,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let D={comments:[],images:[]};try{D=Object.assign(D,JSON.parse($('#rv-data').textContent))}catch(e){}
 let mode='test',dirty=false;
 const UI='.rv-bar,.rv-side,.rv-pop,.rv-pin,.rv-help,#rv-file';
-const DATA='#demo,#pf,#fl,#lb-body,#mlist,#bars,#clist,#how,#acct-in,#toast';
+const DATA='#demo,#pf,#fl,#lb-body,#mlist,#bars,#clist,#how,#acct-in,#toast,#share';
 const TXT='h1,h2,h3,h4,p,li,summary,a,button,label,time,small,b,strong,th,td,.eye,.lead,.meta,.live,.ev .d,.stats span,.partners span,.legal span,.chip span';
 const pth=el=>{const a=[];while(el&&el!==document.body){let i=1,s=el;while(s=s.previousElementSibling)i++;a.unshift(el.tagName.toLowerCase()+':nth-child('+i+')');el=el.parentElement}return 'body>'+a.join('>')};
 const find=p=>{try{return document.querySelector(p)}catch(e){return null}};

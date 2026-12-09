@@ -46,7 +46,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <nav class="rl" aria-label="Show sections for"><b>Show</b><button class="on" data-r="all">Everyone</button><button data-r="pm">PM</button><button data-r="design">Designers</button><button data-r="dev">Developers</button><button data-r="test">Testing</button><button data-r="data">Data</button><button data-r="support">Support</button></nav>
 <div class="wrap"><aside class="toc"><b style="font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em">Sections</b><a href="#overview">Overview</a><a href="#goals-and-key-numbers">Goals and key numbers</a><a href="#product-scope">Product scope</a><a href="#project-management">Project management</a><a href="#design">Design</a><a href="#development">Development</a><a href="#testing">Testing</a><a href="#data">Data</a><a href="#support">Support</a><a href="#legal-and-open-questions">Legal and open questions</a></aside><main><p class="rl-note" id="rl-note" hidden>Showing the <b></b> section only. The Overview, Goals, Product scope and Legal sections apply to everyone. <button type="button" id="rl-all">Show the whole brief</button></p><section id="overview" data-role="all"><h2>Overview</h2>
 <p>FSC Fighter Mind is a free AI training tool that scores people's MMA technique against the 10 signature techniques of 10 Fightstar fighters. Season one is capped at 5,000 users and closes on 28 February 2027 with a prize draw for two backstage passes to Fightstar's next O2 event in 2027.</p>
-<p>Users film their training on a phone and upload a clip for each of the 10 techniques. One AI, the FSC Fighter Mind, scores each clip out of 10, explains what to fix, ranks them on a leaderboard, and lets them challenge mates to beat their scores.</p>
+<p>Users film their training on a phone and upload a clip for each of the 10 techniques. One AI, the FSC Fighter Mind, scores each clip out of 10, explains what to fix, ranks them on a leaderboard, and lets them send a mate a challenge link on any move to see who's ahead.</p>
 <table>
 <thead>
 <tr>
@@ -118,11 +118,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>25% of sign-ups</td>
 </tr>
 <tr>
-<td>Mate invites sent</td>
+<td>Challenge links sent</td>
 <td>5,000 of 5,000</td>
 </tr>
 <tr>
-<td>Invite-to-sign-up conversion</td>
+<td>Challenge link to sign-up conversion</td>
 <td>30%</td>
 </tr>
 <tr>
@@ -158,7 +158,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Mate invite cap</td>
-<td>5,000 invites in total across all users</td>
+<td>5,000 challenge links in total across all users (each new link uses one)</td>
 </tr>
 <tr>
 <td>Techniques</td>
@@ -194,7 +194,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Prize entries</td>
-<td>1 per 10/10 score, 1 bonus per mate challenge won</td>
+<td>1 per 10/10 score. Challenges earn no entries</td>
 </tr>
 </tbody>
 </table>
@@ -245,7 +245,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Mates and challenges</td>
-<td>Add mates (from the 5,000 invite pool), compare all 10 moves, send and accept challenges</td>
+<td>Share a challenge link on a scored move (WhatsApp, text, email, copy link); mates join by opening it; compare all 10 moves; challenge list shows my best vs their best and who's ahead. No accept/decline, no expiry, no win state</td>
 </tr>
 <tr>
 <td>Community</td>
@@ -543,16 +543,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>user, technique, best attempt, best score</td>
 </tr>
 <tr>
-<td>Mate link</td>
-<td>user, mate, invite id, status</td>
-</tr>
-<tr>
-<td>Invite</td>
-<td>id, sender, recipient (email or username), status, created</td>
-</tr>
-<tr>
 <td>Challenge</td>
-<td>id, from, to, technique, score to beat, status (open, won, lost, expired)</td>
+<td>code (unique), from user, to user (empty until the link is opened), technique, created. One row per pair per technique. No status: who's ahead is read live from both users' best scores. Mates are the people you share a challenge with (no separate mates or invites table)</td>
 </tr>
 <tr>
 <td>Chat message</td>
@@ -560,7 +552,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Prize entry</td>
-<td>user, source (10/10 or challenge win), attempt or challenge, created</td>
+<td>user, attempt (10/10 only), created</td>
 </tr>
 <tr>
 <td>Season counters</td>
@@ -571,12 +563,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <p><strong>Rules the backend must enforce</strong> (never only in the app)</p>
 <ol>
 <li>Sign-ups stop at 5,000; later sign-ups join the waitlist. Use an atomic counter so two people cannot take the last place.</li>
-<li>Mate invites stop at 5,000 across all users, again with an atomic counter.</li>
+<li>Challenge links stop at 5,000 across all users, again with an atomic counter. A link can only be created on a technique the user has scored; one challenge per pair per technique; you can't open your own link.</li>
 <li>Each user has at most 5 uploads per technique (50 in total); the 6th upload on a technique is refused. All 5 clips are kept and can be replayed.</li>
 <li>A new upload deletes the previous clip for that technique once the new one is stored; the best score is kept.</li>
 <li>Clips over 60 seconds or 100MB are refused server-side as well as in the app.</li>
 <li>No uploads, scores or entries after 11:59pm UK time on 28 February 2027.</li>
-<li>Prize entries are created only by the server: one per 10/10, one per challenge won.</li>
+<li>Prize entries are created only by the server: one per 10/10. Challenges never create entries.</li>
 </ol>
 <p><strong>Endpoints (proposed)</strong></p>
 <ul>
@@ -585,7 +577,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li><code>GET /attempts/{id}</code> (status, score, sub-scores, key moments), <code>POST /attempts/{id}/chat</code></li>
 <li><code>GET /techniques</code>, <code>POST /techniques/{id}/chat</code></li>
 <li><code>GET /leaderboard?scope=overall|technique&amp;id=</code></li>
-<li><code>POST /invites</code>, <code>GET /mates</code>, <code>POST /challenges</code>, <code>POST /challenges/{id}/accept</code></li>
+<li><code>POST /challenges</code> (technique; returns the share link), <code>GET /c/{code}</code> (opens the link and links the mate after sign-in), <code>GET /challenges</code> (each with both best scores)</li>
 <li><code>POST /community/posts</code> (10/10 only), <code>DELETE /community/posts/{id}</code></li>
 </ul>
 <p><strong>Open technical questions</strong></p>
@@ -612,8 +604,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>The 5,001st sign-up joins the waitlist; 100 simultaneous sign-ups for the last 10 places give exactly 10 accounts</td>
 </tr>
 <tr>
-<td>Invite cap</td>
-<td>The 5,001st invite is refused with the sold-out message; counter never goes over 5,000</td>
+<td>Challenge link cap</td>
+<td>The 5,001st link is refused with the sold-out message; counter never goes over 5,000</td>
 </tr>
 <tr>
 <td>Clip length</td>
@@ -641,7 +633,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Season end</td>
-<td>Uploads, invites and challenges refused after 11:59pm UK time on 28 Feb 2027</td>
+<td>Uploads and new challenge links refused after 11:59pm UK time on 28 Feb 2027</td>
 </tr>
 <tr>
 <td>Age and Terms</td>
@@ -649,7 +641,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Prize entries</td>
-<td>One entry per 10/10, one per challenge won; none from client-side calls</td>
+<td>One entry per 10/10 only; none from challenges or client-side calls</td>
 </tr>
 <tr>
 <td>Scoring consistency</td>
@@ -663,8 +655,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li>Portrait, landscape, slow-motion and 4K clips; clips with no person or two people in frame.</li>
 <li>Two devices uploading for the same technique at once.</li>
 <li>Account deleted mid-season: clips, scores, entries and mate links removed.</li>
-<li>Mate invite to someone already signed up, or to yourself.</li>
-<li>Challenge accepted after the challenger deletes their account.</li>
+<li>Opening your own challenge link; opening a link for a pair and technique that already has a challenge; a link opened by someone already signed up.</li>
+<li>Challenge list after the other person deletes their account (row disappears, no error).</li>
 <li>Time zones around the season deadline.</li>
 </ul>
 <p><strong>Devices and browsers</strong></p>
@@ -684,7 +676,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <tbody>
 <tr>
 <td>promo_viewed, promo_clicked</td>
-<td>source (homepage, nav, invite link)</td>
+<td>source (homepage, nav, challenge link)</td>
 </tr>
 <tr>
 <td>signup_started, signup_completed, waitlist_joined</td>
@@ -707,11 +699,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>attempt or technique, suggested or typed</td>
 </tr>
 <tr>
-<td>invite_sent, invite_accepted</td>
-<td>invites left at the time</td>
+<td>challenge_link_created, challenge_link_opened</td>
+<td>technique, share method, links left at the time</td>
 </tr>
 <tr>
-<td>challenge_sent, challenge_accepted, challenge_resolved</td>
+<td>challenge_lead_changed</td>
 <td>technique, outcome</td>
 </tr>
 <tr>
@@ -726,12 +718,12 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </table>
 <p><strong>Season dashboard</strong></p>
 <ul>
-<li>Places filled of 5,000 and invites sent of 5,000, by day.</li>
+<li>Places filled of 5,000 and challenge links sent of 5,000, by day.</li>
 <li>Sign-up funnel: promo view, start, complete, first upload, all 10 techniques.</li>
 <li>Uploads per day and attempts per technique: which techniques are hardest.</li>
 <li>Score distribution per technique and number of 10/10s.</li>
 <li>Weekly active uploaders and retention by sign-up week.</li>
-<li>Invite conversion and challenge activity.</li>
+<li>Challenge link open rate and link-to-sign-up conversion.</li>
 <li>Average scoring time and upload failure rate.</li>
 </ul>
 <p><strong>Privacy and retention</strong> (in line with the draft Privacy Policy)</p>
@@ -774,8 +766,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>All 5,000 places are taken. Join the waitlist for season two.</td>
 </tr>
 <tr>
-<td>I can't invite a mate.</td>
-<td>All 5,000 season one invites have been used.</td>
+<td>I can't send a challenge link.</td>
+<td>Either all 5,000 season one links have been used, or you haven't scored that move yet.</td>
 </tr>
 <tr>
 <td>When does the season end?</td>
@@ -783,7 +775,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>How do I win the backstage prize?</td>
-<td>Each 10/10 is one entry and each mate challenge you win is one bonus entry. The draw happens after the season closes.</td>
+<td>Each 10/10 is one entry. Challenges don't earn entries. The draw happens after the season closes.</td>
 </tr>
 <tr>
 <td>Can I train against one fighter's Mind?</td>
@@ -806,7 +798,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <p><strong>Moderation</strong></p>
 <ul>
 <li>Every #Perfect10s post passes through a moderation queue before it is public (to be confirmed: automatic screening plus spot checks).</li>
-<li>A report button on every community post and every mate profile.</li>
+<li>A report button on every community post and every challenge.</li>
 <li>Content that breaks the Terms is removed and the account warned or suspended.</li>
 </ul>
 </section><section id="legal-and-open-questions" data-role="all"><h2>Legal and open questions</h2>
