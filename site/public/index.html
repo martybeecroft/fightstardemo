@@ -402,6 +402,20 @@ tr.me td{border-bottom-color:rgba(65,200,255,.3)}
 .xm img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 24px -4px rgba(65,200,255,.55)}
 .xm p{color:var(--fs);font-size:15px}
 .xm .btn{margin-top:auto}
+.flist{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.flist li{display:grid;grid-template-columns:32px 56px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--fl);border-radius:16px;padding:10px 16px 10px 12px}
+.flist .fno{font:900 italic 20px/1 "Barlow Condensed",sans-serif;color:var(--fs)}
+.flist .fph{width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--cyan)}
+.flist .fph img{width:100%;height:100%;object-fit:cover}
+.flist b{display:block}
+.flist .fnm b{font:800 italic 20px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.flist small{display:block;color:var(--fs);font-size:12.5px;margin-top:3px}
+.flist .fsg{text-align:right}.flist .fsg b{font-size:14px;color:var(--cyan)}
+.flist .fsg small{margin:0 0 2px}
+.flist .fbm{font:900 italic 26px/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:right;min-width:58px}
+.flist .fbm small{font:600 10px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+@media(max-width:1000px){.flist{grid-template-columns:1fr}}
+@media(max-width:560px){.flist li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:10px 12px}.flist .fno{display:none}.flist .fph{width:44px;height:44px}.flist .fsg{grid-column:2/3;text-align:left;margin-top:-4px}.flist .fsg small{display:none}.flist .fbm{grid-row:1/3;grid-column:3}}
 .mstudio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:30px;background:linear-gradient(120deg,rgba(43,123,255,.14),rgba(65,200,255,.05) 55%,transparent),var(--card);border:1px solid var(--fl);border-radius:22px;padding:28px 30px}
 .mav{display:flex;padding-left:16px}
 .mav img{width:76px;height:76px;border-radius:50%;margin-left:-16px;border:3px solid var(--bg);box-shadow:0 0 24px -4px rgba(65,200,255,.55)}
@@ -962,9 +976,8 @@ a.lgl{color:var(--cyan)}
     <div class="wrap">
       <p class="eye">The fighters behind the Mind</p>
       <h2 class="h h2">One Mind. <span class="blue">10 fighters.</span></h2>
-      <p class="lead">The FSC Fighter Mind is made from the techniques of ten Fightstar fighters. Each one brings a signature technique to season one's Top 10. Tap a fighter to see theirs.</p>
-      <div class="car"><div class="track" id="fl" tabindex="0" aria-label="Fighters"></div><button class="cprev" type="button" aria-label="Previous fighters">‹</button><button class="cnext" type="button" aria-label="Next fighters">›</button></div>
-      <div class="fd" id="fd"></div>
+      <p class="lead">The FSC Fighter Mind is made from the techniques of ten Fightstar fighters. Each one brings a signature technique to season one's Top 10.</p>
+      <ol class="flist" id="fl" aria-label="The 10 fighters"></ol>
       <p class="mock" style="margin-top:12px">Mockup: apart from Kenu Suthakaran, Ihor Potieria and Modestas Bukauskas, names are made up and photos are repeated placeholders.</p>
     </div>
   </section>
@@ -1407,11 +1420,9 @@ const F=[
 const FIMG=f=>`<img src="${IMG[f.img]}" alt="${f.n}" style="object-position:${f.p||'50% 12%'};${f.fl?'transform:scaleX(-1)':''}">`;
 $('#pf').innerHTML=dup(F.map(f=>`<a class="fc sm" href="#fighter-mind" data-jump="fi" data-pick="${f.id}"><span class="fp">${FIMG(f)}</span><span class="dvc">${f.dv}</span><span class="fn"><small>${f.sn}</small><b>${f.n}</b></span></a>`).join(''));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)S.view=a.dataset.pick});
-const drawF=()=>{const cur=F.find(f=>f.id===(S.view||'k'))||F[0];
- $('#fl').innerHTML=dup(F.map(f=>`<button type="button" class="fc${f.id===cur.id?' sel':''}" data-view="${f.id}" aria-pressed="${f.id===cur.id}"><span class="fp">${FIMG(f)}</span><span class="dvc">${f.dv}</span><span class="fn"><small>${f.sn}</small><b>${f.n}</b></span></button>`).join(''));
- $('#fd').innerHTML=`<div class="fd-pic">${FIMG(cur)}<span class="scan"></span><span class="slash"></span></div><div class="fd-body"><p class="nick">${cur.k} · ${cur.r} followers</p><h3 class="h h2">${cur.n}</h3><div class="tags">${cur.t.map(x=>`<span>${x}</span>`).join('')}</div><ul>${cur.u.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="fd-top"><p class="eye" style="margin:0">Signature technique in the Mind</p><h3 class="h h3" style="font-size:28px">${cur.sn}</h3><p style="color:var(--fs);font-size:14px">Benchmark score <b style="color:var(--gold)">${cur.bm.toFixed(1)}</b> · one of season one's Top 10</p><ol>${topFor(cur.id).map((r,i)=>`<li><span class="rk">${i+1}</span><span class="av">${r.n[0]}</span><span>${r.n}<small>closest to the benchmark</small></span><b>${r.a}</b></li>`).join('')}</ol><a class="btn demo sm" href="#demo" data-top="${cur.sig}">Watch the technique</a></div>`};
+const drawF=()=>{
+ $('#fl').innerHTML=F.map((f,i)=>`<li><span class="fno">${String(i+1).padStart(2,'0')}</span><span class="fph">${FIMG(f)}</span><span class="fnm"><b>${f.n}</b><small>${f.k} · ${f.dv}</small></span><span class="fsg"><small>Signature technique</small><b>${f.sn}</b></span><span class="fbm">${f.bm.toFixed(1)}<small>benchmark</small></span></li>`).join('')};
 const topFor=id=>{const k=F.findIndex(f=>f.id===id)+2;const ix=Math.floor(rnd(k*13)*15);return [0,1,2].map(j=>({n:NAMES[(ix+j*4)%NAMES.length],a:(9.5-j*0.12-rnd(k+j)*0.06).toFixed(1)}))};
-$('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;S.view=b.dataset.view;const sl=$('#fl').scrollLeft;drawF();$('#fl').scrollLeft=sl});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-top]');if(a)window.__dmOpen={tab:'top',move:a.dataset.top}});
 
 /* leaderboard */
@@ -1527,7 +1538,7 @@ $('#m-f').addEventListener('submit',e=>{e.preventDefault();const em=$('#m-e').va
 });
 $('#nl').addEventListener('submit',e=>{e.preventDefault();toast('Mockup: newsletter sign-up is not connected.')});
 
-FSC.paint();drawF();drawM();drawC();drawX();paintUser();car('#pf');car('#fl');route();
+FSC.paint();drawF();drawM();drawC();drawX();paintUser();car('#pf');route();
 const scrollToSel=()=>{const s=$('#fl .fc.sel:not([data-clone])');if(s)$('#fl').scrollLeft=s.offsetLeft-$('#fl').offsetLeft-16};addEventListener('hashchange',()=>setTimeout(scrollToSel,80));scrollToSel();
 }
 </script>
