@@ -91,9 +91,10 @@ header.top .wrap{display:flex;align-items:center;gap:26px;height:68px}
 .p-phone .c1{left:0;top:18%}.p-phone .c2{right:0;bottom:20%}
 .p-phone .c2 strong{color:var(--gold)}
 .by{display:flex;align-items:center;gap:10px;color:var(--fs);font-size:14px;margin-top:22px;flex-wrap:wrap}
-.by img{height:20px;width:auto}
+.by img{height:48px;width:auto}
 #fighter-mind .by{font-size:16px;gap:12px}
-#fighter-mind .by img{height:40px}
+#fighter-mind .by img{height:76px}
+@media(max-width:560px){.by img{height:40px}#fighter-mind .by img{height:58px}}
 @media(max-width:860px){.p-top{grid-template-columns:1fr}.p-phone{min-height:0;padding:20px 0}.p-phone .chip{display:none}}
 .p-fighters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
 .pf{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.3;border:1px solid var(--fl);cursor:pointer;text-decoration:none;color:var(--ink);display:block}
@@ -776,7 +777,7 @@ a.lgl{color:var(--cyan)}
             <a class="btn gh" href="#fighter-mind" data-jump="lb">See the leaderboard</a>
           </div>
           <div data-cap="signup"></div>
-          <div class="by"><span>Brought to you by</span><img src="a/minds_logo_white.png" alt="Minds"><span>from Animoca Brands</span></div>
+          <div class="by"><span>Brought to you by</span><img src="a/minds_logo_white.png" alt="Minds by Animoca Brands"></div>
         </div>
         <div class="p-phone">
           <img class="ph" src="a/hero_phone.jpg" alt="The app's move analysis screen scoring a kick 8.7 out of 10">
@@ -942,7 +943,7 @@ a.lgl{color:var(--cyan)}
           <div class="ctas"><button class="btn bl" type="button" data-toast="Upload opens in the app. This is a mockup.">Upload a session</button><button class="btn gh" type="button" data-go="ma">Challenge a mate</button></div>
         </div>
         <div data-cap="signup"></div>
-          <div class="by"><span>Brought to you by</span><img src="a/minds_logo_white.png" alt="Minds"><span>from Animoca Brands</span></div>
+          <div class="by"><span>Brought to you by</span><img src="a/minds_logo_white.png" alt="Minds by Animoca Brands"></div>
       </div>
       <div class="pic">
         <img class="bgp" src="a/arena.jpg" alt="">
@@ -1987,7 +1988,10 @@ const help={test:'',edit:'Edit: click any outlined text on the page to change it
 /* editable targets */
 const markEditable=()=>{
   $$(DATA).forEach(z=>z.classList.add('rv-data-zone'));
-  const els=$$(TXT).filter(el=>!el.closest(UI)&&tx(el)&&!(el.matches('a,button,label')&&el.querySelector(TXT)));
+  const own=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  const SKIP='script,style,noscript,option,select,textarea,input,svg,svg *,title';
+  const els=[...new Set([...$$(TXT).filter(el=>!el.closest(UI)&&tx(el)&&!(el.matches('a,button,label')&&el.querySelector(TXT))),
+    ...$$('body *').filter(el=>!el.closest(UI)&&!el.matches(SKIP)&&own(el))])];
   const set=new Set(els);
   els.forEach(el=>{let p=el.parentElement,top=true;while(p){if(set.has(p)){top=false;break}p=p.parentElement}if(top){el.setAttribute('data-rv-ed','');el.contentEditable='true';el.spellcheck=true}});
   $$('img').filter(i=>!i.closest(UI)&&!i.closest(DATA)).forEach(i=>i.setAttribute('data-rv-img',''));
