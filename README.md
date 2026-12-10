@@ -1,5 +1,7 @@
 # FSC Fighter Mind – Season One
 
+**New to the build? Start with [docs/HANDOVER.md](docs/HANDOVER.md).**
+
 Concept mockup and team brief for **FSC Fighter Mind**, the AI training tool from Fightstar Championship, brought to you by Minds from Animoca Brands.
 
 | Folder | What it is | Live on Netlify |
@@ -34,4 +36,4 @@ Open either page and use the toolbar at the bottom: **Test**, **Edit** (click te
 
 ## Deploys
 
-Both Netlify projects are linked to this repo. Every push to `main` redeploys `site/` to fsc-fighter-mind and `brief/` to fsc-fighter-mind-brief.
+`site/` is linked: every push to `main` redeploys fsc-fighter-mind. `brief/` is deployed by hand (not yet linked to Git).
