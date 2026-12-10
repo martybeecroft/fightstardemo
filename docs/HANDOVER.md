@@ -1,4 +1,4 @@
-# FSC Fighter Mind: build handover
+# FSC MMA Mind: build handover
 
 **Season One · launch Sat 19 Dec 2026 (FSC event, The O2) · competition closes 11:59pm UK time, Sun 28 Feb 2027**
 
@@ -8,13 +8,13 @@ FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 10 Dec 202
 
 ## 1. Read this first
 
-FSC Fighter Mind is a free, mobile-first web app. Fans film themselves doing one of **10 signature techniques** from 10 Fightstar fighters. An AI scores each clip out of 10. The **FSC Fighter Mind**, an AI coach, then explains how to improve. The user's best score on each technique adds up to a total **out of 100**, which ranks them on a season leaderboard. Whoever is **top of the leaderboard when the season closes** wins two backstage passes to Fightstar's next event at The O2 in 2027.
+FSC MMA Mind is a free, mobile-first web app. Fans film themselves doing one of **10 signature techniques** from 10 Fightstar fighters. An AI scores each clip out of 10. The **FSC MMA Mind**, an AI coach, then explains how to improve. The user's best score on each technique adds up to a total **out of 100**, which ranks them on a season leaderboard. Whoever is **top of the leaderboard when the season closes** wins two backstage passes to Fightstar's next event at The O2 in 2027.
 
 **What's in this repo is a clickable prototype.** It's a single-file HTML mockup with sample data, made to agree the product and the screens. **It is not production code.** Use it as the reference for layout, copy and behaviour, and build the real app properly behind it.
 
 | What | Where |
 | --- | --- |
-| Prototype site (homepage, FSC Fighter Mind page, logged-in demo, Terms, Privacy) | https://fsc-fighter-mind.netlify.app |
+| Prototype site (homepage, FSC MMA Mind page, logged-in demo, Terms, Privacy) | https://fsc-fighter-mind.netlify.app |
 | Team brief (PM, Design, Dev, Testing, Data, Support) | https://fsc-fighter-mind-brief.netlify.app |
 | Launch tracker (master copy, live Google Sheet; ask Martin for access) | https://docs.google.com/spreadsheets/d/1CtdrZ3Cxx-ocEiZgpiM5WOURVtrM9UAh0Y2hXZ_w-5o/edit |
 | This repo | https://github.com/martybeecroft/fightstardemo |
@@ -28,7 +28,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | Rule | Decision |
 | --- | --- |
 | Techniques | 10 techniques, each with one fighter benchmark video (narrated) and a benchmark score |
-| The Mind | One combined **FSC Fighter Mind** built from all 10 fighters. No per-fighter Minds in Season One |
+| The Mind | One combined **FSC MMA Mind** built from all 10 fighters. No per-fighter Minds in Season One |
 | Uploads | **5 per technique, 50 per user** in total |
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
 | Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
@@ -75,7 +75,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 
 ### Challenge a mate (deliberately simple)
 1. On any move they've **scored**, the user taps **Challenge a mate**.
-2. A share sheet opens with WhatsApp, Text, Email and Copy link. The message is *"Beat my 8.7 roundhouse kick on the FSC Fighter Mind"* plus a link.
+2. A share sheet opens with WhatsApp, Text, Email and Copy link. The message is *"Beat my 8.7 roundhouse kick on the FSC MMA Mind"* plus a link.
 3. The mate opens the link and signs up or signs in. The pair are now linked on that move.
 4. Both see a **Challenges** list showing the move, my best, their best, and who's ahead. It's read live from best scores.
 
@@ -95,7 +95,7 @@ All of this is proposed, not built. AWS London (`eu-west-2`); keep all data in t
 
 | Part | Proposal |
 | --- | --- |
-| Web app | Mobile-first SPA on its own subdomain, not an iframe in the FSC site (iframes break login pop-ups and mobile file pickers). The domain is still open (D04); `fightermind.fightstarchampionship.com` was suggested |
+| Web app | Mobile-first SPA on its own subdomain, not an iframe in the FSC site (iframes break login pop-ups and mobile file pickers). The domain is still open (D04); `mmamind.fightstarchampionship.com` was suggested |
 | API | Checks the login token on every request; enforces the caps, attempt limits, season close and 18+ rule |
 | Storage | Private S3 bucket for clips; signed URLs for upload and playback. AB (Animoca Brands) owns storage and deletion. Clips are deleted 90 days after the season ends unless advised otherwise |
 | Database | Postgres for records; Redis for the atomic caps and leaderboard ranks |
@@ -196,7 +196,7 @@ Already settled: keep all 5 clips (D01), the prize (D11), top of the leaderboard
 
 ```
 site/                  the prototype (auto-deploys to fsc-fighter-mind.netlify.app on push to main)
-  public/index.html    everything: homepage, Fighter Mind page, demo, Terms, Privacy, review editor
+  public/index.html    everything: homepage, MMA Mind page, demo, Terms, Privacy, review editor
   public/a/            images and short technique clips used by the prototype
   netlify/functions/review.mts   stores team edits/comments (Netlify Blobs) at /api/review
 brief/                 the team brief (deployed by hand; not yet linked to Git)

@@ -1,12 +1,12 @@
-# FSC Fighter Mind – Season One
+# FSC MMA Mind – Season One
 
 **New to the build? Start with [docs/HANDOVER.md](docs/HANDOVER.md).**
 
-Concept mockup and team brief for **FSC Fighter Mind**, the AI training tool from Fightstar Championship, brought to you by Minds from Animoca Brands.
+Concept mockup and team brief for **FSC MMA Mind**, the AI training tool from Fightstar Championship, brought to you by Minds from Animoca Brands.
 
 | Folder | What it is | Live on Netlify |
 | --- | --- | --- |
-| `site/` | Fightstar homepage mockup, FSC Fighter Mind landing page, logged-in demo, draft Terms and Privacy | https://fsc-fighter-mind.netlify.app |
+| `site/` | Fightstar homepage mockup, FSC MMA Mind landing page, logged-in demo, draft Terms and Privacy | https://fsc-fighter-mind.netlify.app |
 | `brief/` | Season one project brief for PM, Design, Dev, Testing, Data and Support | https://fsc-fighter-mind-brief.netlify.app |
 
 Both are static pages in `public/`, plus one Netlify Function (`netlify/functions/review.mts`) that stores the team's shared edits and comments in Netlify Blobs at `/api/review`.
