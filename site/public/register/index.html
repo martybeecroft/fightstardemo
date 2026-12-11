@@ -389,6 +389,54 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
   @keyframes mq{to{transform:translateX(-50%)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i,.air img,.air .ld i{animation:none}}
+
+/* AIR Kit look-alike (demo) */
+.dlg.ak{width:min(400px,100%);background:#000;border:1px solid #26262b;border-radius:28px 28px 0 0;padding:30px 24px calc(18px + env(safe-area-inset-bottom));font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#fff;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(min-width:700px){.dlg.ak{border-radius:28px}}
+.dlg.ak button,.dlg.ak input{font-family:inherit}
+.dlg.ak .grab{background:#3a3a40}
+.dlg.ak .x{color:#8e8e96;font-size:28px;right:8px;top:8px}
+.ak-demo{position:absolute;left:14px;top:14px;font:600 11px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#8e8e96;border:1px solid #333339;border-radius:999px;padding:5px 8px}
+.ak-logo{display:grid;place-items:center;width:72px;height:72px;margin:18px auto 18px;border-radius:18px;background:radial-gradient(circle at 30% 20%,#23314f,#0b0f17 70%);border:1px solid #2a2f3a}
+.ak-logo img{width:46px;height:46px;border-radius:50%}
+.dlg.ak .ak-h{font-family:inherit;font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.01em;text-transform:none;margin:0 0 20px}
+.ak-em{display:flex;align-items:center;gap:8px;background:#1c1c1f;border:1px solid #2c2c31;border-radius:16px;padding:6px 6px 6px 16px;transition:border-color .2s,box-shadow .2s}
+.ak-em:focus-within{border-color:#6a67ff;box-shadow:0 0 0 3px rgba(106,103,255,.22)}
+.ak-em input{flex:1;min-width:0;height:44px;background:none;border:0;color:#fff;font-size:16px;outline:none}
+.ak-em input::placeholder{color:#7c7c84}
+.ak-em button{flex:none;width:38px;height:38px;border:0;border-radius:11px;background:#5b57f5;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.ak-em button:hover{background:#6a67ff}
+.ak-or{display:flex;align-items:center;gap:14px;margin:20px 0;color:#8e8e96;font-size:15px}
+.ak-or::before,.ak-or::after{content:"";flex:1;height:1px;background:#2c2c31}
+.ak-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 16px;border-radius:999px;border:1px solid #d9d9de;background:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.ak-btn:hover{background:#141416}
+.ak-btn.pri{background:#5b57f5;border-color:#5b57f5}
+.ak-btn.pri:hover{background:#6a67ff;border-color:#6a67ff}
+.ak-btn:focus-visible,.ak-em button:focus-visible,.ak-rs:focus-visible{outline:2px solid #a9a7ff;outline-offset:2px}
+.ak-pw{margin-top:22px;font-size:14px;color:#c9c9cf}.ak-pw b{color:#fff;letter-spacing:.02em}
+.ak-note{margin-top:14px;padding-top:12px;border-top:1px dashed #2c2c31;font:13px/1.5 var(--ui);color:#8e8e96}
+.ak-note a,.ak-note .lnk{color:#a9a7ff;padding:0;font-size:13px}
+.ak-sub{color:#b3b3ba;font-size:16px;line-height:1.45}
+.ak-sub b{color:#fff;font-weight:500;word-break:break-all}
+.ak-code{position:relative;margin:22px 0 18px}
+.ak-code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;z-index:1;cursor:text}
+.ak-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ak-boxes i{height:56px;border:1px solid #3a3a40;border-radius:12px;background:#121214;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:600;color:#fff;transition:border-color .15s,box-shadow .15s}
+.ak-code:focus-within .ak-boxes i.cur{border-color:#6a67ff;box-shadow:0 0 0 3px rgba(106,103,255,.25)}
+.ak-rs{margin-top:14px;border:0;background:none;color:#a9a7ff;font-size:15px;font-weight:600;cursor:pointer;min-height:36px}
+.ak-rs:disabled{color:#6b6b73;cursor:default}
+.ak-pill{display:inline-block;margin:-8px 0 20px;padding:6px 12px;border-radius:999px;background:#1c1c1f;color:#b3b3ba;font-size:15px}
+.ak-pill b{color:#fff}
+.ak-list{list-style:none;margin:12px 0 22px;padding:0;border-radius:16px;overflow:hidden;text-align:left;display:grid;gap:2px}
+.ak-list li{background:#1c1c1f;padding:12px 16px}
+.ak-list b{display:block;color:#fff;font-size:17px;font-weight:500;word-break:break-all}
+.ak-list span{color:#8e8e96;font-size:14px}
+.ak-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ak-wait{padding:60px 0 24px;display:grid;justify-items:center;gap:16px;color:#b3b3ba;font-size:16px}
+.ak-spin{width:36px;height:36px;border-radius:50%;border:3px solid #2c2c31;border-top-color:#6a67ff;animation:akspin .8s linear infinite}
+@keyframes akspin{to{transform:rotate(360deg)}}
+.ak-err{margin-top:12px;border-radius:12px;text-align:left;font-size:15px}
+@media(prefers-reduced-motion:reduce){.ak-spin{animation-duration:2.4s}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -719,10 +767,10 @@ $$('.faq details').forEach(d=>{const s=d.querySelector('summary');
 
 /* ===== sign-up sheet ===== */
 let last=null,tok=0;
-const open=(html,anim)=>{tok++;if(!$('#sheet').classList.contains('on'))last=document.activeElement;
-  $('#dlg').innerHTML=`<span class="grab" aria-hidden="true"></span><button class="x" type="button" data-x aria-label="Close">×</button><div class="${anim?'step-in':''}">${html}</div>`;
+const open=(html,anim,ak)=>{tok++;if(!$('#sheet').classList.contains('on'))last=document.activeElement;
+  $('#dlg').classList.toggle('ak',!!ak);$('#dlg').innerHTML=`<span class="grab" aria-hidden="true"></span><button class="x" type="button" data-x aria-label="Close">×</button>${ak?'<span class="ak-demo">Demo</span>':''}<div class="${anim?'step-in':''}">${html}</div>`;
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';
-  setTimeout(()=>{const f=$('#dlg input[type=text],#dlg input[type=email]')||$('#dlg .btn');f&&f.focus({preventScroll:true})},60)};
+  setTimeout(()=>{const f=$('#dlg [data-f]')||$('#dlg input[type=text],#dlg input[type=email]')||$('#dlg .btn');f&&f.focus({preventScroll:true})},60)};
 const close=()=>{tok++;$('#sheet').classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus({preventScroll:true})};
 
 function start(){
@@ -732,25 +780,77 @@ function start(){
     <button class="btn go full" type="button" data-air>Continue with AIR Kit</button>
     <p class="sm" style="text-align:center">Free · 18+ only · UK</p>`);
 }
+/* Look-alike of the AIR Kit sign-in (Log in or sign up -> email code -> consent).
+   Demo only: in production air.login() opens AIR's own window and returns the user. */
+const AK_LOGO=`<span class="ak-logo" aria-hidden="true"><img src="/a/roundel_mk.png" alt=""></span>`;
+const AK_FOOT=`<p class="ak-pw">Powered by <b>AIR</b></p>`;
+const AK_NOTE=t=>`<p class="ak-note">${t} How we use your email: <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a></p>`;
+const mask=e=>{const i=e.indexOf('@');return e.slice(0,Math.min(3,i))+'****'+e.slice(i)};
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const shake=(msg,focus)=>{const e=$('#err');e.hidden=false;e.textContent=msg;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');focus&&focus.focus()};
+let draft='',viaGoogle=false;
 function air(){
-  open(`<p class="eye">AIR Kit</p><h2 class="h" id="s-h">Sign in with AIR Kit</h2>
-    <p class="sm">Your AIR Kit account is your FSC MMA Mind login. We'll also use this email to tell you when season one opens.</p>
-    <form class="form" id="fe" novalidate>
-      <label>Email<input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(draft)}"></label>
-      <div class="err" id="err" hidden></div>
-      <button class="btn go full" type="submit">Continue</button>
+  open(`${AK_LOGO}<h2 class="ak-h" id="s-h">Log in or sign up</h2>
+    <form class="ak-em" id="fe" novalidate>
+      <input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-label="Email address" value="${esc(draft)}">
+      <button type="submit" aria-label="Continue with email"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
     </form>
-    <p class="sm" style="margin-top:12px;font-size:14px">How we use your email: <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a></p>
-    <p class="mock" style="margin-top:6px;text-align:center">Demo: nothing is sent. Your email stays in this browser.</p>`,true);
+    <div class="err ak-err" id="err" hidden></div>
+    <div class="ak-or"><span>or</span></div>
+    <button class="ak-btn" type="button" data-google><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+    ${AK_FOOT}${AK_NOTE('Demo of the AIR Kit sign-in: nothing is sent, and your email stays in this browser.')}`,true,true);
 }
-let draft='';
 function airEmail(f){
-  const em=f.em.value.trim(),e=$('#err');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.hidden=false;e.textContent=em?"That email doesn't look right. Check it and try again.":'Please enter your email.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');f.em.focus();return}
-  draft=em;
-  open(`<div class="air"><img src="/a/roundel_mk.png" alt=""><span>Connecting to AIR Kit</span><span class="ld" aria-hidden="true"><i></i><i></i><i></i></span></div>`,true);
-  const t=tok;
-  setTimeout(()=>{if(t!==tok)return;
+  const em=f.em.value.trim();
+  if(!okEmail(em))return shake(em?"That email doesn't look right. Check it and try again.":'Please enter your email.',f.em);
+  draft=em;viaGoogle=false;code();
+}
+function google(){
+  const f=$('#fe'),em=f?f.em.value.trim():draft;
+  if(!okEmail(em))return shake('Demo: type your email above first. Real Google sign-in would use your Google account.',f&&f.em);
+  draft=em;viaGoogle=true;verify();
+}
+let rsT=0;
+function code(){
+  open(`<h2 class="ak-h" id="s-h" style="margin-top:22px">Enter email verification code</h2>
+    <p class="ak-sub">Enter the code we sent to<br><b>${esc(draft)}</b></p>
+    <form class="ak-code" id="fc" novalidate>
+      <input type="text" name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" data-f>
+      <div class="ak-boxes" aria-hidden="true">${'<i></i>'.repeat(6)}</div>
+    </form>
+    <div class="err ak-err" id="err" hidden></div>
+    <p class="ak-sub">Check your spam folder if you can't find it in your inbox</p>
+    <button type="button" class="ak-rs" data-resend disabled>Resend code (60s)</button>
+    ${AK_FOOT}<p class="ak-note">Demo: no email is sent. Type any 6 digits, or <button type="button" class="lnk" data-democode>fill it for me</button>. <button type="button" class="lnk" data-air>Use a different email</button></p>`,true,true);
+  boxes('');resend(60);
+}
+function resend(n){
+  const t=tok;clearInterval(rsT);
+  const b=$('[data-resend]');if(!b)return;
+  const tickR=()=>{if(t!==tok||!b.isConnected)return clearInterval(rsT);b.disabled=n>0;b.textContent=n>0?`Resend code (${n}s)`:'Resend code';n--};
+  tickR();rsT=setInterval(tickR,1000);
+}
+function boxes(v){
+  $$('.ak-boxes i').forEach((b,i)=>{b.textContent=v[i]||'';b.classList.toggle('cur',i===Math.min(v.length,5))});
+}
+function codeInput(inp){
+  const v=inp.value.replace(/\D/g,'').slice(0,6);inp.value=v;boxes(v);
+  const e=$('#err');if(e)e.hidden=true;
+  if(v.length===6){inp.blur();verify()}
+}
+function verify(){
+  open(`<div class="ak-wait" role="status"><span class="ak-spin" aria-hidden="true"></span><p>${viaGoogle?'Signing in with Google':'Verifying'}…</p></div>${AK_FOOT}`,true,true);
+  const t=tok;setTimeout(()=>{if(t===tok)consent()},RM?200:900);
+}
+function consent(){
+  open(`${AK_LOGO}<h2 class="ak-h" id="s-h">Continue to<br>FSC MMA Mind</h2>
+    <p class="ak-pill">with <b>${esc(mask(draft))}</b></p>
+    <p class="ak-sub" style="text-align:left">FSC MMA Mind will have access to the following info:</p>
+    <ul class="ak-list"><li><b>${esc(mask(draft))}</b><span>Email address</span></li><li><b>Account ID</b><span>AIR account info</span></li></ul>
+    <div class="ak-row"><button class="ak-btn" type="button" data-akno>Cancel</button><button class="ak-btn pri" type="button" data-akok data-f>Continue</button></div>
+    ${AK_FOOT}`,true,true);
+}
+function details(){
     open(`<p class="eye">Signed in with AIR Kit</p><h2 class="h" id="s-h">Nearly there</h2>
     <p class="who">Signed in as <b>${esc(draft)}</b> <button type="button" class="lnk" data-air>Not you?</button></p>
     <form class="form" id="f" novalidate>
@@ -762,7 +862,6 @@ function airEmail(f){
       <div class="err" id="err" hidden></div>
       <button class="btn go full" type="submit">${full()?'Join the waitlist':'Save my place'}</button>
     </form>`,true);
-  },RM?300:1300);
 }
 function submit(f){
   const fn=f.fn.value.trim();
@@ -800,14 +899,20 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-reg]'))return start();
   if(t.closest('[data-air]'))return air();
+  if(t.closest('[data-google]'))return google();
+  if(t.closest('[data-akok]'))return details();
+  if(t.closest('[data-akno]'))return start();
+  if(t.closest('[data-resend]')){resend(60);toast('Demo: code "resent". Nothing is actually sent.');return}
+  if(t.closest('[data-democode]')){const c=$('#fc input');if(c){c.value=String(Math.floor(100000+Math.random()*9e5));codeInput(c)}return}
   if(t.closest('[data-x]')||t.id==='sheet')return close();
   if(t.closest('[data-share]'))return share();
   if(t.closest('[data-copy]')){try{navigator.clipboard.writeText(url())}catch(err){}toast('Link copied. Send it to your mates.');return}
   if(t.closest('[data-sh]'))setTimeout(()=>toast('Opening… (demo)'),50);
   const b=t.closest('.burger');if(b){const h=$('header.top'),o=!h.classList.contains('open');h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
-  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;draft='';paint(false);close();toast('Reset. You can pre-register again.')}
+  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;draft='';viaGoogle=false;paint(false);close();toast('Reset. You can pre-register again.')}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();airEmail(e.target)}});
+document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();airEmail(e.target)}else if(e.target.id==='fc'){e.preventDefault();const c=e.target.c;if(c.value.length<6)shake('Enter all 6 digits.',c)}});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#fc'))codeInput(e.target)});
 addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('on'))return;
   if(e.key==='Escape')return close();
   if(e.key==='Tab'){const f=[...$('#dlg').querySelectorAll('a[href],button,input')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
