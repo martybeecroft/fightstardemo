@@ -223,6 +223,15 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | `a/coach3d.js` | the 3D setup guide (three.js) |
 | `finish()` | handles a completed upload |
 
+### Plan B: pre-registration page (`/register`)
+If uploads can't open on the launch date, `site/public/register/index.html` is a standalone page that can go live on its own:
+- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), how it works, the 10 moves, the prize, and an FAQ.
+- **Sign-up:** AIR Kit, first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over.
+- **Places:** pre-registering takes one of the 5,000 places, so the counter is the real sign-up count. When it's full, the button becomes "Join the waitlist".
+- **After sign-up:** their place number and a share link to `/register` for mates (a plain link, no challenge backend).
+- **Backend needed:** only sign-up, the places counter and one launch email. Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Uploads open soon".
+- **To confirm:** the launch email is treated as part of registration (not marketing), so legal should check that wording.
+
 **Throw away for production:**
 - The review editor: the toolbar at the bottom, the `rv-` classes and the second `<script>`.
 - The red Demo and Test buttons.

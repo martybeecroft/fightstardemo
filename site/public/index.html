@@ -2244,6 +2244,7 @@ body.has-bn #demo .bn{display:grid}
     <p class="dr-h">Jump to a step</p>
     <div class="dr-g">
       <button data-dr="start">1 · MMA Mind page</button>
+      <button data-dr="register">Plan B · Pre-register (/register)</button>
       <button data-dr="moves">2 · The 10 moves</button>
       <button data-dr="move">2 · Move page</button>
       <button data-dr="signup">3 · Sign up</button>
@@ -3949,6 +3950,7 @@ function review(k){
     case 'new':{const f=S.flags;S=blank();S.flags=f;save();go('moves');break}
     case 'returning':returning();go('home');break;
     case 'start':location.hash='#fighter-mind';break;
+    case 'register':location.href='/register/';break;
     case 'moves':go('moves');break;
     case 'move':go('move/round');break;
     case 'signup':S.user=null;S.wait=null;save();NEXT='film/round';go('move/round');setTimeout(()=>openSignup(),80);break;
