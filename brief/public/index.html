@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>40% of sign-ups</td>
 </tr>
 <tr>
-<td>Clips posted to #Perfect10s</td>
+<td>Challenge links shared (incl. Perfect 10 shares) and opened</td>
 <td>to be set after beta</td>
 </tr>
 </tbody>
@@ -233,7 +233,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Upload</td>
-<td>60s and 100MB checks, upload counter (x/5), processing steps; earlier clips stay saved</td>
+<td>Film in the app or upload a video; a 3D setup guide shows where to put the phone; 60s and 100MB checks, upload counter (x/5), processing steps; earlier clips stay saved and any clip can be deleted</td>
 </tr>
 <tr>
 <td>Session</td>
@@ -245,11 +245,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Mates and challenges</td>
-<td>Share a challenge link on a scored move (WhatsApp, text, email, copy link); mates join by opening it; compare all 10 moves; challenge list shows my best vs their best and who's ahead. No accept/decline, no expiry, no win state</td>
+<td>Share a challenge link on a scored move (WhatsApp, text, email, copy link); the link opens a challenge page (who sent it, their score, the move, the prize) where the mate signs up and films; challenge list shows my best vs their best and who's ahead. No accept/decline, no expiry, no win state</td>
 </tr>
 <tr>
-<td>Community</td>
-<td>Post 10/10 clips to #Perfect10s</td>
+<td>Perfect 10</td>
+<td>A celebration on a 10/10. The player shares it to their own socials as a score card plus a challenge link. No public feed on our side</td>
 </tr>
 <tr>
 <td>Load more Minds</td>
@@ -433,7 +433,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <tr>
 <td>Video storage and processing cost</td>
 <td>Budget overrun</td>
-<td>Caps: 5,000 users × 10 clips stored, old clips deleted</td>
+<td>Caps: 5,000 users × up to 50 clips stored (5 per technique)</td>
 </tr>
 <tr>
 <td>Caps fill slower than expected</td>
@@ -565,7 +565,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li>Sign-ups stop at 5,000; later sign-ups join the waitlist. Use an atomic counter so two people cannot take the last place.</li>
 <li>Challenge links stop at 5,000 across all users, again with an atomic counter. A link can only be created on a technique the user has scored; one challenge per pair per technique; you can't open your own link.</li>
 <li>Each user has at most 5 uploads per technique (50 in total); the 6th upload on a technique is refused. All 5 clips are kept and can be replayed.</li>
-<li>A new upload deletes the previous clip for that technique once the new one is stored; the best score is kept.</li>
+<li>Users can delete any clip. A deleted clip stops counting towards their best score but still uses one of the 5 uploads.</li>
 <li>Clips over 60 seconds or 100MB are refused server-side as well as in the app.</li>
 <li>No uploads or scores after 11:59pm UK time on 28 February 2027; the leaderboard freezes at that moment.</li>
 <li>The winner is read from the frozen overall leaderboard. Ties at the top are recorded and settled by a random draw between those tied.</li>
@@ -578,7 +578,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li><code>GET /techniques</code>, <code>POST /techniques/{id}/chat</code></li>
 <li><code>GET /leaderboard?scope=overall|technique&amp;id=</code></li>
 <li><code>POST /challenges</code> (technique; returns the share link), <code>GET /c/{code}</code> (opens the link and links the mate after sign-in), <code>GET /challenges</code> (each with both best scores)</li>
-<li><code>POST /community/posts</code> (10/10 only), <code>DELETE /community/posts/{id}</code></li>
+<li><code>DELETE /clips/{id}</code> (removes the clip; the upload still counts towards the 5)</li>
 </ul>
 <p><strong>Open technical questions</strong></p>
 <ul>
@@ -586,7 +586,6 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li>Hosting provider and region (UK or EU preferred for data protection).</li>
 <li>Web and app on one codebase, or separate?</li>
 <li>Sign in with Apple and Google: needed at launch?</li>
-<li>Moderation: automatic screening of uploads before they can be posted to #Perfect10s?</li>
 </ul>
 </section><section id="testing" data-role="test"><h2>Testing</h2>
 <p>Testing has to prove three things before launch: the caps and limits cannot be broken, scores are consistent enough to feel fair, and the whole flow works on the phones our audience uses.</p>
@@ -729,7 +728,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <p><strong>Privacy and retention</strong> (in line with the draft Privacy Policy)</p>
 <ul>
 <li>Analytics use pseudonymous user ids, never names, emails or clips.</li>
-<li>Replaced clips are deleted at upload; current clips 90 days after season close (to be confirmed).</li>
+<li>All 5 clips per technique are kept. A clip the user deletes is removed within 30 days; the rest 90 days after season close (to be confirmed).</li>
 <li>Winner: overall leaderboard snapshot taken at 11:59pm UK time on 28 Feb 2027, top scores checked, any tie settled by a draw recorded with a witness, records kept for the period legal advises.</li>
 <li>Data subject requests (access, deletion, export) handled within one month.</li>
 <li>A Data Protection Impact Assessment is needed before launch because of video and body-movement analysis.</li>
@@ -797,8 +796,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </ol>
 <p><strong>Moderation</strong></p>
 <ul>
-<li>Every #Perfect10s post passes through a moderation queue before it is public (to be confirmed: automatic screening plus spot checks).</li>
-<li>A report button on every community post and every challenge.</li>
+<li>There is no public feed: clips are only ever seen by the player who uploaded them. Perfect 10s are shared by the player on their own socials as a score card.</li>
+<li>A report option on challenges (to be confirmed).</li>
 <li>Content that breaks the Terms is removed and the account warned or suspended.</li>
 </ul>
 </section><section id="legal-and-open-questions" data-role="all"><h2>Legal and open questions</h2>

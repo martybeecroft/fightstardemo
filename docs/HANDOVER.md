@@ -76,7 +76,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 ### Challenge a mate (deliberately simple)
 1. On any move they've **scored**, the user taps **Challenge a mate**.
 2. A share sheet opens with WhatsApp, Text, Email and Copy link. The message is *"Beat my 8.7 roundhouse kick on the FSC MMA Mind"* plus a link.
-3. The mate opens the link and signs up or signs in. The pair are now linked on that move.
+3. The mate opens the link and lands on a **challenge page**: who challenged them, their score, the move's clip, the pro benchmark, three steps and the prize. They sign up or sign in, land on that move with a "Sam C. challenged you" banner, and the pair are now linked on that move. Broken links get a "This link doesn't work" page; after the close the page shows the final table.
 4. Both see a **Challenges** list showing the move, my best, their best, and who's ahead. It's read live from best scores.
 
 **What's deliberately left out:** accept/decline, expiry, won/lost states, a mates table, username or email search, and bonus prize entries.
@@ -212,20 +212,25 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | Name in the code | What it holds |
 | --- | --- |
 | `F` | the 10 fighters (sample data; 7 are placeholders) |
-| `M` | the 10 moves, with each user's `att` array (up to 5 uploads, each with its own score, metrics and chat) |
+| `M` | the 10 moves |
+| `S.att` | each move's uploads (up to 5, each with its own score, metrics and chat; `del` marks a deleted clip) |
 | `LIM` | `{mb:100, sec:60, tries:5}` |
 | `window.FSC` | caps, counters and close date |
-| `MATES` | sample mates |
-| `D.ch` | challenges |
-| `shareChallenge()` | the share sheet |
-| `drawSess()` | the session screen with its 5 slots |
+| `S.ch` | challenges (`inc:true` for ones you received) |
+| `V.c` / `INV` | the challenge link page and its sample link (`#demo/c/SAM87`) |
+| `openShare()` | the share sheet (Perfect 10 wording on a 10/10) |
+| `V.clip` | the session screen with its 5 slots |
+| `a/coach3d.js` | the 3D setup guide (three.js) |
 | `finish()` | handles a completed upload |
 
 **Throw away for production:**
 - The review editor: the toolbar at the bottom, the `rv-` classes and the second `<script>`.
 - The red Demo and Test buttons.
 - All the sample data.
-- **#Perfect10s posting**, which still appears in the prototype: the public community feed is out of scope for Season One.
+- **In-browser scoring (MediaPipe, jab-cross only).** It only exists so the demo can show a live score. Production scoring is server-side through the scoring partner.
+- **three.js from a CDN.** If the 3D setup guide ships, bundle it. Without WebGL the guide falls back to the pro clip.
+
+**Removed from the prototype (11 Dec):** the #Perfect10s feed (a 10/10 is now shared by the player to their own socials, so there's nothing to moderate) and the 10-move mate comparison (beyond the D18 challenge model).
 
 ### Look and feel
 - **Background:** `#0A0C12`, `#10141D`, `#151A25`.

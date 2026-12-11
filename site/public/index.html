@@ -350,6 +350,13 @@ tr.me td{border-bottom-color:rgba(65,200,255,.3)}
 .mates{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:30px}
 @media(max-width:900px){.mates{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--fl);border-radius:20px;padding:20px}
+.fmch{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;width:100%}
+.fmch li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;background:#0e121b;border:1px solid var(--fl);border-radius:14px;padding:12px 14px}
+.fmch .av{width:36px;height:36px;font-size:16px}
+.fmch b{display:block;font:700 17px/1.1 var(--fd)}
+.fmch small{color:var(--fs);font-size:14px}
+.fmch .st{font:700 14px/1 var(--fd);text-transform:uppercase;padding:7px 9px;border-radius:8px;white-space:nowrap}
+.fmch .st.ahead{background:rgba(65,200,255,.14);color:var(--cyan)}.fmch .st.behind{background:rgba(255,138,138,.12);color:#ff8a8a}.fmch .st.wait{background:#1a2030;color:var(--fs)}
 .mlist{display:grid;gap:8px;margin-top:12px}
 .mlist button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0e121b;border:1px solid var(--fl);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:56px}
 .mlist button.on{border-color:var(--cyan);background:rgba(65,200,255,.08)}
@@ -1834,7 +1841,7 @@ body.has-bn #demo .bn{display:grid}
   #demo .frame.c3d{animation:dfade .6s cubic-bezier(.2,.7,.2,1) .1s both}
 }
 
-/* ===== #Perfect10s, mate comparison, deleted clips ===== */
+/* ===== Perfect 10, challenge link page, deleted clips ===== */
 #demo .btn.gold{background:var(--gold);color:#000;border-color:var(--gold)}
 #demo .btn.gold:hover{background:#ffd666}
 #demo .p10c{position:relative;overflow:hidden;margin:18px 0 4px;padding:18px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(255,200,61,.1),rgba(255,200,61,0) 70%);text-align:center}
@@ -1852,51 +1859,48 @@ body.has-bn #demo .bn{display:grid}
   @keyframes p10g{0%,100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}50%{box-shadow:0 0 0 6px rgba(255,200,61,.14)}}
   #demo .p10c{animation:dfade .5s ease both,p10g 2s ease .6s 2}
 }
-#demo .p10l{display:grid;gap:10px;margin-top:18px}
-#demo .p10l li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);background:var(--bg2)}
-#demo .p10l li.me{border-color:var(--gold)}
-#demo .p10th{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
-#demo .p10th img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
-#demo .p10th b{position:absolute;right:5px;bottom:4px;font:700 20px/1 var(--disp);color:var(--gold);text-shadow:0 1px 6px #000}
-#demo .p10in b{display:block;font:700 20px/1.05 var(--disp);text-transform:uppercase}
-#demo .p10in small{color:var(--soft);font-size:13px}
-#demo .p10fl{color:var(--soft);font-size:14px;white-space:nowrap}
-#demo .p10e{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:26px;padding:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s}
-#demo .p10e:hover{border-color:var(--gold)}
-#demo .p10e small{display:block;font:700 13px/1 var(--disp);text-transform:uppercase;color:var(--gold)}
-#demo .p10e b{display:block;font:700 26px/1.05 var(--disp);text-transform:uppercase;margin-top:4px}
-#demo .p10e em{font-style:normal;color:var(--soft);font-size:14px}
-#demo .chev{width:20px;height:20px;flex:none;color:var(--mute)}
-#demo .chl li.go{display:block;padding:0}
-#demo .chl li.go>button{display:grid;grid-template-columns:38px 1fr auto 20px;gap:12px;align-items:center;width:100%;padding:13px 12px 13px 16px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
-#demo .chl li.go>button:hover{background:var(--bg2)}
-#demo .vsh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0 10px;padding:16px;border:1px solid var(--line);background:var(--bg2);text-align:center}
-#demo .vsh small{display:block;font:700 14px/1 var(--disp);text-transform:uppercase;color:var(--mute)}
-#demo .vsh b{display:block;font:700 40px/1 var(--disp);margin:4px 0}
-#demo .vsh div:first-child b{color:var(--cyan)}
-#demo .vsh em{font-style:normal;color:var(--soft);font-size:13px}
-#demo .vsx{font:700 30px/1 var(--disp)}#demo .vsx i{font-style:normal;color:var(--mute);margin:0 4px}
-#demo .vsl-h{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr 1fr;gap:10px;padding:14px 12px 6px;font:700 14px/1 var(--disp);text-transform:uppercase;color:var(--mute)}
-#demo .vsl-h span:nth-child(3){text-align:right}
-#demo .vsl{border:1px solid var(--line)}
-#demo .vsl li{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr 1fr;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
-#demo .vsl li:last-child{border-bottom:0}
-#demo .vn{font:700 18px/1.05 var(--disp);text-transform:uppercase}
-#demo .vme,#demo .vth{display:flex;align-items:center;gap:8px}
-#demo .vth{justify-content:flex-end}
-#demo .vme b,#demo .vth b{font:700 20px/1 var(--disp);min-width:30px}
-#demo .vth b{text-align:right}
-#demo .vme i,#demo .vth i{display:block;flex:1;height:6px;background:var(--bg4);position:relative;overflow:hidden}
-#demo .vme i::after,#demo .vth i::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--v,0)*100%);background:#6b7486}
-#demo .vme i::after{left:0}#demo .vth i::after{right:0}
-#demo .vsl li.me .vme b{color:var(--cyan)}#demo .vsl li.me .vme i::after{background:var(--cyan)}
-#demo .vsl li.them .vth b{color:#ff8a95}#demo .vsl li.them .vth i::after{background:var(--red)}
-#demo .vme i.nb,#demo .vth i.nb{opacity:.4}
-@media(max-width:400px){#demo .vn{font-size:15px}#demo .vme i,#demo .vth i{display:none}#demo .vsl li,#demo .vsl-h{grid-template-columns:1.4fr .6fr .6fr}}
 #demo .slot.del{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed var(--line);color:var(--mute);position:relative}
 #demo .slot.del small{font-size:12px}
 #demo .lnk.delc{margin-top:10px;color:var(--mute)}
 #demo .lnk.delc.arm{color:#ff8a95}
+
+#demo .inv{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){#demo .inv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}#demo .inv-media{position:sticky;top:calc(var(--hdr,0px)+84px)}}
+#demo .inv-media{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden;border:1px solid var(--line)}
+#demo .inv-media video{width:100%;height:100%;object-fit:cover}
+#demo .inv-media .vlab{position:absolute;left:10px;top:10px}
+#demo .inv-sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:18px 0 10px;padding:16px;border:1px solid var(--line);background:var(--bg2);text-align:center}
+#demo .inv-sc .ai{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:var(--bg4);font:700 18px/1 var(--disp)}
+#demo .inv-sc .you .ai{background:var(--cyan);color:#000}
+#demo .inv-sc small{display:block;font:700 14px/1 var(--disp);text-transform:uppercase;color:var(--mute)}
+#demo .inv-sc b{display:block;font:700 46px/1 var(--disp);margin-top:4px}
+#demo .inv-sc .you b{color:var(--cyan)}
+#demo .inv-sc em{font:700 20px/1 var(--disp);font-style:normal;color:var(--mute);text-transform:uppercase}
+#demo .inv-st{font-size:15px;margin-bottom:6px}#demo .inv-st.ahead{color:var(--cyan)}#demo .inv-st.behind{color:#ff8a95}
+#demo .inv-pro{color:var(--soft);font-size:15px}#demo .inv-pro b{color:var(--ink)}
+#demo .inv-cta{margin:18px 0 6px}
+#demo .inv-steps{display:grid;gap:12px;margin:22px 0 0;padding:16px;border:1px solid var(--line)}
+#demo .inv-steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+#demo .inv-steps li>b{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--cyan);color:var(--cyan);font:700 17px/1 var(--disp)}
+#demo .inv-steps strong{display:block;font:700 19px/1.1 var(--disp);text-transform:uppercase}
+#demo .inv-steps span{color:var(--soft);font-size:15px}
+#demo .inv-prize{margin-top:14px;padding:16px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(255,200,61,.08),rgba(255,200,61,0))}
+#demo .inv-prize small{display:block;font:700 13px/1 var(--disp);text-transform:uppercase;color:var(--gold)}
+#demo .inv-prize b{display:block;font:700 26px/1.05 var(--disp);text-transform:uppercase;margin:4px 0}
+#demo .inv-prize span{color:var(--soft);font-size:14px}
+#demo .inv-bad{text-align:left;padding-top:20px}
+#demo .inv-ban{display:flex;gap:12px;align-items:center;margin-bottom:14px;padding:12px 14px;border:1px solid var(--cyan);background:rgba(65,200,255,.08)}
+#demo .inv-ban .ai{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg4);font:700 16px/1 var(--disp)}
+#demo .inv-ban b{display:block;font:700 17px/1.1 var(--disp);text-transform:uppercase}
+#demo .inv-ban span{color:var(--soft);font-size:14px}
+#demo .shc{display:grid;grid-template-columns:42% 1fr;margin-top:16px;border:1px solid var(--line);background:#000;overflow:hidden}
+#demo .shc.gold{border-color:var(--gold)}
+#demo .shc img{width:100%;height:100%;object-fit:cover;min-height:120px;filter:grayscale(.2)}
+#demo .shc>span{padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+#demo .shc small{font:700 12px/1 var(--disp);text-transform:uppercase;color:var(--cyan)}
+#demo .shc b{font:700 44px/1 var(--disp);margin:4px 0}#demo .shc.gold b{color:var(--gold)}
+#demo .shc em{font:700 16px/1.1 var(--disp);font-style:normal;text-transform:uppercase}
+#demo .shc i{font-style:normal;color:var(--soft);font-size:13px;margin-top:4px}
 </style>
 </head>
 <body class="signedout">
@@ -1976,7 +1980,7 @@ body.has-bn #demo .bn{display:grid}
       <div class="p-feat">
         <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><h3 class="h h3">Get scored</h3><p>Every move scored out of 10 against the Top 10 benchmark, with the fix.</p></div></div>
         <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg></i><div><h3 class="h h3">Challenge your mates</h3><p>Compare scores move by move and dare them to beat yours.</p></div></div>
-        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><h3 class="h h3">Climb the leaderboard</h3><p>Weekly and season tables. Top of the season table at the close wins.</p></div></div>
+        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><h3 class="h h3">Climb the leaderboard</h3><p>One season table: your best on each move, out of 100. Top of the table at the close wins backstage.</p></div></div>
       </div>
 
       <div class="p-prize">
@@ -2145,14 +2149,10 @@ body.has-bn #demo .bn{display:grid}
       <div class="mhead"><div><p class="eye">Compare your mates</p><h2 class="h h2">Beat your mates. <span class="blue">Then call them out.</span></h2></div><p class="si-only mock">Your mates</p><p class="so-only mock">Sample scores · sign up to see yours</p></div>
       <div class="mc">
         <div class="mtop">
-          <div class="mlist" id="mlist"></div>
+          <ul class="fmch" id="mlist"></ul>
           <p class="invnote">Mates join from your challenge links. No usernames or searching.</p>
         </div>
         <p class="capline" data-cap="invites"></p>
-        <div class="mmid">
-          <div class="vs"><span class="av" id="me-av">Y</span><em>vs</em><span class="av m" id="mate-av">J</span><div><b id="mate-nm">Jordan K.</b><br><small style="color:var(--fs)" id="mate-sub"></small></div></div>
-          <div class="bars" id="bars"></div>
-        </div>
         <div class="chal">
           <div><b id="chal-t">Challenge Jordan</b><br><small style="color:var(--fs)" id="chal-s"></small></div>
           <button class="btn bl sm" type="button" id="chal-b">Send challenge link</button>
@@ -2254,6 +2254,7 @@ body.has-bn #demo .bn{display:grid}
       <button data-dr="homeRet">7 · Home (returning)</button>
       <button data-dr="ranks">8 · Table</button>
       <button data-dr="mates">8 · Challenges</button>
+      <button data-dr="invite">9 · Challenge link</button>
       <button data-dr="waitlist">Waitlist</button>
     </div>
     <p class="dr-h">States</p>
@@ -2262,6 +2263,7 @@ body.has-bn #demo .bn{display:grid}
     <label class="dr-c"><input type="checkbox" data-flag="unscorable"> Next clip can't be scored</label>
     <label class="dr-c"><input type="checkbox" data-flag="drop"> Drop connection on next upload</label>
     <button class="dr-b" data-dr="mateOpens">Simulate: a mate opens your link</button>
+    <button class="dr-b" data-dr="invite">Open a challenge link (new user)</button>
     <p class="dr-h">Start again</p>
     <div class="dr-g">
       <button data-dr="new">Signed out</button>
@@ -2317,16 +2319,15 @@ body.has-bn #demo .bn{display:grid}
         <h2 id="t6">6. Train safely</h2>
         <p>Martial arts carry a risk of injury. Train within your ability, warm up, use suitable equipment and space, and only spar under qualified supervision. Never attempt a technique you are not trained to perform safely. If you have a medical condition or injury, speak to a doctor before training. You train at your own risk.</p>
 
-        <h2 id="t7">7. Mates, challenges and the community</h2>
+        <h2 id="t7">7. Mates and challenges</h2>
         <ul>
           <li>You can challenge friends ("mates") on a technique by sharing a link. Each new link uses one of the 5,000 season one mate invites shared by all users. Only send links to people you know.</li>
           <li>When a mate opens your link and signs in, you can both see each other's best score on that technique. Challenges are friendly, with no stake, and don't affect the prize.</li>
-          <li>If you post to the #Perfect10s community channel, your clip, display name and score are visible to other users. You can delete your post at any time.</li>
           <li>Be respectful. We may remove content or suspend accounts that harass others or break these terms.</li>
         </ul>
 
         <h2 id="t8">8. Your content</h2>
-        <p>You keep ownership of your clips. You give Fightstar and Minds permission to store, process and analyse them to run the Service, and to show clips you post to #Perfect10s inside the Service. We will not use your clips in advertising or outside the Service without asking you first. We will not use your clips to train AI models without your separate consent (to be confirmed with Minds).</p>
+        <p>You keep ownership of your clips. You give Fightstar and Minds permission to store, process and analyse them to run the Service. We will not use your clips in advertising or outside the Service without asking you first. We will not use your clips to train AI models without your separate consent (to be confirmed with Minds).</p>
 
         <h2 id="t9">9. Season one prize</h2>
         <ul>
@@ -2366,7 +2367,7 @@ body.has-bn #demo .bn{display:grid}
           <tr><td>Training clips</td><td>The videos you upload, which show your body and may show your face, voice and surroundings</td></tr>
           <tr><td>Analysis</td><td>Body-position data extracted from your clips, scores, star ratings, key moments, attempt counts</td></tr>
           <tr><td>Chats</td><td>The questions you ask the FSC MMA Mind and its answers</td></tr>
-          <tr><td>Social</td><td>Challenge links you create, the mates who open them, and #Perfect10s posts. We don't ask for your mates' emails or usernames.</td></tr>
+          <tr><td>Social</td><td>Challenge links you create and the mates who open them. We don't ask for your mates' emails or usernames.</td></tr>
           <tr><td>Technical</td><td>Device and browser type, IP address, app version, crash logs, and cookies (see section 9)</td></tr>
           <tr><td>Marketing</td><td>Whether you opted in to news from Fightstar and Minds</td></tr>
         </tbody></table>
@@ -2389,7 +2390,7 @@ body.has-bn #demo .bn{display:grid}
         <ul>
           <li>Minds / Animoca Brands, to provide the AI analysis.</li>
           <li>Hosting, storage, email and analytics providers acting on our instructions (list to be confirmed).</li>
-          <li>Other users, only what you choose to share: your display name and scores with your mates and on leaderboards, and #Perfect10s posts with the community.</li>
+          <li>Other users, only what you choose to share: your display name and scores with your mates and on leaderboards. Your clips are never shown to other users.</li>
           <li>Authorities, if the law requires it.</li>
         </ul>
         <p>We do not sell your personal data.</p>
@@ -2486,7 +2487,7 @@ const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),cap:5000,taken:3847,i
   document.querySelectorAll('[data-cap="invites"]').forEach(el=>{el.innerHTML=il>0?`<span class="hot">${n(il)} left</span><span><b>${n(this.isent)} of ${n(this.icap)}</b> season one mate invites sent. When they're gone, they're gone.</span>`:`<span class="hot">Sold out</span><span>All ${n(this.icap)} season one mate invites have been sent.</span>`});
   document.querySelectorAll('[data-cap="ends"]').forEach(el=>{el.innerHTML=`<span class="hot">${d} days left</span><span>Season one ends <b>11:59pm, 28 February 2027</b>. 5 tries per move. Only your best score on each move counts.</span>`})}};
 let store={};try{store=JSON.parse(localStorage.getItem('fscfm')||'{}')}catch(e){}
-const S={user:store.user||null,opp:store.opp||'',chal:[],mate:0,move:1,mind:'all',per:'w',more:new Set()};
+const S={user:store.user||null,opp:store.opp||'',chal:[],mate:0,move:4,mind:'all',per:'w',more:new Set()};
 const save=()=>{try{localStorage.setItem('fscfm',JSON.stringify({user:S.user}))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 
@@ -2564,26 +2565,19 @@ const shareChallenge=window.shareChallenge=(moveName,score,onShared)=>{
  sh.classList.add('on')};
 document.getElementById('sh-x').addEventListener('click',()=>document.getElementById('share').classList.remove('on'));
 document.getElementById('share').addEventListener('click',e=>{if(e.target.id==='share')e.target.classList.remove('on')});
-const MATES=[{n:'Ade O.',c:'London Shootfighters',s:[9.1,7.4,8.6,8.1,8.8,8.3]},{n:'Callum R.',c:'Kaobon',s:[8.3,8.6,7.9,9.0,8.4,7.6]},{n:'Jordan K.',c:'Fight Factory',s:[8.1,8.4,8.0,8.2,8.5,8.7]},{n:'Tyrese M.',c:'Fight Factory',s:[8.0,7.4,8.1,7.0,7.2,7.9]}];
-const avg=a=>(a.reduce((x,y)=>x+y,0)/a.length);
-const won=m=>MY.filter((v,i)=>v>m.s[i]).length,lost=m=>MY.filter((v,i)=>v<m.s[i]).length;
+// Same challenges as the app's returning player (Sam): one move each, both best scores, who's ahead
+const MATES=[{n:'Ade O.',mv:0,t:9.1},{n:'Callum R.',mv:3,t:9.0},{n:'Jordan K.',mv:2,t:8.0},{n:null,mv:5,t:null}];
 const drawM=()=>{
-  const myA=avg(MY);
-  $('#mlist').innerHTML=MATES.map((m,i)=>{const d=avg(m.s)-myA;return `<button type="button" class="${i===S.mate?'on':''}" data-mate="${i}"><span class="av">${esc(m.n[0])}</span><span><b>${esc(m.n)}</b><br><small style="color:var(--fs)">${esc(m.c)}</small></span><span class="sc ${lost(m)>won(m)?'dn':'up'}">${won(m)}–${lost(m)}</span></button>`}).join('');
-  const m=MATES[S.mate];
-  $('#mate-nm').textContent=m.n;$('#mate-av').textContent=m.n[0];$('#mate-sub').textContent=`Ahead on ${won(m)} of ${MOVES.length}`;
-  $('#bars').innerHTML=MOVES.map((mv,i)=>`<div class="bar${i===S.move?' on':''}" data-mv="${i}" role="button" tabindex="0" aria-pressed="${i===S.move}"><span class="lb">${mv}</span><div class="tr"><div class="t"><i style="width:${MY[i]*10}%"></i></div><div class="t m"><i style="width:${m.s[i]*10}%"></i></div></div><span class="v"><b>${MY[i].toFixed(1)}</b> vs <s>${m.s[i].toFixed(1)}</s></span></div>`).join('');
-  const ahead=MY[S.move]>m.s[S.move];
-  $('#chal-t').textContent=`Challenge ${m.n.split(' ')[0]} to beat your ${MY[S.move].toFixed(1)} ${MOVES[S.move].toLowerCase()}`;
-  $('#chal-s').textContent=ahead?`You're ${(MY[S.move]-m.s[S.move]).toFixed(1)} ahead. Make them prove it.`:`They're ahead on this one. Pick a move you're winning, or go anyway.`;
+  $('#mlist').innerHTML=MATES.map(c=>{const me=MY[c.mv],mvn=MOVES[c.mv];
+    const st=c.n==null?['wait','Link sent']:c.t==null?['wait','Not tried']:me>=c.t?['ahead',"You're ahead"]:['behind',"They're ahead"];
+    const line=c.n==null?`${mvn} · waiting for your mate to open it`:`${mvn} · you ${me.toFixed(1)} vs ${c.t.toFixed(1)}`;
+    return `<li><span class="av">${c.n?esc(c.n[0]):'?'}</span><span><b>${c.n?esc(c.n):'Your challenge link'}</b><small>${line}</small></span><span class="st ${st[0]}">${st[1]}</span></li>`}).join('');
+  $('#chal-t').textContent=`Challenge a mate on your ${MY[S.move].toFixed(1)} ${MOVES[S.move].toLowerCase()}`;
+  $('#chal-s').textContent=`They open your link, film the same move, and you both see who's ahead.`;
 };
-$('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-mate]');if(!b)return;S.mate=+b.dataset.mate;
-  const m=MATES[S.mate];let best=0,bd=-9;MY.forEach((v,i)=>{if(v-m.s[i]>bd){bd=v-m.s[i];best=i}});S.move=best;drawM()});
-const pickMove=e=>{const b=e.target.closest('[data-mv]');if(!b)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();S.move=+b.dataset.mv;drawM()};
-$('#bars').addEventListener('click',pickMove);$('#bars').addEventListener('keydown',pickMove);
 const drawC=()=>{$('#clist').innerHTML=S.chal.length?S.chal.map(c=>{const a=+c.s,b=+c.t;const st=a>b?['ok','You\'re ahead']:a<b?['no','They\'re ahead']:['w','Level'];return `<div class="ci"><span class="av" style="width:30px;height:30px;font-size:15px;background:linear-gradient(135deg,#ff9f43,#ff5e57)">${esc(c.m[0])}</span><span><b>${esc(c.m)}</b> · ${esc(c.mv.toLowerCase())} · you <b>${c.s}</b> vs <b>${c.t}</b></span><span class="pill ${st[0]}" style="margin-left:auto">${st[1]}</span></div>`}).join(''):''};
-$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up');return}const m=MATES[S.mate];
-  shareChallenge(MOVES[S.move],MY[S.move],()=>{if(!S.chal.some(c=>c.m===m.n&&c.mv===MOVES[S.move]))S.chal.unshift({m:m.n,mv:MOVES[S.move],s:MY[S.move].toFixed(1),t:m.s[S.move].toFixed(1)});drawC()})});
+$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up');return}
+  shareChallenge(MOVES[S.move],MY[S.move],()=>{MATES.push({n:null,mv:S.move,t:null});drawM()})});
 
 /* how + more minds */
 $('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 10 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Beat your mates','Send a challenge link on any move and see who\'s ahead.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
@@ -2719,7 +2713,7 @@ const LIM={tries:5,season:50,mb:100,sec:60};
 
 /* ---------- state ---------- */
 const KEY='fscfm-v2';
-const blank=()=>({seen:true,user:null,wait:null,att:{},ch:[],p10:[],chat:{},prof:null,profDone:false,asks:0,lastRank:null,linksUsed:0,
+const blank=()=>({seen:true,user:null,wait:null,att:{},ch:[],chat:{},prof:null,profDone:false,asks:0,lastRank:null,linksUsed:0,
   flags:{waitlist:false,closed:false,unscorable:false,drop:false}});
 // No saved progress: every page load starts as a brand-new fan. Clear anything an older build stored.
 try{localStorage.removeItem(KEY)}catch(e){}
@@ -2978,7 +2972,8 @@ V.move=(id)=>{
   const m=mv(id); if(!m) return V.moves();
   if(carMod(CAR.k)!==ix(id))CAR.k=ix(id);
   const i=ix(id),t=tries(id),b=best(id),pv=M[(i+9)%10],nx=M[(i+1)%10];
-  const titleBlk=`<p class="eye">Move ${i+1} of 10 · ${m.c}</p><h1 class="h h2">${m.n}</h1>`;
+  const inc=S.user&&S.ch.find(x=>x.inc&&x.mv===id&&!(b>x.them));
+  const titleBlk=`${inc?`<p class="inv-ban"><span class="ai">${esc(inc.who[0])}</span><span><b>${esc(inc.who)} challenged you</b>Beat their ${f1(inc.them)} on this move</span></p>`:''}<p class="eye">Move ${i+1} of 10 · ${m.c}</p><h1 class="h h2">${m.n}</h1>`;
   return {title:m.n,back:'moves',html:`<div class="wrap page mtop"><div class="cols">
     <div class="stick">
       <div class="vid bleed"><video src="${CLIP(m.clip)}" muted loop playsinline autoplay></video><span class="vlab c">Benchmark · ${esc(m.fn)} · ${f1(m.bm)}</span></div>
@@ -3084,7 +3079,7 @@ V.clip=(id,n)=>{
       </div>
       <ul class="rs subs" data-step="3">${MET.map((x,k)=>`<li class="${k===wi&&a.s<10?'weak':''}"><span>${x}</span><span class="bar"><i data-w="${a.m[k]*10}" style="width:${rv?0:a.m[k]*10}%"></i></span><b>${f1(a.m[k])}</b></li>`).join('')}</ul>
       <div class="rs tip" data-step="4">${MIND}<div class="bub">${esc(CO.fb)}<br><br><b>The fix:</b> ${esc(CO.fix)}${bad?`<br><button class="km" data-act="seek" data-t="${bad[0]}">${f1(bad[0])}s · ${esc(bad[1])}</button>`:''}</div></div>
-      ${a.s>=10?p10Card(id,n):''}
+      ${a.s>=10?p10Card(id):''}
       <div class="rs acts btns" data-step="5">${primary}<div class="${secondary.length>1?'two':''}">${secondary.join('')}</div></div>
     </section>
     <div class="a-tries">
@@ -3233,10 +3228,11 @@ function challengeList(list){
     const m=mv(c.mv),mine=best(c.mv);
     let st,line;
     if(!c.who){st='<span class="st wait">Link sent</span>';line=`${m.n} · waiting for your mate to open it`}
+    else if(c.inc&&mine==null){st='<span class="st wait">Your turn</span>';line=`${m.n} · ${esc(c.who.split(' ')[0])} scored ${f1(c.them)} · film yours to answer`}
     else if(c.them==null){st='<span class="st wait">Not tried</span>';line=`${m.n} · you ${f1(mine)} · they haven't tried it yet`}
     else{const ah=mine>=c.them;st=`<span class="st ${ah?'ahead':'behind'}">${ah?"You're ahead":"They're ahead"}</span>`;line=`${m.n} · you ${f1(mine)} vs ${f1(c.them)}`}
     const inner=`<span class="ai">${c.who?esc(c.who[0]):'?'}</span><span><b>${c.who?esc(c.who):'Your challenge link'}</b><small>${line}</small></span>${st}`;
-    return c.who?`<li class="go"><button data-to="vs/${c.code}" aria-label="Compare all 10 moves with ${esc(c.who)}">${inner}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></li>`:`<li>${inner}</li>`}).join('')}</ul>`;
+    return `<li>${inner}</li>`}).join('')}</ul>`;
 }
 const capLinks=()=>`<div class="capbar"><div class="ct"><span><b>${n0(linksLeft())}</b> of ${n0(SEASON.links)} challenge links left this season</span>${linksLeft()<1000?'<span class="hot">Going fast</span>':''}</div><div class="bar"><i style="width:${(1-linksLeft()/SEASON.links)*100}%"></i></div></div>`;
 V.mates=()=>{
@@ -3247,67 +3243,56 @@ V.mates=()=>{
     ${capLinks()}
     ${!sc.length?`<div class="card" style="margin-top:18px"><h3 class="h h4">Score a move first</h3><p class="muted sm" style="margin:4px 0 12px">You can only challenge a mate on a move you've scored.</p><button class="btn pri" data-to="moves">Pick a move</button></div>`
       :`<button class="btn pri full-m" style="margin-top:18px" data-act="pickChallenge" ${closed()||linksLeft()<=0?'disabled':''}>Challenge a mate</button>`}
-    ${S.ch.length?`<h3 class="sub">Your challenges</h3><p class="muted sm" style="margin:-6px 0 10px">Tap a mate to compare all 10 moves.</p>${challengeList(S.ch)}`:sc.length?(()=>{const top=sc.slice().sort((x,y)=>best(y.id)-best(x.id))[0];return `<div class="hc-top"><span><small>Your strongest move to send</small><b>${top.n}</b></span><em>${f1(best(top.id))}</em></div>
+    ${S.ch.length?`<h3 class="sub">Your challenges</h3>${challengeList(S.ch)}`:sc.length?(()=>{const top=sc.slice().sort((x,y)=>best(y.id)-best(x.id))[0];return `<div class="hc-top"><span><small>Your strongest move to send</small><b>${top.n}</b></span><em>${f1(best(top.id))}</em></div>
       <h3 class="sub">How challenges work</h3>
       <ol class="hc"><li><b>1</b><span><strong>Pick a move you've scored</strong>Your best score on it is the one to beat.</span></li>
         <li><b>2</b><span><strong>Send the link</strong>WhatsApp, Instagram, anywhere. No usernames, no searching.</span></li>
         <li><b>3</b><span><strong>See who's ahead</strong>Your mates show up here as soon as they open your link.</span></li></ol>`})():''}
-    <button class="p10e" data-to="p10"><span><small>Community</small><b>#Perfect10s</b><em>Every 10/10 this season · ${P10S.length+S.p10.length} posts</em></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div></div>`};
 };
 
 
-/* ---------- #Perfect10s: the community channel for 10/10 clips ---------- */
-const P10S=[
-  {who:'Connor D.',gym:'Glasgow',mv:'jab',h:3},{who:'Priya K.',gym:'Manchester',mv:'teep',h:7},
-  {who:'Marcus T.',gym:'Glasgow',mv:'shadow',h:26},{who:'Femi J.',gym:'Manchester',mv:'hook',h:49}];
-const posted=(id,n)=>S.p10.some(x=>x.mv===id&&x.n===n);
-function p10Card(id,n){
-  const on=posted(id,n);
+/* ---------- Perfect 10: shared to the player's own socials, no feed on our side ---------- */
+function p10Card(id){
   return `<div class="p10c" role="status"><span class="p10-burst" aria-hidden="true">${'<i></i>'.repeat(10)}</span>
-    <p class="p10-t">Perfect 10</p><p class="p10-s">Full marks on this move. Only a handful of players get here.</p>
-    ${on?`<p class="p10-done">Posted to #Perfect10s · <button class="lnk" data-to="p10">See the channel</button></p>`
-        :`<button class="btn gold full" data-act="p10post" data-id="${id}" data-n="${n}">Post to #Perfect10s</button><p class="p10-note">Your clip, first name and score will be visible to other players. You can delete the post any time.</p>`}</div>`;
+    <p class="p10-t">Perfect 10</p><p class="p10-s">Full marks on this move. Share it and dare your mates to match it.</p>
+    ${closed()?'':`<button class="btn gold full" data-act="challenge" data-id="${id}">Share your Perfect 10</button><p class="p10-note">Shares a score card and a challenge link to your own WhatsApp, socials or messages.</p>`}</div>`;
 }
-V.p10=()=>{
-  const mine=S.p10.map(x=>({who:'You',gym:S.prof?S.prof.gym:'',mv:x.mv,n:x.n,mine:true,h:0}));
-  const all=[...mine,...P10S];
-  return {title:'#Perfect10s',back:'mates',html:`<div class="wrap page"><div class="narrow">
-    <p class="eye c">Community</p><h1 class="h h2">#Perfect10s</h1>
-    <p class="lead sm">Every 10/10 posted this season. Score a perfect 10 on any move and you can post yours.</p>
-    <ul class="p10l">${all.map(x=>{const m=mv(x.mv);return `<li class="${x.mine?'me':''}">
-      <span class="p10th"><img src="${THUMB(m)}" alt=""><b>10.0</b></span>
-      <span class="p10in"><b>${esc(x.who)}</b><small>${esc(m.n)} · ${x.gym?esc(x.gym)+' · ':''}${x.h?x.h<24?x.h+'h ago':Math.round(x.h/24)+'d ago':'just now'}</small></span>
-      ${x.mine?`<button class="lnk" data-act="p10del" data-id="${x.mv}" data-n="${x.n}">Delete post</button>`:`<span class="p10fl" aria-hidden="true">🔥 ${12+x.h%9}</span>`}</li>`}).join('')}</ul>
-    ${S.p10.length?'':`<p class="muted sm" style="margin-top:14px">You haven't posted yet. ${M.some(m=>(best(m.id)||0)>=10)?'You already have a 10/10: open it from your moves to post it.':'Get a 10/10 on any move to post here.'}</p>`}
-  </div></div>`};
-};
 
-/* ---------- Mate comparison: all 10 moves side by side ---------- */
-function mateScores(c){
-  let h=0;for(const ch of c.code)h=(h*31+ch.charCodeAt(0))%9973;
-  const rnd=()=>(h=(h*1103515245+12345)%2147483648)/2147483648;
-  return Object.fromEntries(M.map(m=>{if(m.id===c.mv)return [m.id,c.them];const r=rnd();return [m.id,r<.3?null:Math.round((7+rnd()*2.6)*10)/10]}));
-}
-V.vs=(code)=>{
-  const c=S.ch.find(x=>x.code===code&&x.who);if(!c)return V.mates();
-  const th=mateScores(c);let w=0,l=0;
-  const rows=M.map(m=>{const me=best(m.id),them=th[m.id];
-    const st=me==null&&them==null?'':me==null?'them':them==null?'me':me>them?'me':me<them?'them':'tie';
-    if(st==='me'&&me!=null&&them!=null)w++;if(st==='them'&&me!=null&&them!=null)l++;
-    const bar=v=>v==null?'<i class="nb"></i>':`<i style="--v:${(v-5)/5}"></i>`;
-    return `<li class="${st}"><span class="vn">${m.n}</span>
-      <span class="vme"><b>${me==null?'–':f1(me)}</b>${bar(me)}</span>
-      <span class="vth">${bar(them)}<b>${them==null?'–':f1(them)}</b></span></li>`}).join('');
-  const tm=Math.round(M.reduce((a,m)=>a+(th[m.id]||0),0)*10)/10;
-  return {title:'You vs '+c.who,back:'mates',html:`<div class="wrap page"><div class="narrow">
-    <p class="eye c">Mates</p><h1 class="h h2">You vs ${esc(c.who)}</h1>
-    <div class="vsh"><div><small>You</small><b>${f1(total())}</b><em>${scoredN()} of 10 scored</em></div><span class="vsx">${w}<i>–</i>${l}</span><div><small>${esc(c.who)}</small><b>${f1(tm)}</b><em>${M.filter(m=>th[m.id]!=null).length} of 10 scored</em></div></div>
-    <p class="muted sm">Moves you're both scored on: you're ahead on ${w}, behind on ${l}. Totals are out of 100.</p>
-    <div class="vsl-h"><span>Move</span><span>You</span><span>${esc(c.who.split(' ')[0])}</span></div>
-    <ul class="vsl">${rows}</ul>
-    ${!closed()?`<button class="btn pri full-m" style="margin-top:18px" data-act="pickChallenge">Challenge ${esc(c.who.split(' ')[0])} on another move</button>`:''}
-  </div></div>`};
+/* ---------- Challenge link landing: what a mate sees when they open your link ---------- */
+const INV={SAM87:{who:'Sam C.',mv:'round',s:8.7}};   // sample link for the demo
+let PENDINV=null;
+const addInv=code=>{const c=INV[code];if(c&&!S.ch.some(x=>x.code===code))S.ch.unshift({code,who:c.who,mv:c.mv,them:c.s,inc:true});save()};
+V.c=(code)=>{
+  const c=INV[code];
+  if(!c) return {title:'Challenge',back:'moves',html:`<div class="wrap page"><div class="narrow inv-bad">
+    <p class="eye c">Challenge link</p><h1 class="h h2">This link doesn't work</h1>
+    <p class="lead sm">It may have been copied wrong. Ask your mate to send it again, or join season one and score all 10 moves.</p>
+    <div class="btns" style="margin-top:18px"><button class="btn pri" data-to="moves">See the 10 moves</button></div></div></div>`};
+  const m=mv(c.mv),fn=c.who.split(' ')[0],lc=m.n.toLowerCase(),mine=S.user?best(m.id):null,took=S.ch.some(x=>x.code===code);
+  let cta;
+  if(closed()) cta=`<div class="done-st"><b>Season one has ended</b><span>Challenges are closed. See who topped the table.</span></div><button class="btn ghost full" data-to="ranks">See the final table</button>`;
+  else if(!S.user&&S.flags.waitlist) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Join the waitlist</button><p class="muted sm center">All 5,000 places are taken. We'll email you if one opens.</p>`;
+  else if(!S.user) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Take the challenge</button><p class="muted sm center">Free · 18+ · <button class="lnk" data-act="acceptInv" data-code="${code}" data-login="1">I have an account</button></p>`;
+  else cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">${mine!=null&&mine>c.s?(took?'See your challenges':'Add to your challenges'):mine!=null?`Beat ${esc(fn)}'s ${f1(c.s)}`:`Film your ${lc}`}</button>`;
+  const steps=[!S.user&&['Sign up free','With AIR Kit. 18+ only. Takes a minute.'],['Film your '+lc,'On your phone. 5 tries, only your best counts.'],["See who's ahead",`You and ${esc(fn)} both see your best scores on this move.`]].filter(Boolean);
+  return {title:'Challenge',back:S.user?'mates':'moves',html:`<div class="wrap page"><div class="inv">
+    <div class="inv-media"><video src="${CLIP(m.clip)}" muted loop playsinline autoplay></video><span class="vlab c">The move · ${esc(m.n)}</span></div>
+    <div class="inv-body">
+      <p class="eye c">You've been challenged</p>
+      <h1 class="h h2">${esc(fn)} wants you to beat their ${lc}</h1>
+      <div class="inv-sc">
+        <div><span class="ai">${esc(c.who[0])}</span><small>${esc(c.who)}</small><b>${f1(c.s)}</b></div>
+        <em>vs</em>
+        <div class="you"><span class="ai">${S.user?esc(S.user.name[0]):'?'}</span><small>You</small><b>${mine==null?'?':f1(mine)}</b></div>
+      </div>
+      ${mine!=null?`<p class="inv-st ${mine>c.s?'ahead':'behind'}">${mine>c.s?`You're already ${f1(mine-c.s)} ahead.`:mine<c.s?`${esc(fn)} is ${f1(c.s-mine)} ahead. You've got tries left to close it.`:"You're level."}</p>`:''}
+      <p class="inv-pro">Scored out of 10 by the FSC MMA Mind against ${esc(m.fn)}, who sets the benchmark at <b>${f1(m.bm)}</b>.</p>
+      <div class="btns inv-cta">${cta}</div>
+      <ol class="inv-steps">${steps.map((x,k)=>`<li><b>${k+1}</b><span><strong>${x[0]}</strong>${x[1]}</span></li>`).join('')}</ol>
+      ${closed()?'':`<div class="inv-prize"><small>Season one prize</small><b>Backstage at The O2</b><span>Top of the table at 11:59pm, 28 Feb 2027 wins. ${daysLeft()} days left${S.user?'':` · ${n0(SEASON.cap-SEASON.taken)} places left`}.</span></div>`}
+      <p class="muted sm" style="margin-top:14px">${esc(fn)} only sees your best score on the ${lc}. Never your clips.</p>
+    </div></div></div>`};
 };
 
 V.waitlist=()=>({html:`<div class="wrap page"><div class="narrow">
@@ -3343,7 +3328,7 @@ function render(){
   let {r,a,b}=parse();
   if(window.__dmOpen){const o=window.__dmOpen;window.__dmOpen=null;if(o.move&&mv(o.move)){r='move';a=o.move;history.replaceState(null,'','#demo/move/'+a)}}
   if(!r) r=S.user?'home':(S.wait?'waitlist':'moves');
-  if(['home','mates','film','clip','vs'].includes(r)&&!S.user){
+  if(['home','mates','film','clip'].includes(r)&&!S.user){
     if(r==='film'){NEXT='film/'+a;r='move';setTimeout(()=>openSignup(),50)}
     else r='moves';
   }
@@ -3358,7 +3343,7 @@ function render(){
   if(view.after) view.after();
   $$('.msgs').forEach(el=>el.scrollTop=el.scrollHeight);
 }
-const tabOf=r=>r==='home'?'home':['moves','move','film','clip'].includes(r)?'moves':r==='ranks'?'ranks':['mates','vs','p10'].includes(r)?'mates':'';
+const tabOf=r=>r==='home'?'home':['moves','move','film','clip'].includes(r)?'moves':r==='ranks'?'ranks':r==='mates'?'mates':'';
 const behindAny=()=>S.ch.some(c=>c.them!=null&&best(c.mv)!=null&&c.them>best(c.mv));
 function renderBar(r,view){
   const on=tabOf(r);
@@ -3424,8 +3409,9 @@ function submitSignup(f){
   const fn=f.fn.value.trim(),err=$('#suErr');
   const miss=[!fn&&'your first name',!f.age.checked&&"that you're 18 or over",!f.terms.checked&&'that you accept the Terms'].filter(Boolean);
   if(miss.length){err.hidden=false;err.innerHTML=`<b>One more thing</b>Please add ${miss.join(', and ')}.`;return}
-  if(S.flags.waitlist){S.wait={name:fn,pos:312};save();closeSheet();NEXT=null;go('waitlist');return}
+  if(S.flags.waitlist){S.wait={name:fn,pos:312};save();closeSheet();NEXT=null;PENDINV=null;go('waitlist');return}
   S.user={name:fn,mkt:f.mkt.checked,terms:'draft-2026-12',at:Date.now()};S.wait=null;save();
+  if(PENDINV){const c=INV[PENDINV];addInv(PENDINV);PENDINV=null;if(c){closeSheet();toast(`You're in, ${esc(fn)}. Now beat ${c.who.split(' ')[0]}'s ${f1(c.s)}.`);NEXT=null;go('move/'+c.mv);return}}
   closeSheet();toast(`You're in, ${esc(fn)}. Let's get your first score.`);
   const n=NEXT;NEXT=null;go(n||'home');
 }
@@ -3846,8 +3832,9 @@ function openShare(id){
   if(b==null) return toast('Score this move first, then challenge a mate on it.');
   if(linksLeft()<=0) return openSheet(`<h2 class="h h2">No links left</h2><p class="lead sm">All 5,000 season one challenge links have been used.</p>`);
   const code=Math.random().toString(36).slice(2,8).toUpperCase();
-  const msg=`Beat my ${f1(b)} ${m.n.toLowerCase()} on the FSC MMA Mind`;
-  openSheet(`<p class="eye c">Challenge a mate</p><h2 class="h h2">${m.n}</h2>
+  const p10=b>=10,msg=p10?`I scored a perfect 10 on the ${m.n.toLowerCase()} on the FSC MMA Mind. Can you match it?`:`Beat my ${f1(b)} ${m.n.toLowerCase()} on the FSC MMA Mind`;
+  openSheet(`<p class="eye c">${p10?'Share your Perfect 10':'Challenge a mate'}</p><h2 class="h h2">${m.n}</h2>
+    <div class="shc${p10?' gold':''}" aria-label="Preview of the card your mate sees"><img src="${THUMB(m)}" alt=""><span><small>FSC MMA Mind</small><b>${f1(b)}</b><em>${esc(m.n)}</em><i>${p10?'Perfect 10. Can you match it?':'Can you beat it?'}</i></span></div>
     <div class="share-prev">${esc(msg)}<small>mmamind.fightstarchampionship.com/c/${code}</small></div>
     <div class="sgrid">${[['WhatsApp','#25D366','W'],['Text','#EAEBED','T'],['Email','#41C8FF','@'],['Copy link','#FFC83D','⧉']].map(([l,c,ic])=>`<button data-act="share" data-id="${id}" data-code="${code}" data-via="${l}"><i style="background:${c}">${ic}</i>${l}</button>`).join('')}</div>
     <p class="muted sm" style="margin-top:12px">Uses 1 of the ${n0(linksLeft())} challenge links left this season. When your mate opens it and signs up, you'll both see who's ahead.</p>`);
@@ -3880,11 +3867,14 @@ document.addEventListener('click',e=>{
       case 'toChat':$('#chatH').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=$('.chat input');if(i)i.focus({preventScroll:true})},600);return;
       case 'ask':ask(el.closest('.chat'),el.dataset.q);return;
       case 'challenge':openShare(id);return;
-      case 'p10post':{const n=+el.dataset.n;if(!posted(id,n))S.p10.unshift({mv:id,n});toast('Posted to #Perfect10s.','See it','p10');render();return}
-      case 'p10del':{const n=+el.dataset.n;S.p10=S.p10.filter(x=>!(x.mv===id&&x.n===n));toast('Post deleted.');render();return}
+      case 'acceptInv':{const code=el.dataset.code,c=INV[code];if(!c)return;
+        if(!S.user){PENDINV=code;NEXT='move/'+c.mv;openSignup(!!el.dataset.login);return}
+        const had=S.ch.some(x=>x.code===code);addInv(code);
+        if(had&&best(c.mv)>c.s){go('mates');return}
+        toast(had?`Beat ${c.who.split(' ')[0]}'s ${f1(c.s)}.`:`Challenge accepted. Beat ${c.who.split(' ')[0]}'s ${f1(c.s)}.`);go(best(c.mv)>c.s?'mates':'move/'+c.mv);return}
       case 'delClip':{const n=+el.dataset.n;
         if(!el.classList.contains('arm')){el.classList.add('arm');el.textContent='Tap again to delete this clip';clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('arm');el.textContent='Delete this clip'},3500);return}
-        const a=tries(id)[n];if(a){a.del=true;S.p10=S.p10.filter(x=>!(x.mv===id&&x.n===n));const k=id+'-'+n;if(OWN[k]){URL.revokeObjectURL(OWN[k]);delete OWN[k]}}
+        const a=tries(id)[n];if(a){a.del=true;const k=id+'-'+n;if(OWN[k]){URL.revokeObjectURL(OWN[k]);delete OWN[k]}}
         toast('Clip deleted. It still counts as one of your 5 tries.');go('move/'+id);return}
       case 'pickChallenge':openSheet(`<p class="eye c">Challenge a mate</p><h2 class="h h2">Pick a move</h2><p class="muted sm">Only moves you've scored.</p><div class="pick">${M.filter(m=>best(m.id)!=null).map(m=>`<button data-act="challenge" data-id="${m.id}"><b>${m.n}</b><span>${f1(best(m.id))}</span></button>`).join('')}</div>`);return;
       case 'share':
@@ -3969,6 +3959,7 @@ function review(k){
     case 'homeRet':returning();go('home');break;
     case 'ranks':go('ranks');break;
     case 'mates':if(!S.user)returning();go('mates');break;
+    case 'invite':{const f=S.flags;S=blank();S.flags=f;save();go('c/SAM87');break}
     case 'waitlist':S.user=null;S.wait={name:'Sam',pos:312};save();go('waitlist');break;
     case 'mateOpens':{const c=S.ch.find(x=>!x.who);if(!c){toast('No unopened links. Send a challenge first.');return}
       c.who=NAMES[Math.floor(Math.random()*NAMES.length)];c.them=Math.round((best(c.mv)+(Math.random()-.35)*1.4)*10)/10;c.them=Math.min(10,Math.max(5,c.them));save();
