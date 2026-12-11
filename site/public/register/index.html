@@ -322,6 +322,11 @@ footer .wrap{display:grid;gap:22px}
 .form .cb{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;color:var(--fs);cursor:pointer}
 .form .cb input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--cyan)}
 .form .cb small{display:block;font-size:14px;opacity:.85}
+.who{margin-top:10px;font-size:15px;color:var(--fs);word-break:break-all}.who b{color:var(--ink)}
+.lnk{border:0;background:none;padding:0 0 0 6px;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit}
+.form input[type=email]{min-height:52px;padding:0 14px;background:#0b0f17;border:1px solid var(--fl);color:var(--ink);font:16px var(--ui);transition:border-color .2s,box-shadow .2s}
+.form input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(65,200,255,.2)}
+.form .note b{color:var(--ink);word-break:break-all}
 .form .note{font-size:15px;color:var(--fs);padding:10px 12px;border-left:2px solid var(--cyan);background:#0b0f17}
 .err{padding:10px 12px;border:1px solid #ff5a68;background:rgba(229,40,58,.1);color:#ffb3ba;font-size:16px}
 .err.shk{animation:shk .4s}
@@ -615,7 +620,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 (()=>{
 /* ===== settings ===== */
 const OPENS='';                 // e.g. '2027-01-09T12:00:00Z' shows "Season one opens 9 January". Empty = "Pre-registration now open"
-const CAP=5000, TAKEN=3847;      // sample numbers, same as the main page
+const CAP=5000, TAKEN=new URLSearchParams(location.search).has('full')?5000:3847;  // sample numbers; add ?full=1 to the URL to demo the waitlist
 const KEY='fsc-prereg';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -635,8 +640,15 @@ function count(el,to,fmt,dur=1600,from=0){
 function paint(anim){
   document.body.classList.toggle('reg',!!me);
   if(anim){count($('#taken'),taken(),n0,1800,taken()*.7);count($('#left'),left(),n0,1800,CAP)}
-  else{$('#taken').textContent=n0(taken());$('#left').textContent=n0(left())}
-  $('#left2').textContent=n0(left());$('#left3').textContent=n0(left());
+  else{$('#taken').textContent=n0(taken());const L=$('#left');if(L)L.textContent=n0(left())}
+  const l2=$('#left2'),l3=$('#left3');if(l2)l2.textContent=n0(left());if(l3)l3.textContent=n0(left());
+  if(full()){
+    document.querySelectorAll('[data-reg]').forEach(b=>{b.textContent=b.closest('.sub')||b.closest('.dock')?'Join waitlist':'Join the waitlist'});
+    $('.cap .hot').textContent='Full';
+    $('#dock .t').innerHTML='<b>Season one is full</b>Join the waitlist · free';
+    if(l2)l2.parentElement.textContent="All 5,000 season one places are taken. Join the waitlist and we'll email you if one opens up.";
+    $('#opens').textContent='Season one is full · waitlist open';
+  }
   setTimeout(()=>{$('#capbar').style.width=(taken()/CAP*100).toFixed(1)+'%'},anim?400:0);
   if(OPENS){const d=new Date(OPENS),days=Math.ceil((d-Date.now())/864e5),when=d.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
     $('#opens').textContent=days>0?`Season one opens ${when} · ${days} day${days===1?'':'s'} to go`:'Season one is open';
@@ -705,12 +717,12 @@ $$('.faq details').forEach(d=>{const s=d.querySelector('summary');
 });
 
 /* ===== sign-up sheet ===== */
-let last=null;
-const open=(html,anim)=>{if(!$('#sheet').classList.contains('on'))last=document.activeElement;
+let last=null,tok=0;
+const open=(html,anim)=>{tok++;if(!$('#sheet').classList.contains('on'))last=document.activeElement;
   $('#dlg').innerHTML=`<span class="grab" aria-hidden="true"></span><button class="x" type="button" data-x aria-label="Close">×</button><div class="${anim?'step-in':''}">${html}</div>`;
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';
-  setTimeout(()=>{const f=$('#dlg input[type=text]')||$('#dlg .btn');f&&f.focus({preventScroll:true})},60)};
-const close=()=>{$('#sheet').classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus({preventScroll:true})};
+  setTimeout(()=>{const f=$('#dlg input[type=text],#dlg input[type=email]')||$('#dlg .btn');f&&f.focus({preventScroll:true})},60)};
+const close=()=>{tok++;$('#sheet').classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus({preventScroll:true})};
 
 function start(){
   if(me) return done();
@@ -720,14 +732,30 @@ function start(){
     <p class="sm" style="text-align:center">Free · 18+ only · UK</p>`);
 }
 function air(){
+  open(`<p class="eye">AIR Kit</p><h2 class="h" id="s-h">Sign in with AIR Kit</h2>
+    <p class="sm">Your AIR Kit account is your FSC MMA Mind login. We'll also use this email to tell you when season one opens.</p>
+    <form class="form" id="fe" novalidate>
+      <label>Email<input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(draft)}"></label>
+      <div class="err" id="err" hidden></div>
+      <button class="btn go full" type="submit">Continue</button>
+    </form>
+    <p class="mock" style="margin-top:12px;text-align:center">Demo: nothing is sent. Your email stays in this browser.</p>`,true);
+}
+let draft='';
+function airEmail(f){
+  const em=f.em.value.trim(),e=$('#err');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.hidden=false;e.textContent=em?"That email doesn't look right. Check it and try again.":'Please enter your email.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');f.em.focus();return}
+  draft=em;
   open(`<div class="air"><img src="/a/roundel_mk.png" alt=""><span>Connecting to AIR Kit</span><span class="ld" aria-hidden="true"><i></i><i></i><i></i></span></div>`,true);
-  setTimeout(()=>{if(!$('#sheet').classList.contains('on'))return;
+  const t=tok;
+  setTimeout(()=>{if(t!==tok)return;
     open(`<p class="eye">Signed in with AIR Kit</p><h2 class="h" id="s-h">Nearly there</h2>
+    <p class="who">Signed in as <b>${esc(draft)}</b> <button type="button" class="lnk" data-air>Not you?</button></p>
     <form class="form" id="f" novalidate>
       <label>First name<input type="text" name="fn" autocomplete="given-name" maxlength="30" placeholder="Shown on the table as e.g. Sam C."></label>
       <label class="cb"><input type="checkbox" name="age"><span>I'm 18 or over</span></label>
       <label class="cb"><input type="checkbox" name="terms"><span>I accept the <a href="/#terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/#privacy" target="_blank" rel="noopener">Privacy notice</a></span></label>
-      <p class="note">We'll send you one email when season one opens. That's part of pre-registering.</p>
+      <p class="note">${full()?`We'll email <b>${esc(draft)}</b> if a place opens up. That's part of joining the waitlist.`:`We'll send one email to <b>${esc(draft)}</b> when season one opens. That's part of pre-registering.`}</p>
       <label class="cb"><input type="checkbox" name="mkt"><span>Also send me reminders during the season<small>Optional. Mid-season and closing reminders only.</small></span></label>
       <div class="err" id="err" hidden></div>
       <button class="btn go full" type="submit">${full()?'Join the waitlist':'Save my place'}</button>
@@ -736,10 +764,10 @@ function air(){
 }
 function submit(f){
   const fn=f.fn.value.trim();
-  const miss=[!fn&&'your first name',!f.age.checked&&"that you're 18 or over",!f.terms.checked&&'that you accept the Terms'].filter(Boolean);
+  const miss=[!fn&&'add your first name',!f.age.checked&&"confirm you're 18 or over",!f.terms.checked&&'accept the Terms'].filter(Boolean);
   const e=$('#err');
-  if(miss.length){e.hidden=false;e.textContent='Please add '+miss.join(', and ')+'.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');return}
-  me={fn,mkt:f.mkt.checked,wait:full(),place:full()?null:taken()+1,at:Date.now()};
+  if(miss.length){e.hidden=false;e.textContent='Please '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+'.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');return}
+  me={fn,email:draft,mkt:f.mkt.checked,wait:full(),place:full()?null:taken()+1,at:Date.now()};
   try{localStorage.setItem(KEY,JSON.stringify(me))}catch(err){}
   paint(false);done(true);
 }
@@ -747,8 +775,8 @@ function done(first){
   const burst=first&&!RM?`<span class="burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--r:${Math.round(i*360/14)}deg"></i>`).join('')}</span>`:'';
   open(`<div class="done">${burst}<span class="badge"><svg viewBox="0 0 52 52" fill="none" stroke="#41C8FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 27l8 8 16-17"/></svg></span>
     <h2 class="h" id="s-h">${first?"You're in, ":'Welcome back, '}${esc(me.fn)}</h2>
-    ${me.wait?`<p class="sm">All 5,000 places are taken. You're on the waitlist and we'll email you if one opens up.</p>`
-      :`<p class="big" id="place">#${n0(me.place)}</p><p class="of">Your place of 5,000</p><p class="sm">We'll email you the moment season one opens. Sign in with AIR Kit and start filming.</p>`}
+    ${me.wait?`<p class="sm">All 5,000 places are taken. You're on the waitlist and we'll email ${esc(me.email||'you')} if one opens up.</p>`
+      :`<p class="big" id="place">#${n0(me.place)}</p><p class="of">Your place of 5,000</p><p class="sm">We'll email ${me.email?`<b>${esc(me.email)}</b>`:'you'} the moment season one opens. Sign in with AIR Kit and start filming.</p>`}
     <p class="eye" style="margin-top:24px;justify-content:center;color:var(--fs)">Bring your mates</p>
     <div class="shr">
       <a href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener" data-sh><i>W</i>WhatsApp</a>
@@ -775,10 +803,15 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-copy]')){try{navigator.clipboard.writeText(url())}catch(err){}toast('Link copied. Send it to your mates.');return}
   if(t.closest('[data-sh]'))setTimeout(()=>toast('Opening… (demo)'),50);
   const b=t.closest('.burger');if(b){const h=$('header.top'),o=!h.classList.contains('open');h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
-  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;paint(false);close();toast('Reset. You can pre-register again.')}
+  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;draft='';paint(false);close();toast('Reset. You can pre-register again.')}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))close()});
+document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();airEmail(e.target)}});
+addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('on'))return;
+  if(e.key==='Escape')return close();
+  if(e.key==='Tab'){const f=[...$('#dlg').querySelectorAll('a[href],button,input')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===a||!$('#dlg').contains(document.activeElement))){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&(document.activeElement===z||!$('#dlg').contains(document.activeElement))){e.preventDefault();a.focus()}}});
 })();
 
 </script>
