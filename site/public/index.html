@@ -510,6 +510,7 @@ tr.me td{border-bottom-color:rgba(65,200,255,.3)}
 .lg-tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--fl);border-radius:12px;overflow:hidden}
 .lg-tbl th,.lg-tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--fl);vertical-align:top;color:#d4d9e4}
 .lg-tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.lg-tbl.lg-tw td:first-child{white-space:normal;width:48%}
 a.lgl{color:var(--cyan)}
 .legal a{color:var(--soft);text-decoration:none}.legal a:hover{color:#fff}
 /* season caps */
@@ -2357,14 +2358,15 @@ body.has-bn #demo .bn{display:grid}
       <article class="lg-doc" id="lg-privacy">
         <p class="eye">FSC MMA Mind · Season One</p>
         <h1 class="h h2">Privacy Policy</h1>
-        <p class="lg-meta">Last updated: 3 December 2026 · Version 0.1 (draft)</p>
+        <p class="lg-meta">Last updated: 11 December 2026 · Version 0.2 (draft)</p>
+        <p>Pre-registering before season one opens? Section 12 explains what we collect and why.</p>
 
         <h2 id="p1">1. Who we are</h2>
         <p>Fightstar Championship Global Limited is the controller of your personal data for FSC MMA Mind. Minds, part of Animoca Brands, processes data on our behalf to provide the AI analysis (controller and processor roles to be confirmed). Our data protection contact: to be confirmed.</p>
 
         <h2 id="p2">2. What we collect</h2>
         <table class="lg-tbl"><thead><tr><th>Data</th><th>Examples</th></tr></thead><tbody>
-          <tr><td>Account</td><td>First name, email address, password (stored encrypted), confirmation you are 18+, where you train and your level</td></tr>
+          <tr><td>Account</td><td>First name, the email address and account ID from your AIR Kit sign-in, confirmation you are 18+, where you train and your level. We never see or store an AIR Kit password.</td></tr>
           <tr><td>Training clips</td><td>The videos you upload, which show your body and may show your face, voice and surroundings</td></tr>
           <tr><td>Analysis</td><td>Body-position data extracted from your clips, scores, star ratings, key moments, attempt counts</td></tr>
           <tr><td>Chats</td><td>The questions you ask the FSC MMA Mind and its answers</td></tr>
@@ -2377,7 +2379,7 @@ body.has-bn #demo .bn{display:grid}
         <ul>
           <li>To run your account and the Service (contract).</li>
           <li>To analyse your clips and give you scores and feedback (contract).</li>
-          <li>To run leaderboards, mates, challenges and the community (contract).</li>
+          <li>To run leaderboards, mates and challenges (contract).</li>
           <li>To run the season one prize and contact the winner (contract).</li>
           <li>To keep the Service safe, prevent cheating and moderate content (legitimate interests).</li>
           <li>To improve the Service using aggregated, de-identified statistics (legitimate interests).</li>
@@ -2405,6 +2407,7 @@ body.has-bn #demo .bn{display:grid}
           <li>Current clips: deleted 90 days after season one ends, unless you join the next season (to be confirmed).</li>
           <li>Scores and leaderboard history: kept for the life of your account.</li>
           <li>Deleted accounts: removed within 30 days, apart from what we must keep by law or for the prize.</li>
+          <li>Pre-registrations: see section 12.</li>
         </ul>
 
         <h2 id="p8">8. Your rights</h2>
@@ -2418,6 +2421,23 @@ body.has-bn #demo .bn{display:grid}
 
         <h2 id="p11">11. Changes</h2>
         <p>We will update this policy if how we use your data changes, and tell you about important changes in the app or by email.</p>
+
+        <h2 id="p12">12. Pre-registering before season one opens</h2>
+        <p>If you pre-register before season one opens, this section applies until you first sign in after launch. From then on, the rest of this policy applies.</p>
+        <table class="lg-tbl lg-tw"><thead><tr><th>What we collect</th><th>Why</th></tr></thead><tbody>
+          <tr><td>The email address and account ID from your AIR Kit sign-in (or an email you give us, if your AIR Kit sign-in doesn't include one)</td><td>To save your place and send you one email when season one opens. This is part of the service you asked for (contract).</td></tr>
+          <tr><td>First name, confirmation you are 18+, that you accepted the Terms, and when you pre-registered</td><td>To hold your place among the 5,000, check you're eligible, and keep a record of what you agreed to (contract and legal obligation).</td></tr>
+          <tr><td>Whether you asked for season reminders</td><td>To send mid-season and closing reminders, only if you ticked the box (consent; unsubscribe any time).</td></tr>
+          <tr><td>Whether you are on the waitlist, if all places are taken</td><td>To email you if a place opens up (contract).</td></tr>
+        </tbody></table>
+        <ul style="margin-top:14px">
+          <li>We only use your pre-registration for the purposes above. We don't use it for other marketing unless you opted in, and we never sell it.</li>
+          <li>It is shared only with Minds / Animoca Brands and the providers that send our emails, acting on our instructions.</li>
+          <li>If you don't sign in within 60 days of season one opening, we delete your pre-registration and release your place (period to be confirmed).</li>
+          <li>Waitlist entries are deleted when season one ends.</li>
+          <li>You can cancel your pre-registration at any time by contacting our data protection contact (a cancel link is to be confirmed). Your place is released and your data deleted within 30 days.</li>
+        </ul>
+        <p>Whether the opening email counts as a service message rather than marketing, and the retention periods above, are to be confirmed by legal review.</p>
       </article>
     </div>
   </div>
@@ -2495,9 +2515,9 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 /* routing */
 let prompted=false;
 const route=()=>{
-  const lg=location.hash==='#terms'||location.hash==='#privacy';
+  const lgm=location.hash.match(/^#(terms|privacy)(?:\/(\w+))?$/),lg=!!lgm;
   $('#legal').classList.toggle('on',lg);
-  if(lg){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');const k=location.hash.slice(1);$('#lg-terms').hidden=k!=='terms';$('#lg-privacy').hidden=k!=='privacy';$$('.lg-tab').forEach(a=>a.classList.toggle('on',a.dataset.lg===k));const doc=$('#lg-'+k);$('#lg-nav').innerHTML='<b>On this page</b>'+[...doc.querySelectorAll('h2')].map(h=>`<a href="javascript:void 0" data-lgto="${h.id}">${h.textContent}</a>`).join('');$$('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.nav==='fm'));scrollTo(0,0);return}
+  if(lg){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');const k=lgm[1];$('#lg-terms').hidden=k!=='terms';$('#lg-privacy').hidden=k!=='privacy';$$('.lg-tab').forEach(a=>a.classList.toggle('on',a.dataset.lg===k));const doc=$('#lg-'+k);$('#lg-nav').innerHTML='<b>On this page</b>'+[...doc.querySelectorAll('h2')].map(h=>`<a href="javascript:void 0" data-lgto="${h.id}">${h.textContent}</a>`).join('');$$('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.nav==='fm'));scrollTo(0,0);const at=lgm[2]&&document.getElementById(lgm[2]);if(at)setTimeout(()=>at.scrollIntoView(),60);return}
   const fm=location.hash==='#fighter-mind';
   if(/^#demo(\/|$)/.test(location.hash)){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');return}
   $('#home').classList.toggle('on',!fm);$('#fighter-mind').classList.toggle('on',fm);

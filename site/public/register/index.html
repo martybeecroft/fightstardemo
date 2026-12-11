@@ -574,6 +574,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
         <details><summary>What do I need?<i aria-hidden="true"></i></summary><div class="a"><div><p>A phone and enough space to throw the move with your whole body in shot. Clips are 5 to 20 seconds, and any level is welcome.</p></div></div></details>
         <details><summary>What is AIR Kit?<i aria-hidden="true"></i></summary><div class="a"><div><p>AIR Kit is how you sign in to the FSC MMA Mind. Pre-registering creates your account, and you use the same sign-in when season one opens.</p></div></div></details>
         <details><summary>Who sees my clips?<i aria-hidden="true"></i></summary><div class="a"><div><p>Only you. Your clips are used to score your moves and are never shown to other players. Mates you challenge only see your best score on that move.</p></div></div></details>
+        <details><summary>What do you do with my email?<i aria-hidden="true"></i></summary><div class="a"><div><p>We use it to save your place and send you one email when season one opens. Season reminders only come if you tick the box. We never sell it. If you don't sign in within 60 days of launch, we delete it and release your place. Full details are in the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a>.</p></div></div></details>
         <details><summary>Can I change my mind?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. You can delete your account at any time and your place is released.</p></div></div></details>
       </div>
     </div>
@@ -739,7 +740,8 @@ function air(){
       <div class="err" id="err" hidden></div>
       <button class="btn go full" type="submit">Continue</button>
     </form>
-    <p class="mock" style="margin-top:12px;text-align:center">Demo: nothing is sent. Your email stays in this browser.</p>`,true);
+    <p class="sm" style="margin-top:12px;font-size:14px">How we use your email: <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a></p>
+    <p class="mock" style="margin-top:6px;text-align:center">Demo: nothing is sent. Your email stays in this browser.</p>`,true);
 }
 let draft='';
 function airEmail(f){
@@ -754,7 +756,7 @@ function airEmail(f){
     <form class="form" id="f" novalidate>
       <label>First name<input type="text" name="fn" autocomplete="given-name" maxlength="30" placeholder="Shown on the table as e.g. Sam C."></label>
       <label class="cb"><input type="checkbox" name="age"><span>I'm 18 or over</span></label>
-      <label class="cb"><input type="checkbox" name="terms"><span>I accept the <a href="/#terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/#privacy" target="_blank" rel="noopener">Privacy notice</a></span></label>
+      <label class="cb"><input type="checkbox" name="terms"><span>I accept the <a href="/#terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice</a></span></label>
       <p class="note">${full()?`We'll email <b>${esc(draft)}</b> if a place opens up. That's part of joining the waitlist.`:`We'll send one email to <b>${esc(draft)}</b> when season one opens. That's part of pre-registering.`}</p>
       <label class="cb"><input type="checkbox" name="mkt"><span>Also send me reminders during the season<small>Optional. Mid-season and closing reminders only.</small></span></label>
       <div class="err" id="err" hidden></div>

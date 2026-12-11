@@ -2,7 +2,7 @@
 
 **Season One · launch Sat 19 Dec 2026 (FSC event, The O2) · competition closes 11:59pm UK time, Sun 28 Feb 2027**
 
-FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 10 Dec 2026.
+FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 11 Dec 2026.
 
 ---
 
@@ -225,12 +225,22 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 
 ### Plan B: pre-registration page (`/register`)
 If uploads can't open on the launch date, `site/public/register/index.html` is a standalone page that can go live on its own:
-- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), how it works, the 10 moves, the prize, and an FAQ.
-- **Sign-up:** AIR Kit, first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over.
-- **Places:** pre-registering takes one of the 5,000 places, so the counter is the real sign-up count. When it's full, the button becomes "Join the waitlist".
+- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), the fighters, how it works, the Mind, the 10 moves, bringing mates, the prize, an FAQ and a Load more Minds strip.
+- **Sign-up:** AIR Kit, then first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over. In the prototype AIR Kit is mocked: a stand-in email step, saved only in the browser.
+- **Email:** take it from the AIR Kit account and show it back ("We'll email you at …"). Only ask for one if the AIR Kit sign-in has no email (for example a wallet login). Collect nothing beyond email, first name, the 18+ confirmation, Terms acceptance, the reminders choice and the time.
+- **Places:** pre-registering takes one of the 5,000 places, so the counter is the real sign-up count. When it's full, the page switches to "Join the waitlist" (demo: add `?full=1` to the URL).
 - **After sign-up:** their place number and a share link to `/register` for mates (a plain link, no challenge backend).
-- **Backend needed:** only sign-up, the places counter and one launch email. Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Uploads open soon".
-- **To confirm:** the launch email is treated as part of registration (not marketing), so legal should check that wording.
+- **Backend needed:** sign-up, the places counter, one launch email, and a way to cancel (the FAQ promises people can change their mind and release their place). Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Pre-registration now open".
+- **Privacy:** the draft Privacy notice has a new section 12 covering pre-registration (linked from the sign-up as `/#privacy/p12`).
+
+**Open legal points for pre-registration (Martin + legal):**
+| # | Question | Working assumption in the draft |
+|---|---|---|
+| L1 | Is the one "season one is open" email a service message, so no marketing opt-in is needed? | Yes. Season reminders stay a separate, unticked opt-in |
+| L2 | How long do we keep a pre-registration if the person never signs in after launch? | Delete after 60 days and release the place |
+| L3 | What happens to waitlist entries? | Deleted when season one ends |
+| L4 | How do people cancel before launch? | Contact the data protection contact; a cancel link is to be confirmed |
+| L5 | Does section 12 need to be in the published Privacy notice before `/register` goes public? | Yes |
 
 **Throw away for production:**
 - The review editor: the toolbar at the bottom, the `rv-` classes and the second `<script>`.
