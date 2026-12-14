@@ -128,9 +128,17 @@ const P={
   gR2:{sR:[-.75,0,.1],eR:.1,ch:[.15,.45,0],sp:[.6,0,0]},
   gL1:{sL:[-2.7,0,-.25],eL:1.5,ch:[.1,.25,0],sp:[.1,0,0]},
   gL2:{sL:[-.75,0,-.1],eL:.1,ch:[.15,-.45,0],sp:[.6,0,0]},
-  // Clinch knee: plum grip (hands behind the head, forearms framing), pull the head down, stay upright, thrust the hips, toes pointed
+  // Knee (flying knee uses the knee pose mid-air): plum grip (hands behind the head, forearms framing), pull the head down, stay upright, thrust the hips, toes pointed
   clinch:{sL:[-1.6,0,-.5],sR:[-1.6,0,.5],eL:1.35,eR:1.35,sp:[.1,0,0],hd:[.15,0,0],hL:[-.1,0,.07],hR:[.1,0,-.07],kL:.3,kR:.3},
   pull:{sp:[.15,0,0],eL:1.7,eR:1.7,sL:[-1.3,0,-.5],sR:[-1.3,0,.5]},
+  // Uppercut (Liam Harrison): drive up from the legs, elbow bent, palm facing you. Duck leads with the head, knees bend
+  upR:{sR:[-1.1,0,.15],eR:1.75,pv:[0,.35,0],ch:[.06,.35,0],tR:.5,kL:.3,kR:.3,hd:[.15,-.2,0]},
+  upL:{sL:[-1.1,0,-.15],eL:1.75,pv:[0,-.3,0],ch:[.06,-.3,0],kL:.3,kR:.3,hd:[.15,.2,0]},
+  duck:{kL:1.15,kR:1.15,hL:[-.85,0,.07],hR:[-.15,0,-.07],sp:[.35,0,0],hd:[.3,0,0]},
+  // Left body hook (Tom Mullen): dip the left knee, pivot on the lead foot, fire the hip
+  bodyL:{sp:[.25,0,0],kL:1,kR:1,hL:[-.75,-.45,.07],hR:[-.05,0,-.07],tL:.6,pz:.12,sL:[-1.15,0,-.15],eL:1.5,ch:[.1,-.5,0],pv:[0,-.35,0],hd:[.1,.3,0]},
+  // Spinning elbow: turn on the balls of both feet, head first, right arm folded tight, point of the elbow at head height
+  elbow:{sR:[-1.35,0,1.25],eR:2.5,sL:[-1.2,0,-.3],eL:2.2,tL:.7,tR:.4,hd:[.05,-.6,0]},
   knee:{hR:[-1.7,0,-.05],kR:2.15,fR:1,sp:[-.05,0,0],pv:[-.15,0,0],pz:.14,kL:.1,tL:.5,sL:[-1.15,0,-.5],sR:[-1.15,0,.5],eL:1.85,eR:1.85,hd:[.35,0,0]}
 };
 const m=(...a)=>Object.assign({},...a);
@@ -139,12 +147,12 @@ const MOVES={
   hook:{yaw:-.35,len:2,k:[[0,{}],[.4,{}],[.55,P.hookLoad],[.78,P.hook],[.95,P.hook],[1.25,{}]]},
   body:{yaw:-.35,len:2.2,k:[[0,{}],[.4,{}],[.62,P.dip],[.82,P.body],[1.02,P.body],[1.3,P.dip],[1.55,{}]]},
   round:{yaw:-.3,len:2.3,k:[[0,{}],[.4,{}],[.62,P.rhChamber],[.85,P.rhKick],[.98,P.rhKick],[1.18,P.rhChamber],[1.45,{}]]},
-  teep:{yaw:-.3,len:2.1,k:[[0,{}],[.4,{}],[.62,P.tpChamber],[.82,P.tpKick],[.95,P.tpKick],[1.12,P.tpChamber],[1.35,{}]]},
+  teep:{yaw:-.4,len:2.6,k:[[0,{}],[.25,{}],[.38,P.jab],[.5,P.upR],[.64,P.cross],[.8,P.bodyL],[1,P.duck],[1.15,P.duck],[1.3,P.upR],[1.44,P.upL],[1.58,P.upR],[1.75,P.bodyL],[2.05,{}]]},
   switch:{yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
   shadow:{yaw:-.5,len:2.4,k:[[0,{}],[.3,{}],[.44,P.jab],[.58,{}],[.76,P.cross],[.92,{}],[1.1,P.hookLoad],[1.28,P.hook],[1.42,P.hook],[1.7,{}]]},
   dleg:{yaw:-.3,len:3,k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
-  gnp:{yaw:0,len:2.2,base:P.mount,prop:'mount',k:[[0,{}],[.3,{}],[.48,P.gR1],[.62,P.gR2],[.82,{}],[1,P.gL1],[1.14,P.gL2],[1.4,{}]]},
-  knee:{yaw:0,len:2.2,base:P.clinch,k:[[0,{}],[.3,{}],[.52,P.pull],[.74,P.knee],[.9,P.knee],[1.12,P.pull],[1.4,{}]]}
+  gnp:{yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
+  knee:{yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
 };
 function resolve(mv){
   const base=m(G(mv.yaw),mv.base||{});

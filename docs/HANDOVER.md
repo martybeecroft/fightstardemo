@@ -74,7 +74,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 
 ### Share with friends (replaces Challenge a mate, decided 11 Dec)
 1. On Home, or on a move they've scored, the user taps **Share with friends**.
-2. A sheet opens with an **editable message** (pre-filled, e.g. *"I just scored 8.7 on the roundhouse kick on the FSC MMA Mind. Think you can beat it?"*), the link, and buttons for **WhatsApp, X, Facebook, Instagram and Copy link**. A scored move adds a small score card.
+2. A sheet opens with an **editable message** (pre-filled, e.g. *"I just scored 8.7 on the jab-cross head kick on the FSC MMA Mind. Think you can beat it?"*), the link, and buttons for **WhatsApp, X, Facebook, Instagram and Copy link**. A scored move adds a small score card.
 3. Friends open a plain link to the site, sign up and play on their own account. There are no challenge links, pairs or "who's ahead" lists, and nothing to store beyond a share count for reporting.
 
 **How it works (front end only, built in the prototype: `site/public/a/share.js`)**
@@ -279,7 +279,8 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
 ---
 
 ## 9. What's still placeholder
-- 7 of the 10 fighters, plus their photos, bios and benchmark clips (Fightstar is supplying the clips).
+- Fighter photos and benchmark clips. Moves 1–7, 9 and 10 now match *FSC x HelloMinds.ai Fighter Videos – Technical Breakdown*: Nathan Jones (1-2 roll), Sabir Hussein (step-back combo), Billy Broster (jab to body hook), Karson (jab-cross head kick), Liam Harrison (uppercut combo), Jamie Aryes (switch kick), and Tom Mullen (body hook combo, spinning elbow combo, flying knee). Their real clips (`a/v_<name>.mp4`), thumbnails and photos (`a/fd_<name>.jpg`) are now in the site, made from the WeTransfer videos. The phone footage is portrait, so each clip shows the full portrait frame over a blurred copy of itself to fit the site's landscape players. Photos are crops from the videos: swap in proper headshots when Fightstar has them.
+- Move 8, the double-leg takedown (Jamal Okafor), is still made up. The breakdown has no wrestling clip.
 - Scores, leaderboards, mates and the Mind's answers. All of it is sample data.
 - The Terms and Privacy text, which are drafts for legal review (Fightstar is supplying templates).
 - The 2027 O2 event date.
