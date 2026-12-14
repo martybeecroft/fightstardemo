@@ -185,6 +185,7 @@ function apply(f,p){
    pose/<clip>.json holds the fighter's body tracked frame by frame from their clip (MediaPipe Pose, 30 fps),
    cleaned and smoothed. Each bone of the mannequin points the same way as the fighter's bone in that frame,
    so reach, height, knee lift, hip turn and level changes match the video. Bone lengths stay the mannequin's.
+   Each clip is turned so its punches and kicks land towards the phone, whatever the fighter was hitting.
    Joints: 0 nose, 1-2 ears, 3-4 shoulders, 5-6 elbows, 7-8 wrists, 9-10 hips, 11-12 knees, 13-14 ankles, 15-16 heels, 17-18 toes (left, right). */
 const PCACHE={};
 const loadPose=k=>PCACHE[k]||(PCACHE[k]=fetch(new URL('pose/'+k+'.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null));
@@ -203,7 +204,7 @@ const local=(o,parent,world)=>o.quaternion.copy(parent).invert().multiply(world)
 function drive(f,D,t){
   const fi=Math.min(D.n-1.001,Math.max(0,t*D.fps)),i=fi|0,u=fi-i,A=D.j[i],B=D.j[i+1]||A;
   for(let k=0;k<19;k++)PJ[k].set(A[k][0]+(B[k][0]-A[k][0])*u,A[k][1]+(B[k][1]-A[k][1])*u,A[k][2]+(B[k][2]-A[k][2])*u).multiplyScalar(.01);
-  const ra=D.r[i],rb=D.r[i+1]||ra,rx=(ra[0]+(rb[0]-ra[0])*u)*.01,air=(ra[1]+(rb[1]-ra[1])*u)*.01;
+  const ra=D.r[i],rb=D.r[i+1]||ra,R=k=>(ra[k]+(rb[k]-ra[k])*u)*.01,rx=R(0),rz=R(1),air=R(2);
   const V=(a,b)=>new THREE.Vector3().subVectors(PJ[a],PJ[b]);
   const hipM=new THREE.Vector3().addVectors(PJ[9],PJ[10]).multiplyScalar(.5),shM=new THREE.Vector3().addVectors(PJ[3],PJ[4]).multiplyScalar(.5);
   const up=shM.clone().sub(hipM),earM=new THREE.Vector3().addVectors(PJ[1],PJ[2]).multiplyScalar(.5);
@@ -219,7 +220,7 @@ function drive(f,D,t){
     frYZ(Q['th'+s],th.clone().negate(),sn.clone().normalize().negate().addScaledVector(fwdP,.25),fwdP);
     frYZ(Q['sn'+s],sn.clone().negate(),ft,fwdP);
     frZY(Q['ft'+s],ft,sn.clone().negate().lerp(_v.set(0,1,0),.3))});
-  f.root.quaternion.copy(QI);f.root.position.set(rx,0,0);
+  f.root.quaternion.copy(QI);f.root.position.set(rx,0,rz);
   f.J.pv.quaternion.copy(Q.p);local(f.J.sp,Q.p,Q.ab);local(f.J.ch,Q.ab,Q.c);local(f.J.hd,Q.c,Q.h);
   local(f.J.sL,Q.c,Q.uaL);local(f.J.sR,Q.c,Q.uaR);local(f.E.eL,Q.uaL,Q.faL);local(f.E.eR,Q.uaR,Q.faR);
   local(f.J.hL,Q.p,Q.thL);local(f.J.hR,Q.p,Q.thR);local(f.K.kL,Q.thL,Q.snL);local(f.K.kR,Q.thR,Q.snR);local(f.F.fL,Q.snL,Q.ftL);local(f.F.fR,Q.snR,Q.ftR);
