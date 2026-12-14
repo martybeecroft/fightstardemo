@@ -363,7 +363,7 @@ footer .wrap{display:grid;gap:22px}
 .shr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .shr button,.shr a{display:grid;place-items:center;gap:6px;min-height:68px;border:1px solid var(--fl);background:#0b0f17;color:var(--ink);font:700 16px/1 var(--fd);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .2s}
 .shr button:hover,.shr a:hover{border-color:var(--cyan)}
-.shr i{font-style:normal;font:700 20px/1 var(--ui);color:var(--cyan)}
+.shr i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal}.shr i svg,.shp-b i svg{display:block}
 .me-on{display:none!important}
 body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!important}
 .regd{display:inline-flex;align-items:center;gap:8px;font:700 18px/1 var(--fd);text-transform:uppercase;color:#35e08a}
@@ -602,7 +602,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
         <div class="shp-card"><img src="/a/t_round.jpg" alt="" loading="lazy"><span><small>FSC MMA Mind</small><b>8.7</b><em>Roundhouse kick</em></span></div>
         <p class="shp-l">Your message</p>
         <p class="shp-msg">I just scored 8.7 on the roundhouse kick on the FSC MMA Mind. Think you can beat it?<small>mmamind.fightstarchampionship.com</small></p>
-        <ul class="shp-b" aria-hidden="true"><li><i style="background:#25D366">W</i>WhatsApp</li><li><i style="background:#F2EEEE;color:#000">X</i>X</li><li><i style="background:#1877F2">f</i>Facebook</li><li><i style="background:#d62976">&#9678;</i>Instagram</li><li><i style="background:#2a2a32">&#10697;</i>Copy</li></ul>
+        <ul class="shp-b" aria-hidden="true"><li><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</li><li><i style="background:#000;border:1px solid #3a3f4a"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z" fill="#fff"/></svg></i>X</li><li><i style="background:#1877F2"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M14.2 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7.3v3.6h3.1V24z" fill="#fff"/></svg></i>Facebook</li><li><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</li><li><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy</li></ul>
       </div>
     </div>
   </section>
@@ -892,9 +892,9 @@ function done(first){
       :`<p class="big" id="place">#${n0(me.place)}</p><p class="of">Your place of 10,000</p><p class="sm">We'll email ${me.email?`<b>${esc(me.email)}</b>`:'you'} the moment season one opens. Sign in with AIR Kit and start filming.</p>`}
     <p class="eye" style="margin-top:24px;justify-content:center;color:var(--fs)">Bring your mates</p>
     <div class="shr">
-      <a href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener" data-sh><i>W</i>WhatsApp</a>
-      <a href="sms:?&body=${encodeURIComponent(shareText())}" data-sh><i>T</i>Text</a>
-      <button type="button" data-copy><i>⧉</i>Copy link</button>
+      <a href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener" data-sh><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</a>
+      <a href="sms:?&body=${encodeURIComponent(shareText())}" data-sh><i style="background:#344751"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i>Text</a>
+      <button type="button" data-copy><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy link</button>
     </div>
     <button class="btn ol full" type="button" data-x style="margin-top:16px">Done</button></div>`,!first);
   if(first&&!me.wait)count($('#place'),me.place,v=>'#'+n0(v),900,me.place-40);
