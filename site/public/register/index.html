@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="FSC MMA Mind">
 <meta property="og:title" content="Pre-register for the FSC MMA Mind">
 <meta property="og:description" content="Train against Fightstar's best. Season one is capped at 10,000 fighters. Save your place now.">
-<meta property="og:url" content="https://fsc-fighter-mind.netlify.app/register">
+<meta property="og:url" content="https://fsc-fighter-mind.netlify.app/register/">
 <meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -908,7 +908,7 @@ function done(first){
     <button class="btn ol full" type="button" data-x style="margin-top:16px">Done</button></div>`,!first);
   if(first&&!me.wait)count($('#place'),me.place,v=>'#'+n0(v),900,me.place-40);
 }
-const url=()=>location.origin+'/register';
+const url=()=>location.origin+'/register/';
 const shareMsg=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places.`;
 const shareText=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places: ${url()}`;
 async function share(){

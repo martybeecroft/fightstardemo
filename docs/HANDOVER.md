@@ -269,7 +269,7 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
   - Anton is for posters and social artwork only, not the site.
 - **Logo:** white lockup on dark. Don't stretch, recolour, put it on busy imagery without a scrim, or use white on low-contrast greys.
 - **Homepage promo banner:** full width, directly below the hero. Desktop 1920×600 (key content inside the central 1200px), mobile 1080×1350, max 4,096 kB per image (Webflow's limit).
-- **Known gap:** the phone screenshots in `site/public/a/` (e.g. `app_score_live.png`) were made with the old cyan `#41C8FF` and will need re-exporting.
+- **Phone screenshots** in `site/public/a/` (`app_film`, `app_fix`, `app_total`, `app_table`, `app_score_live.png`) were re-captured from the current demo on 14 Dec (780×1688). `app_score_live.png` has a transparent window where `v_round.mp4` plays (`.phl video` sets its position).
 - **The Mind character:** always three antennae, always on the left.
 - **Phones:**
   - Most users will be on phones, and the prototype is tested at 320, 390, 768 and 1280px wide.
