@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 
 /* ---------- FSC MMA Mind: 3D filming coach ----------
    A mannequin performs the chosen move; a phone on a box shows where to film from,
@@ -38,31 +40,34 @@ function figure(){
   const pel=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),MS);pel.scale.set(1.2,.75,.85);pel.position.y=-.02;pel.castShadow=true;hips.add(pel);
   const band=new THREE.Mesh(new THREE.TorusGeometry(.155,.016,8,32),mat(CY,{emissive:0x0a3048}));band.rotation.x=Math.PI/2;band.scale.set(1.15,.85,1);band.position.y=.06;hips.add(band);
   // spine (abdomen) and chest share one torso mesh on the chest joint, plus an abdomen piece on the spine
-  const sp={j:new THREE.Group(),end:new THREE.Group()};hips.add(sp.j);sp.end.position.y=.2;sp.j.add(sp.end);
+  const sp={j:new THREE.Group(),end:new THREE.Group()};sp.j.position.set(0,.123,.036);hips.add(sp.j);sp.end.position.set(0,.239,.014);sp.j.add(sp.end);
   const ab=new THREE.Mesh(limb(.22,.13,.13,.05,true),MB);ab.scale.set(1.18,1,.8);ab.castShadow=true;sp.j.add(ab);
   const ch={j:new THREE.Group()};sp.end.add(ch.j);
   const tor=new THREE.Mesh(torsoGeo(),MB);tor.position.y=-.06;tor.castShadow=true;ch.j.add(tor);
-  const hd=new THREE.Group();hd.position.y=.44;ch.j.add(hd);
+  const hd=new THREE.Group();hd.position.set(0,.209,-.048);ch.j.add(hd);
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(.05,.062,.12,14),MB);neck.position.y=.02;neck.castShadow=true;hd.add(neck);
   const head=new THREE.Mesh(new THREE.SphereGeometry(.1,32,24),MB);head.position.set(0,.15,.005);head.scale.set(.88,1.08,.98);head.castShadow=true;hd.add(head);
   const jaw=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),MB);jaw.position.set(0,.09,.035);jaw.scale.set(1,.85,1);hd.add(jaw);
-  const arm=s=>{const sh=new THREE.Group();sh.position.set(s*.205,.36,0);ch.j.add(sh);
+  const arm=s=>{const sh=new THREE.Group();sh.position.set(s*.212,.144,-.072);ch.j.add(sh);
     const delt=new THREE.Mesh(new THREE.SphereGeometry(.068,20,14),MB);delt.scale.set(1,.9,1);delt.castShadow=true;sh.add(delt);
-    const ua=seg(sh,.29,.062,.05,MB,{bulge:.16}),fa=seg(ua.end,.26,.05,.038,MB,{bulge:.14});
+    const ua=seg(sh,.251,.062,.05,MB,{bulge:.16}),fa=seg(ua.end,.243,.05,.038,MB,{bulge:.14});
     const wrap=new THREE.Mesh(new THREE.CylinderGeometry(.042,.04,.06,14),MD);wrap.position.y=-.005;fa.end.add(wrap);
     const fist=new THREE.Group();fist.position.y=-.075;fa.end.add(fist);
-    const g=new THREE.Mesh(new THREE.SphereGeometry(.058,22,16),MG);g.scale.set(.95,1.15,1.05);g.castShadow=true;fist.add(g);
-    const kn=new THREE.Mesh(new THREE.CapsuleGeometry(.03,.07,4,10),MG);kn.rotation.z=Math.PI/2;kn.position.set(0,-.04,.03);fist.add(kn);
+    // boxing glove: padded mitt (thicker over the back of the hand, +z), knuckle pad, thumb on the inside (-x for the left)
+    const g=new THREE.Mesh(new THREE.SphereGeometry(.058,24,18),MG);g.scale.set(.92,1.12,1.08);g.position.z=.006;g.castShadow=true;fist.add(g);
+    const kn=new THREE.Mesh(new THREE.CapsuleGeometry(.034,.05,6,12),MG);kn.rotation.z=Math.PI/2;kn.position.set(0,-.045,.012);kn.castShadow=true;fist.add(kn);
+    const th=new THREE.Mesh(new THREE.CapsuleGeometry(.019,.045,4,10),MG);th.position.set(-s*.05,-.012,-.012);th.rotation.set(-.35,0,s*.35);th.castShadow=true;fist.add(th);
+    const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.048,.044,.045,16),MD);cuff.position.y=.04;cuff.userData.keep=1;fist.add(cuff);
     const tip=new THREE.Object3D();tip.position.y=-.06;fist.add(tip);
     return {sh,el:fa.j,tip}};
-  const leg=s=>{const hp=new THREE.Group();hp.position.set(s*.095,-.04,0);hips.add(hp);
-    const th=seg(hp,.44,.085,.058,MB,{bulge:.1}),sn=seg(th.end,.43,.058,.04,MB,{bulge:.18});
+  const leg=s=>{const hp=new THREE.Group();hp.position.set(s*.114,.022,.007);hips.add(hp);
+    const th=seg(hp,.429,.085,.058,MB,{bulge:.1}),sn=seg(th.end,.459,.058,.04,MB,{bulge:.18});
     const sh=new THREE.Mesh(limb(.2,.095,.082,0),MS);sh.castShadow=true;th.j.add(sh); // shorts leg
     const an=new THREE.Group();sn.end.add(an);
     const ft=new THREE.Mesh(new THREE.CapsuleGeometry(.042,.15,6,12),MB);ft.rotation.x=Math.PI/2;ft.scale.set(1.05,1,.62);ft.position.set(0,-.035,.06);ft.castShadow=true;an.add(ft);
-    const mk=[[0,-.06,-.05],[0,-.06,.17]].map(p=>{const o=new THREE.Object3D();o.position.set(...p);an.add(o);return o});
+    const mk=[[0,-.086,-.045],[0,-.086,.2]].map(p=>{const o=new THREE.Object3D();o.position.set(...p);an.add(o);return o});
     const kn=new THREE.Object3D();kn.position.set(0,0,.06);th.end.add(kn);mk.push(kn);
-    const tip=new THREE.Object3D();tip.position.set(0,-.03,.15);an.add(tip);
+    const tip=new THREE.Object3D();tip.position.set(0,-.06,.19);an.add(tip);
     return {hp,kn:sn.j,an,mk,tip}};
   const L=arm(1),R=arm(-1),LL=leg(1),LR=leg(-1);
   return {root,J:{pv:hips,sp:sp.j,ch:ch.j,hd,sL:L.sh,sR:R.sh,hL:LL.hp,hR:LR.hp},E:{eL:L.el,eR:R.el},K:{kL:LL.kn,kR:LR.kn},F:{fL:LL.an,fR:LR.an},
@@ -193,6 +198,52 @@ function apply(f,p){
    Each clip is turned so its punches and kicks land towards the phone, whatever the fighter was hitting.
    Joints: 0 nose, 1-2 ears, 3-4 shoulders, 5-6 elbows, 7-8 wrists, 9-10 hips, 11-12 knees, 13-14 ankles, 15-16 heels, 17-18 toes (left, right). */
 const PCACHE={};
+/* ---------- skinned body ----------
+   A rigged human body (Universal Base Characters by Quaternius, CC0) wears the motion. The simple rig above still does
+   all the work (tracked motion, planted feet, IK); every frame each body bone copies the world rotation of its rig
+   joint. The rig's proportions are the body's own, so feet and hands land where the rig puts them. */
+let BODY=null;
+const loadBody=()=>BODY||(BODY=Promise.all([new GLTFLoader().loadAsync(new URL('body/fighter.gltf',import.meta.url).href),
+  new THREE.TextureLoader().loadAsync(new URL('body/fighter_n.jpg',import.meta.url).href).catch(()=>null)]).catch(()=>null));
+function dressBody(f,g,nm){
+  const sc=cloneSkinned(g.scene),B={};let mesh=null;
+  sc.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isSkinnedMesh)mesh=o});if(!mesh||!B.pelvis)return null;
+  // studio skin with the body's muscle detail; dark shorts and a cyan waistband painted on by height
+  const geo=mesh.geometry,pos=geo.attributes.position,col=new Float32Array(pos.count*3),c=new THREE.Color();
+  for(let i=0;i<pos.count;i++){const y=pos.getY(i),x=Math.abs(pos.getX(i));
+    c.set(y>.6&&y<1.03&&x<.26?(y>1.005?CY:0x10141c):0xe9edf3);c.toArray(col,i*3)}
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  if(nm){nm.flipY=false;nm.colorSpace=THREE.NoColorSpace}
+  mesh.material=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.46,clearcoat:.3,clearcoatRoughness:.55,sheen:.35,sheenColor:new THREE.Color(0xbcd6ff),
+    normalMap:nm||null,normalScale:new THREE.Vector2(.9,.9)});
+  mesh.castShadow=true;mesh.frustumCulled=false;
+  sc.updateMatrixWorld(true);
+  const W=n=>B[n].getWorldQuaternion(new THREE.Quaternion()),P=n=>B[n].getWorldPosition(new THREE.Vector3());
+  // hands sit inside the gloves: shrink the body's own hands into the wrist so no fingers poke through
+  for(const sd of ['l','r'])B[`hand_${sd}`].scale.setScalar(.45);
+  sc.updateMatrixWorld(true);
+  // each body bone's rest rotation, relative to the frame the rig would have in that rest pose
+  const fr=(n,ch,zh)=>{const q=new THREE.Quaternion();if(!ch)return q;frYZ(q,P(n).sub(P(ch)),zh,new THREE.Vector3(0,0,1));return q};
+  const up=new THREE.Vector3(0,1,0),fw=new THREE.Vector3(0,0,1),wq=o=>o.getWorldQuaternion(new THREE.Quaternion());
+  const map=[['pelvis',null,null,()=>wq(f.J.pv)],['spine_01',null,null,()=>wq(f.J.sp)],['spine_02',null,null,()=>wq(f.J.sp).slerp(wq(f.J.ch),.5)],
+    ['spine_03',null,null,()=>wq(f.J.ch)],['neck_01',null,null,()=>wq(f.J.ch).slerp(wq(f.J.hd),.5)],['Head',null,null,()=>wq(f.J.hd)]];
+  for(const [sd,S] of [['l','L'],['r','R']])map.push(
+    [`upperarm_${sd}`,`lowerarm_${sd}`,fw,()=>wq(f.J['s'+S])],[`lowerarm_${sd}`,`hand_${sd}`,up,()=>wq(f.E['e'+S])],[`hand_${sd}`,`middle_01_${sd}`,up,()=>wq(f.E['e'+S])],
+    [`thigh_${sd}`,`calf_${sd}`,fw,()=>wq(f.J['h'+S])],[`calf_${sd}`,`foot_${sd}`,fw,()=>wq(f.K['k'+S])],[`foot_${sd}`,null,null,()=>wq(f.F['f'+S])]);
+  const D=map.map(([n,ch,zh,get])=>({b:B[n],get,o:fr(n,ch,zh).invert().multiply(W(n))})).filter(d=>d.b);
+  const drv=new Map(D.map(d=>[d.b,d])),order=[];B.root.traverse(o=>{if(o.isBone)order.push(o)});
+  const pelRest=P('pelvis'),thRest=P('thigh_l').add(P('thigh_r')).multiplyScalar(.5).sub(pelRest),pelQ0=W('pelvis').invert();
+  const WQ=new Map(),pq=new THREE.Quaternion(),hm=new THREE.Vector3(),hr=new THREE.Vector3();
+  f.root.traverse(o=>{if(o.isMesh&&o.material!==MG&&!o.userData.keep)o.visible=false});
+  const sync=()=>{
+    for(const b of order){const par=b.parent&&b.parent.isBone?WQ.get(b.parent):sc.quaternion;const d=drv.get(b);
+      if(d){const w=d.get().multiply(d.o);b.quaternion.copy(par).invert().multiply(w);WQ.set(b,w)}else WQ.set(b,par.clone().multiply(b.quaternion))}
+    // hips: the body's hip joints sit on the rig's hip joints
+    f.J.hL.getWorldPosition(hm);f.J.hR.getWorldPosition(hr);hm.add(hr).multiplyScalar(.5);
+    pq.copy(WQ.get(B.pelvis)).multiply(pelQ0);B.pelvis.position.copy(hm).sub(thRest.clone().applyQuaternion(pq));
+    if(B.pelvis.parent!==sc&&B.pelvis.parent.isBone){B.pelvis.parent.updateMatrixWorld(true);B.pelvis.parent.worldToLocal(B.pelvis.position)}};
+  return {scene:sc,sync};
+}
 const loadPose=k=>PCACHE[k]||(PCACHE[k]=fetch(new URL('pose/'+k+'.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null));
 const _m=new THREE.Matrix4(),_x=new THREE.Vector3(),_y=new THREE.Vector3(),_z=new THREE.Vector3(),_v=new THREE.Vector3();
 const PJ=[...Array(19)].map(()=>new THREE.Vector3()),Q={},QI=new THREE.Quaternion();
@@ -222,7 +273,11 @@ function drive(f,D,t){
   [['L',3,5,7],['R',4,6,8]].forEach(([s,sh,el,wr])=>{
     const ua=V(el,sh),fa=V(wr,el);
     frYZ(Q['ua'+s],ua.clone().negate(),fa.clone().normalize().addScaledVector(fwdC,.25),fwdC);
-    frYZ(Q['fa'+s],fa.clone().negate(),_v.set(0,0,1).applyQuaternion(Q['ua'+s]),fwdC)});
+    // fist roll: in guard the fists are vertical (backs of the hands outwards); as the arm reaches full extension the
+    // fist turns over, palm down, knuckles flat to the target, the way a straight punch lands
+    const sd=s=='L'?1:-1,ext=_v.subVectors(PJ[wr],PJ[sh]).length()/(ua.length()+fa.length()||1),w=Math.min(1,Math.max(0,(ext-.8)/.16));
+    const hint=new THREE.Vector3(1,0,0).applyQuaternion(Q.c).multiplyScalar(sd).lerp(_x.set(0,1,0),w*w*(3-2*w));
+    frYZ(Q['fa'+s],fa.clone().negate(),hint,fwdC)});
   [['L',9,11,13,15,17],['R',10,12,14,16,18]].forEach(([s,hp,kn,an,he,to])=>{
     const th=V(kn,hp),sn=V(an,kn),ft=V(to,he);
     frYZ(Q['th'+s],th.clone().negate(),sn.clone().normalize().negate().addScaledVector(fwdP,.25),fwdP);
@@ -398,7 +453,8 @@ function mount(el,id){
     const lb=label(t,.14);lb.layers.set(2);lb.position.set(.68,y+(y>1?.0:.06),0);S.add(lb)});
   if(mv.prop==='mount'){const d=new THREE.Mesh(new THREE.CapsuleGeometry(.15,1.2,6,12),MD);d.rotation.x=Math.PI/2;d.position.set(0,.15,.05);d.castShadow=d.receiveShadow=true;S.add(d)}
 
-  const f=figure();S.add(f.root);const tr=trail(S);
+  const f=figure();S.add(f.root);const tr=trail(S);let BD=null,dead=false;
+  loadBody().then(r=>{if(!r||dead)return;const d=dressBody(f,r[0],r[1]);if(d){BD=d;S.add(d.scene)}});
   f.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
   const ks=resolve(mv);let PD=null,LK=null;
   // pose the figure at time t (real motion if loaded, else keyframes with a light fighting bounce)
@@ -430,8 +486,8 @@ function mount(el,id){
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(el);
   const tick=now=>{raf=requestAnimationFrame(tick);if(!vis||document.hidden||mode==='clip')return;
     const t=window.__c3t!=null?window.__c3t:(now-t0)/1000;
-    if(mv.prop==='mount')pose(t);else plant(t);f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
-    if(mode==='orbit'){if(!user)sway(t);else ctl.update();
+    if(mv.prop==='mount')pose(t);else plant(t);if(BD)BD.sync();f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
+    if(mode==='orbit'){const cc=window.__c3cam;if(cc){cam.position.set(...cc.p);cam.lookAt(...cc.l)}else if(!user)sway(t);else ctl.update(); // __c3cam: checks only
       pc.aspect=9/16;pc.updateProjectionMatrix();R.setRenderTarget(rt);R.render(S,pc);R.setRenderTarget(null);R.render(S,cam)}
     else{// window.__c3yaw (checks only): view from the original video camera's direction
       const vy=window.__c3yaw;if(vy!=null)pc.position.set(Math.sin(vy)*PH.z,PH.y+.05,Math.cos(vy)*PH.z);else pc.position.set(PH.x,PH.y+.05,PH.z-.02);pc.lookAt(LOOK);
@@ -449,7 +505,7 @@ function mount(el,id){
     const P=o=>o.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(4));
     return {len:PD?PD.dur:mv.len,data:!!PD,hips:P(f.J.pv),chest:P(f.J.ch),head:P(f.J.hd),sh:[P(f.J.sL),P(f.J.sR)],hipJ:[P(f.J.hL),P(f.J.hR)],
       knee:[P(f.K.kL),P(f.K.kR)],ankle:[P(f.F.fL),P(f.F.fR)],hands:[P(f.tips[0]),P(f.tips[1])],toes:[P(f.tips[2]),P(f.tips[3])],mk:f.mk.map(P)}};
-  cur={el,probe,dispose(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
+  cur={el,probe,dispose(){dead=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
     S.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){[].concat(o.material).forEach(q=>{q.map&&q.map!==rt.texture&&q.map.dispose();q.dispose()})}});
     rt.dispose();R.dispose();cv.remove();el.classList.remove('c3d','c3used');delete el.dataset.c3m}};
 }
