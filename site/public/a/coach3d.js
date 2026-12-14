@@ -150,10 +150,15 @@ const MOVES={
   hook:{pose:'sabir',yaw:-.4,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
   body:{pose:'broster',yaw:-.35,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
   round:{pose:'karson',yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
-  teep:{yaw:-.4,len:2.6,k:[[0,{}],[.25,{}],[.38,P.jab],[.5,P.upR],[.64,P.cross],[.8,P.bodyL],[1,P.duck],[1.15,P.duck],[1.3,P.upR],[1.44,P.upL],[1.58,P.upR],[1.75,P.bodyL],[2.05,{}]]},
+  // Liam Harrison rapid-fire uppercut combo, timed to the breakdown: jab .8, uppercut .93, hook feint 1.1, cross 1.3, body hook 1.53,
+  // duck 1.8, uppercuts 1.95/2.07/2.23, body shot 2.43, duck 2.6, uppercuts 2.8/2.9/3.08, body shot 3.33
+  teep:{yaw:0,len:3.9,plant:1,k:[[0,{}],[.7,{}],[.8,P.jab],[.87,{}],[.93,P.upR],[1,{}],[1.1,m(P.hookLoad,{ch:[.06,-.4,0],pv:[0,-.25,0],sL:[-.4,0,.9],eL:1.6})],[1.2,{}],
+    [1.3,P.cross],[1.4,{}],[1.53,P.bodyL],[1.62,{}],[1.8,P.duck],[1.86,m(P.duck,{kL:.8,kR:.8,sp:[.25,0,0]})],[1.95,P.upR],[2.01,{}],[2.07,P.upL],[2.14,{}],[2.23,P.upR],[2.3,{}],
+    [2.43,P.bodyL],[2.5,{}],[2.6,P.duck],[2.7,m(P.duck,{kL:.8,kR:.8,sp:[.25,0,0]})],[2.8,P.upR],[2.85,{}],[2.9,P.upL],[2.97,{}],[3.08,P.upR],[3.18,{}],[3.33,P.bodyL],[3.43,{}],[3.9,{}]]},
   switch:{pose:'jamie',yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
   shadow:{pose:'mullen',yaw:-.5,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
-  dleg:{yaw:-.3,len:3,k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
+  // footwork plan [time, x, z, lift? (0 = drag along the floor)] per foot (left = lead): penetration step, rear knee drops as the back foot trails in, back foot steps up under the hips, reset
+  dleg:{yaw:0,len:3,feet:[[[0,.21,.22],[.75,.21,.22],[1,.21,.78],[1.9,.21,.78],[2.2,.21,.22]],[[0,-.17,-.32],[.8,-.17,-.32],[1,-.17,0,0],[1.3,-.17,0],[1.5,-.17,.5],[2.25,-.17,.5],[2.6,-.17,-.32]]],k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
   gnp:{pose:'elbow',yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
   knee:{pose:'fknee',yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
 };
@@ -201,9 +206,12 @@ function frYX(q,y,xh){_y.copy(y).normalize();perp(_x,xh,_y).normalize();_z.cross
 // z is the main axis (the foot), y leans towards hint
 function frZY(q,z,yh){_z.copy(z).normalize();perp(_y,yh,_z).normalize();_x.crossVectors(_y,_z);return basis(q)}
 const local=(o,parent,world)=>o.quaternion.copy(parent).invert().multiply(world);
+// smooth curve through the tracked frames (Catmull-Rom), so motion between frames has no corners
+const cr=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);
 function drive(f,D,t){
-  const fi=Math.min(D.n-1.001,Math.max(0,t*D.fps)),i=fi|0,u=fi-i,A=D.j[i],B=D.j[i+1]||A;
-  for(let k=0;k<19;k++)PJ[k].set(A[k][0]+(B[k][0]-A[k][0])*u,A[k][1]+(B[k][1]-A[k][1])*u,A[k][2]+(B[k][2]-A[k][2])*u).multiplyScalar(.01);
+  const fi=Math.min(D.n-1.001,Math.max(0,t*D.fps)),i=fi|0,u=fi-i,ix=k=>D.j[Math.min(D.n-1,Math.max(0,k))];
+  const P0=ix(i-1),A=ix(i),B=ix(i+1),P3=ix(i+2);
+  for(let k=0;k<19;k++)PJ[k].set(cr(P0[k][0],A[k][0],B[k][0],P3[k][0],u),cr(P0[k][1],A[k][1],B[k][1],P3[k][1],u),cr(P0[k][2],A[k][2],B[k][2],P3[k][2],u)).multiplyScalar(.01);
   const ra=D.r[i],rb=D.r[i+1]||ra,R=k=>(ra[k]+(rb[k]-ra[k])*u)*.01,rx=R(0),rz=R(1),air=R(2);
   const V=(a,b)=>new THREE.Vector3().subVectors(PJ[a],PJ[b]);
   const hipM=new THREE.Vector3().addVectors(PJ[9],PJ[10]).multiplyScalar(.5),shM=new THREE.Vector3().addVectors(PJ[3],PJ[4]).multiplyScalar(.5);
@@ -225,7 +233,100 @@ function drive(f,D,t){
   local(f.J.sL,Q.c,Q.uaL);local(f.J.sR,Q.c,Q.uaR);local(f.E.eL,Q.uaL,Q.faL);local(f.E.eR,Q.uaR,Q.faR);
   local(f.J.hL,Q.p,Q.thL);local(f.J.hR,Q.p,Q.thR);local(f.K.kL,Q.thL,Q.snL);local(f.K.kR,Q.thR,Q.snR);local(f.F.fL,Q.snL,Q.ftL);local(f.F.fR,Q.snR,Q.ftR);
   f.root.updateMatrixWorld(true);let lo=1e9;f.mk.forEach(o=>{o.getWorldPosition(_v);lo=Math.min(lo,_v.y)});
-  f.root.position.y=-lo+air;
+  if(D.g){const g=D.g[i]+(D.g[Math.min(D.n-1,i+1)]-D.g[i])*u;f.root.position.y=g+air}else f.root.position.y=-lo+air;
+  return lo;
+}
+// Ground height for every frame, worked out once and smoothed (about 0.1 s), so the body doesn't bob when
+// the lowest point switches from one foot to the other.
+function groundFor(f,D){
+  const g=[];for(let i=0;i<D.n;i++)g.push(-drive(f,D,i/D.fps));
+  const R=4,sg=2.2,w=[...Array(2*R+1)].map((_,k)=>Math.exp(-((k-R)**2)/(2*sg*sg)));
+  return g.map((_,i)=>{let s=0,ws=0;for(let k=-R;k<=R;k++){const j=(i+k+g.length)%g.length;s+=g[j]*w[k+R];ws+=w[k+R]}return s/ws});
+}
+
+/* ---------- planted feet ----------
+   A foot on the floor must not slide. Once per move, every frame is posed and each foot's contact stretches are
+   found (sole within 5 cm of the floor, foot not swinging). During a stretch the ankle is pinned to one spot on the
+   floor, and the leg reaches it by bending at the knee (two-bone IK), easing in and out over 3 frames.
+   The same solve keeps every knee bending forwards, the way the foot points. */
+const _H=new THREE.Vector3(),_K=new THREE.Vector3(),_A=new THREE.Vector3(),_T=new THREE.Vector3(),_P=new THREE.Vector3(),_F=new THREE.Vector3(),_N=new THREE.Vector3();
+const _q1=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_wt=new THREE.Quaternion(),_ws=new THREE.Quaternion(),_wf=new THREE.Quaternion(),_wp=new THREE.Quaternion();
+const _d1=new THREE.Vector3(),_d2=new THREE.Vector3();
+function legIK(f,LK,t){
+  f.root.updateMatrixWorld(true);
+  const fi=LK?((t%LK.len)+LK.len)%LK.len*30:0,i=Math.min(LK?LK.n-1:0,fi|0);
+  // if a planted foot is out of the leg's reach, lower the hips just enough to reach it (no hanging feet)
+  // (worked out once per move in reachDowns and smoothed, so the hips never drop suddenly)
+  if(LK&&LK.down){const u=fi-i,d=LK.down[i]+(LK.down[(i+1)%LK.n]-LK.down[i])*u;if(d>0){f.root.position.y-=d;f.root.updateMatrixWorld(true)}}
+  for(const s of [0,1]){
+    const hp=s?f.J.hR:f.J.hL,kn=s?f.K.kR:f.K.kL,an=s?f.F.fR:f.F.fL;
+    hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F);
+    _T.copy(_A);const lk=LK&&LK.a[s][i];if(lk&&lk[3]>0)_T.lerp(_P.set(lk[0],lk[1],lk[2]),lk[3]);
+    for(let pass=0;pass<2;pass++){
+    if(pass){// second pass: a sole below the floor is lifted out; a planted sole hovering above it is pressed down
+      let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_d1);lo=Math.min(lo,_d1.y)});
+      const pw=lk&&!lk[4]?lk[3]:0;if(lo>=-.002&&(pw<=0||lo<.004))break;if(lo>0)lo*=pw;
+      hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F);_T.copy(_A);_T.y-=lo}
+    const a=_K.distanceTo(_H),b=_A.distanceTo(_K),d=_N.subVectors(_T,_H),L=Math.max(Math.abs(a-b)+1e-3,Math.min(d.length(),a+b-1e-3));d.normalize();
+    // knee direction: the tracked knee, with its forward part made to match the way the foot points
+    const pole=_P.subVectors(_K,_H);pole.addScaledVector(d,-pole.dot(d));
+    _F.sub(_A);_F.y=0;_F.addScaledVector(d,-_F.dot(d));if(_F.lengthSq()>1e-6){_F.normalize();const fw=pole.dot(_F);if(fw<0)pole.addScaledVector(_F,-2*fw)}
+    if(pole.lengthSq()<1e-8)pole.copy(_F);pole.normalize();
+    const along=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-along*along));
+    const nK=new THREE.Vector3().copy(_H).addScaledVector(d,along).addScaledVector(pole,h),nA=new THREE.Vector3().copy(_H).addScaledVector(d,L);
+    hp.getWorldQuaternion(_wt);kn.getWorldQuaternion(_ws);an.getWorldQuaternion(_wf);hp.parent.getWorldQuaternion(_wp);
+    _q1.setFromUnitVectors(_d1.subVectors(_K,_H).normalize(),_d2.subVectors(nK,_H).normalize());
+    _q2.setFromUnitVectors(_d1.subVectors(_A,_K).normalize().applyQuaternion(_q1),_d2.subVectors(nA,nK).normalize());
+    _wt.premultiply(_q1);_ws.premultiply(_q1).premultiply(_q2);
+    if(LK&&LK.flat&&lk&&!lk[4]&&lk[3]>0){// hand-made moves: a planted foot sits flat, pointing the way it pointed
+      _d1.set(0,0,1).applyQuaternion(_wf);_d1.y=0;if(_d1.lengthSq()>1e-6){_d1.normalize();_y.set(0,1,0);_z.copy(_d1);_x.crossVectors(_y,_z);_q2.setFromRotationMatrix(_m.makeBasis(_x,_y,_z));_wf.slerp(_q2,lk[3])}}
+    hp.quaternion.copy(_wp).invert().multiply(_wt);kn.quaternion.copy(_wt).invert().multiply(_ws);an.quaternion.copy(_ws).invert().multiply(_wf);
+    f.root.updateMatrixWorld(true);
+    }
+  }
+}
+// how far the hips must lower in each frame for the planted feet to be reachable, smoothed over ~0.1 s
+function reachDowns(f,pose,LK){
+  const D=[];for(let i=0;i<LK.n;i++){pose(i/30);f.root.updateMatrixWorld(true);let down=0;
+    for(const s of [0,1]){const lk=LK.a[s][i];if(!lk||lk[3]<=0)continue;
+      const hp=s?f.J.hR:f.J.hL,kn=s?f.K.kR:f.K.kL,an=s?f.F.fR:f.F.fL;hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);
+      let so=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);so=Math.min(so,_P.y)});so=_A.y-so; // ankle height above the sole, as the foot is angled now
+      const r=(_K.distanceTo(_H)+_A.distanceTo(_K))*.985,dx=lk[0]-_H.x,dz=lk[2]-_H.z,v=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz)),cur=_H.y-(lk[4]||LK.flat?lk[1]:so);
+      if(cur>v)down=Math.max(down,(cur-v)*lk[3])}
+    D.push(down)}
+  // smooth, but never by less than needed nearby: take a running max over +-3 frames first, then a Gaussian
+  const n=D.length,M=D.map((_,i)=>{let m=0;for(let k=-3;k<=3;k++)m=Math.max(m,D[(i+k+n)%n]);return m});
+  const R=5,sg=2.5,w=[...Array(2*R+1)].map((_,k)=>Math.exp(-((k-R)**2)/(2*sg*sg)));
+  LK.down=M.map((_,i)=>{let a=0,ws=0;for(let k=-R;k<=R;k++){a+=M[(i+k+n)%n]*w[k+R];ws+=w[k+R]}return a/ws});return LK;
+}
+// planted-foot targets from a hand-written footwork plan: feet glide between spots with a small lift
+function planLocks(plan,len){
+  const n=Math.round(len*30);
+  const a=plan.map(K=>{const out=[];for(let i=0;i<n;i++){const t=i/30;let k=0;while(k<K.length-1&&t>=K[k+1][0])k++;
+    const A=K[k],B=K[k+1]||K[0],tb=K[k+1]?B[0]:len+K[0][0],u=Math.min(1,Math.max(0,(t-A[0])/(tb-A[0]||1)));
+    const moving=Math.hypot(B[1]-A[1],B[2]-A[2])>.02,sm=moving?u*u*(3-2*u):0,lift=B[3]===0?0:.07;
+    out.push([A[1]+(B[1]-A[1])*sm,.06+(moving?Math.sin(Math.PI*u)*lift:0),A[2]+(B[2]-A[2])*sm,1,moving&&lift&&u>0&&u<1?1:0])}return out});
+  return {len,n,a};
+}
+// contact stretches for each foot, from the move as posed without IK
+function footLocks(f,pose,len,always){
+  const n=Math.max(2,Math.round(len*30)),rec=[[],[]],v=new THREE.Vector3();
+  for(let i=0;i<n;i++){pose(i/30);f.root.updateMatrixWorld(true);
+    [0,1].forEach(s=>{const an=s?f.F.fR:f.F.fL;an.getWorldPosition(v);let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);lo=Math.min(lo,_P.y)});rec[s].push([v.x,v.y,v.z,lo])})}
+  const a=[0,1].map(s=>{const R=rec[s],out=Array(n).fill(null);
+    const on=R.map((r,i)=>{const p=R[(i-1+n)%n],q=R[(i+1)%n],sp=Math.hypot(q[0]-p[0],q[2]-p[2])/2;return always||(r[3]<.06&&sp<.25)});
+    const seg=[];let i=0;while(i<n){if(!on[i]){i++;continue}let j=i;while(j<n&&on[j])j++;const L=j-i;
+      if(L>=4){const xs=R.slice(i,j).map(r=>r[0]).sort((x,y)=>x-y),zs=R.slice(i,j).map(r=>r[2]).sort((x,y)=>x-y),
+        hy=R.slice(i,j).map(r=>r[1]-r[3]).sort((x,y)=>x-y);seg.push({i,j,T:[xs[L>>1],hy[L>>1],zs[L>>1]],in:5,out:5})}
+      i=j}
+    // short steps between two planted spots (and across the loop point): the foot glides from one spot to the next
+    // on a smooth curve, lifting only as much as the fighter's foot did
+    seg.forEach((A,k)=>{if(seg.length<2&&!(A.i===0&&A.j===n))return;const B=seg[(k+1)%seg.length],gap=(B.i-A.j+n)%n;if(gap>12||(seg.length<2))return;
+      A.out=0;B.in=0;for(let g=0;g<gap;g++){const u=(g+1)/(gap+1),sm=u*u*(3-2*u),fi=(A.j+g)%n,r=R[fi];
+        out[fi]=[A.T[0]+(B.T[0]-A.T[0])*sm,A.T[1]+(B.T[1]-A.T[1])*sm+Math.sin(Math.PI*u)*Math.min(.08,Math.max(.02,Math.hypot(B.T[0]-A.T[0],B.T[2]-A.T[2])*.3)),A.T[2]+(B.T[2]-A.T[2])*sm,1,1]}});
+    seg.forEach(A=>{const L=A.j-A.i;if(L===n){A.in=A.out=0}for(let k=0;k<L;k++){const e=Math.min(A.in?(k+1)/A.in:1,A.out?(L-k)/A.out:1),w=Math.min(1,e);out[A.i+k]=[...A.T,w*w*(3-2*w)]}});
+    return out});
+  return {len,n,a};
 }
 
 /* ---------- labels ---------- */
@@ -299,7 +400,20 @@ function mount(el,id){
 
   const f=figure();S.add(f.root);const tr=trail(S);
   f.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
-  const ks=resolve(mv);let PD=null;if(mv.pose)loadPose(mv.pose).then(d=>{PD=d});
+  const ks=resolve(mv);let PD=null,LK=null;
+  // pose the figure at time t (real motion if loaded, else keyframes with a light fighting bounce)
+  const pose=t=>{if(PD){drive(f,PD,((t%PD.dur)+PD.dur)%PD.dur);return}
+    const p=sample(ks,((t%mv.len)+mv.len)%mv.len);
+    if(mv.prop!=='mount'){const w=Math.PI*2/mv.len*Math.max(1,Math.round(mv.len*1.6)),bb=.07*(1+Math.sin(t*w));p.kL+=bb;p.kR+=bb;p.hL[0]-=bb*.5;p.hR[0]-=bb*.5;p.pv[1]+=.04*Math.sin(t*w/2)}
+    apply(f,p);
+    if(KG){const fi=(((t%mv.len)+mv.len)%mv.len)*30,i=Math.min(KG.length-1,fi|0),u=fi-i;f.root.position.y=KG[i]+(KG[(i+1)%KG.length]-KG[i])*u+p.lift}};
+  const plant=t=>{pose(t);legIK(f,LK,t)};
+  // keyframed moves: ground height worked out once and smoothed, so heel lifts don't make the body jump
+  let KG=null;if(mv.prop!=='mount'){const n=Math.round(mv.len*30),g=[];for(let i=0;i<n;i++){pose(i/30);g.push(f.root.position.y-(sample(ks,i/30).lift||0))}
+    const R=4,sg=2.2,w=[...Array(2*R+1)].map((_,k)=>Math.exp(-((k-R)**2)/(2*sg*sg)));
+    KG=g.map((_,i)=>{let a=0,ws=0;for(let k=-R;k<=R;k++){a+=g[(i+k+n)%n]*w[k+R];ws+=w[k+R]}return a/ws})}
+  if(mv.prop!=='mount'){const lk=mv.feet?planLocks(mv.feet,mv.len):footLocks(f,pose,mv.len,mv.plant);lk.flat=1;LK=reachDowns(f,pose,lk)}
+  if(mv.pose)loadPose(mv.pose).then(d=>{if(!d)return;if(!d.g)d.g=groundFor(f,d);PD=d;LK=reachDowns(f,pose,footLocks(f,pose,d.dur,0))});
 
   const cam=new THREE.PerspectiveCamera(34,1,.05,40);cam.layers.enable(1);
   const ctl=new OrbitControls(cam,cv);ctl.target.set(0,.9,1.25);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;
@@ -316,13 +430,12 @@ function mount(el,id){
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(el);
   const tick=now=>{raf=requestAnimationFrame(tick);if(!vis||document.hidden||mode==='clip')return;
     const t=window.__c3t!=null?window.__c3t:(now-t0)/1000;
-    if(PD)drive(f,PD,t%PD.dur);
-    else{const p=sample(ks,t%mv.len);
-      if(mv.prop!=='mount'){const bb=.07*(1+Math.sin(t*Math.PI*3.2));p.kL+=bb;p.kR+=bb;p.hL[0]-=bb*.5;p.hR[0]-=bb*.5;p.pv[1]+=.04*Math.sin(t*Math.PI*1.6)}
-      apply(f,p)}f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
+    if(mv.prop==='mount')pose(t);else plant(t);f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
     if(mode==='orbit'){if(!user)sway(t);else ctl.update();
       pc.aspect=9/16;pc.updateProjectionMatrix();R.setRenderTarget(rt);R.render(S,pc);R.setRenderTarget(null);R.render(S,cam)}
-    else{pc.aspect=w/h;pc.updateProjectionMatrix();pc.layers.enable(2);R.render(S,pc);pc.layers.disable(2)}};
+    else{// window.__c3yaw (checks only): view from the original video camera's direction
+      const vy=window.__c3yaw;if(vy!=null)pc.position.set(Math.sin(vy)*PH.z,PH.y+.05,Math.cos(vy)*PH.z);else pc.position.set(PH.x,PH.y+.05,PH.z-.02);pc.lookAt(LOOK);
+      pc.aspect=w/h;pc.updateProjectionMatrix();pc.layers.enable(2);R.render(S,pc);pc.layers.disable(2)}};
   raf=requestAnimationFrame(tick);
 
   const fl=el.querySelector('.fl'),vid=el.querySelector('video'),txt={orbit:el.dataset.c3a,phone:el.dataset.c3b,clip:fl&&fl.textContent};
@@ -331,11 +444,16 @@ function mount(el,id){
   const onClick=e=>{const b=e.target.closest('[data-c3]');if(b){e.preventDefault();setMode(b.dataset.c3)}};
   el.addEventListener('click',onClick);setMode('orbit');
 
-  cur={el,dispose(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
+  // read-only probe for checks: poses the figure at time t and returns joint positions in metres
+  const probe=t=>{if(mv.prop==='mount')pose(t);else plant(t);f.root.updateMatrixWorld(true);
+    const P=o=>o.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(4));
+    return {len:PD?PD.dur:mv.len,data:!!PD,hips:P(f.J.pv),chest:P(f.J.ch),head:P(f.J.hd),sh:[P(f.J.sL),P(f.J.sR)],hipJ:[P(f.J.hL),P(f.J.hR)],
+      knee:[P(f.K.kL),P(f.K.kR)],ankle:[P(f.F.fL),P(f.F.fR)],hands:[P(f.tips[0]),P(f.tips[1])],toes:[P(f.tips[2]),P(f.tips[3])],mk:f.mk.map(P)}};
+  cur={el,probe,dispose(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
     S.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){[].concat(o.material).forEach(q=>{q.map&&q.map!==rt.texture&&q.map.dispose();q.dispose()})}});
     rt.dispose();R.dispose();cv.remove();el.classList.remove('c3d','c3used');delete el.dataset.c3m}};
 }
 function unmount(){if(cur){try{cur.dispose()}catch(e){}cur=null}}
 
-window.Coach3D={mount,unmount};
+window.Coach3D={mount,unmount,probe:t=>cur&&cur.probe?cur.probe(t):null};
 if(window.__c3q){const q=window.__c3q;window.__c3q=null;const el=document.querySelector(q.sel);if(el)mount(el,q.id)}
