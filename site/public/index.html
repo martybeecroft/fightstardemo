@@ -1984,7 +1984,7 @@ footer .f-by img{height:22px;width:auto}
         <div>
           <p class="eye">New from Fightstar · FSC MMA Mind Season One</p>
           <h2 class="h h1" id="promo-h" style="font-size:clamp(44px,6.6vw,88px)">Train against <span class="blue">Fightstar's best</span></h2>
-          <p class="lead">Join season one and shoot your training on your phone. The FSC MMA Mind, one AI built from the techniques of 10 FightStar fighters, scores every clip, tells you what to fix, and puts you on the leaderboard. Beat your mates in season one and win two backstage passes to Fightstar's next event at The O2 in 2027.</p>
+          <p class="lead">Join season one and shoot your training on your phone. The FSC MMA Mind, one AI built from the techniques of 10 FightStar fighters, scores every clip, tells you what to fix, and puts you on the leaderboard. Top the leaderboard and win two backstage passes to Fightstar's next event at The O2 in 2027.</p>
           <div class="ctas">
             <a class="btn bl" href="#fighter-mind" data-signin="up">Sign up</a>
             <a class="btn demo" href="#demo">Try the logged-in demo</a>
@@ -2609,7 +2609,7 @@ $('#chal-b')&&$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up')
   shareChallenge(MOVES[S.move],MY[S.move],()=>{MATES.push({n:null,mv:S.move,t:null});drawM()})});
 
 /* how + more minds */
-$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 10 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Beat your mates','Send a challenge link on any move and see who\'s ahead.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
+$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 10 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Climb the table','Your best on all 10 moves makes a total out of 100. Top the table on 28 Feb to win backstage at The O2.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
  .map((s,i)=>`<div><img src="${s[0]}" alt="${s[1]} screen"><span style="color:var(--cyan);font:700 17px/1 var(--fd)">Step ${i+1}</span><h3 class="h h3">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const drawX=()=>{};
 
@@ -3288,7 +3288,7 @@ V.mates=()=>{
 function p10Card(id){
   return `<div class="p10c" role="status"><span class="p10-burst" aria-hidden="true">${'<i></i>'.repeat(10)}</span>
     <p class="p10-t">Perfect 10</p><p class="p10-s">Full marks on this move. Share it and dare your mates to match it.</p>
-    ${closed()?'':`<button class="btn gold full" data-act="challenge" data-id="${id}">Share your Perfect 10</button><p class="p10-note">Shares a score card and a challenge link to your own WhatsApp, socials or messages.</p>`}</div>`;
+    ${closed()?'':`<button class="btn gold full" data-act="challenge" data-id="${id}">Share your Perfect 10</button><p class="p10-note">Shares a score card with your own message to WhatsApp, X, Facebook or Instagram.</p>`}</div>`;
 }
 
 /* ---------- Challenge link landing: what a mate sees when they open your link ---------- */
