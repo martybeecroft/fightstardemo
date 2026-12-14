@@ -2,7 +2,7 @@
 
 **Season One · launch Sat 19 Dec 2026 (FSC event, The O2) · competition closes 11:59pm UK time, Sun 28 Feb 2027**
 
-FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 11 Dec 2026.
+FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 14 Dec 2026.
 
 ---
 
@@ -33,8 +33,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
 | Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
 | Sign-up cap | **5,000** sign-ups, then waitlist |
-| Challenge links | **5,000** links in total across all users (each new link uses one) |
-| Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads, scores and challenge links after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
+| Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads and scores after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
 | Prize | Two backstage passes (winner + guest) to Fightstar's next O2 event in 2027: meet the fighters before the show, backstage during it. Travel not included |
 | Winner | **Top of the overall leaderboard** at close. A tie at the top is settled by a random draw between those tied. **No entries or tickets** |
 | Platform | Web only (mobile-first). No native app, no push notifications |
@@ -73,19 +72,11 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 - An overall table (out of 100) and one table per technique. The user's own row is always shown and highlighted.
 - It must stay fast when about 2,000 people open it at once at The O2. Update ranks when a best score changes; don't recalculate them on every read.
 
-### Challenge a mate (deliberately simple)
-1. On any move they've **scored**, the user taps **Challenge a mate**.
-2. A share sheet opens with WhatsApp, Text, Email and Copy link. The message is *"Beat my 8.7 roundhouse kick on the FSC MMA Mind"* plus a link.
-3. The mate opens the link and lands on a **challenge page**: who challenged them, their score, the move's clip, the pro benchmark, three steps and the prize. They sign up or sign in, land on that move with a "Sam C. challenged you" banner, and the pair are now linked on that move. Broken links get a "This link doesn't work" page; after the close the page shows the final table.
-4. Both see a **Challenges** list showing the move, my best, their best, and who's ahead. It's read live from best scores.
+### Share with friends (replaces Challenge a mate, decided 11 Dec)
+1. On Home, or on a move they've scored, the user taps **Share with friends**.
+2. A sheet opens with an **editable message** (pre-filled, e.g. *"I just scored 8.7 on the roundhouse kick on the FSC MMA Mind. Think you can beat it?"*), the link, and buttons for **WhatsApp, X, Facebook, Instagram and Copy link**. A scored move adds a small score card.
+3. Friends open a plain link to the site, sign up and play on their own account. There are no challenge links, pairs or "who's ahead" lists, and nothing to store beyond a share count for reporting.
 
-**What's deliberately left out:** accept/decline, expiry, won/lost states, a mates table, username or email search, and bonus prize entries.
-
-**Rules:**
-- Only on a move the user has scored.
-- One challenge per pair per move.
-- You can't open your own link.
-- Each new link uses 1 of the 5,000.
 
 ---
 
@@ -101,7 +92,7 @@ All of this is proposed, not built. AWS London (`eu-west-2`); keep all data in t
 | Database | Postgres for records; Redis for the atomic caps and leaderboard ranks |
 | Scoring | SQS queue and workers. Send each clip to the scoring partner (**Pellar**, contact Roy) and store the result. Build against a mock until their API contract arrives |
 | Mind chat | Server-side proxy to the Mind partner (**Ethoswarm / Minds**, contact Pasquale). Mock until the contract arrives |
-| Email | Transactional email: welcome, upload instructions and CS replies, plus mid-season and closing reminders. Users share challenge links through their own apps, so there's no invite email |
+| Email | Transactional email: welcome, upload instructions and CS replies, plus mid-season and closing reminders. Users share the link through their own apps, so there's no invite email |
 
 ### Caps must be exact under a rush
 - Use an atomic counter (Redis `DECR` or a Lua script, or a Postgres row lock), never read-then-write.
@@ -117,10 +108,7 @@ GET  /attempts/{id}                  status, then score, sub-scores, key moments
 POST /attempts/{id}/chat             ask the Mind about one upload
 POST /techniques/{id}/chat           ask the Mind about a technique
 GET  /leaderboard?scope=overall|technique&id=
-POST /challenges                     technique -> share link (uses 1 of 5,000)
-GET  /c/{code}                       open a link; links the mate after sign-in
-GET  /challenges                     my challenges with both best scores
-DELETE /account                      removes clips, scores, chats, challenges
+DELETE /account                      removes clips, scores and chats
 ```
 
 ### Data model (sketch)
@@ -132,9 +120,7 @@ attempt       id, user_id, technique_id, attempt_number (1-5), s3_key, duration,
               status, total_score, sub_scores (json), key_moments (json), created_at
 best_score    user_id, technique_id, best_attempt_id, best_score
 chat_message  id, user_id, attempt_id | technique_id, role, content, created_at
-challenge     code (unique), from_user, to_user (null until opened), technique_id, created_at
-              unique (from_user, to_user, technique_id)
-season        signup_cap, signups_used, link_cap, links_used, ends_at_utc
+season        signup_cap, signups_used, ends_at_utc
 season_result leaderboard snapshot at close, tie-break draw record, winner contact status
 ```
 
@@ -157,7 +143,7 @@ The live list is on the tracker's **Open decisions** tab. These are the ones tha
 | D15 | Who sends mid-season and closing emails | Martin | Minds, to consented users |
 | D16 | Clip deletion date | AB | 90 days after the season ends |
 
-Already settled: keep all 5 clips (D01), the prize (D11), top of the leaderboard wins (D12), all 10 techniques at launch (D13), uploads open on 19 Dec (D14) and the simple challenge model (D18).
+Already settled: keep all 5 clips (D01), the prize (D11), top of the leaderboard wins (D12), all 10 techniques at launch (D13), uploads open on 19 Dec (D14) and Share with friends instead of challenges (11 Dec dev call, replaces D18).
 
 ---
 
@@ -216,8 +202,6 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | `S.att` | each move's uploads (up to 5, each with its own score, metrics and chat; `del` marks a deleted clip) |
 | `LIM` | `{mb:100, sec:60, tries:5}` |
 | `window.FSC` | caps, counters and close date |
-| `S.ch` | challenges (`inc:true` for ones you received) |
-| `V.c` / `INV` | the challenge link page and its sample link (`#demo/c/SAM87`) |
 | `openShare()` | the share sheet (Perfect 10 wording on a 10/10) |
 | `V.clip` | the session screen with its 5 slots |
 | `a/coach3d.js` | the 3D setup guide (three.js) |
@@ -249,17 +233,35 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
 - **In-browser scoring (MediaPipe, jab-cross only).** It only exists so the demo can show a live score. Production scoring is server-side through the scoring partner.
 - **three.js from a CDN.** If the 3D setup guide ships, bundle it. Without WebGL the guide falls back to the pro clip.
 
-**Removed from the prototype (11 Dec):** the #Perfect10s feed (a 10/10 is now shared by the player to their own socials, so there's nothing to moderate) and the 10-move mate comparison (beyond the D18 challenge model).
+**Removed from the prototype (11 Dec):** the #Perfect10s feed (a 10/10 is now shared by the player to their own socials, so there's nothing to moderate) and the 10-move mate comparison.
 
-### Look and feel
-- **Background:** `#0A0C12`, `#10141D`, `#151A25`.
-- **Text:** `#F3F5FA`, `#B4BDCF`.
-- **Accents:**
-  - Cyan `#41C8FF`
-  - Blue `#2B7BFF`
-  - Gold `#FFC83D` (prizes, 10/10s)
-  - Red `#E5283A` (caps, countdowns)
-- **Headings:** Barlow Condensed 800–900, italic, uppercase. **Body:** Inter 400–700.
+**Changed after the dev call on 11 Dec** (Martin's "Site Flow" notes):
+- The dev team's main flow is final. From this prototype they take only the page after a video is uploaded (with its upload status) and the UI style.
+- Mates and challenges are gone: the Mates tab, challenge links and the challenge page. Sharing is the Share with friends sheet above.
+- No live recording: choose a move, upload a video, get scored (Martin's flow). The film page has a single **Upload your video** button.
+- The prize is no longer on the personal home page; it lives on the landing page.
+- After sign-in there's always a way back: **Overview** in the top bar (desktop) and the bottom nav (phones).
+- "Brought to you by Minds" moved from the MMA Mind page hero to the footer.
+- A call to action sits under the list of moves on the landing page.
+- Under the Mind chat, a quiet link: *"Chat to your Mind on the go in the Minds app"* (suggested wording, to app.hellominds.ai).
+- **Key moments** each have a short summary from the analysis report. Tapping a moment jumps the clip there and opens its summary; on desktop it also shows on hover.
+- Data reporting is a daily Slack card (sign-ups by source, daily count, uploads, scores). No PostHog.
+
+### Look and feel (FSC Brand Guidelines, Dec 2026)
+- **Core colours:**
+  - FSC Night `#14161B`: page background (cards `#1D2129`, lines `#2C323E`)
+  - Steel Slate `#344751`
+  - Ice Cyan `#57E9F6`: the signature accent, for the words that matter
+  - FSC White `#F2EEEE`: primary text (secondary `#B9BEC8`)
+- **Gold layer, for prizes and money only:** Tournament Gold `#B59E66`, Gold Highlight `#F5EBAA`, Gold Night `#241B0E`. Never on scores, 10/10s or standard UI.
+- **Other:** Red `#E5283A` for caps and countdowns. Minds' own areas (chat) keep Minds' colours and Manrope.
+- **Type:**
+  - Nav: Bebas Neue Pro Bold, uppercase, 20.8px (1.3rem), white on `#19191E`.
+  - Headings: Bebas Neue Pro. Supporting text: Barlow Condensed (Google Fonts).
+  - Anton is for posters and social artwork only, not the site.
+- **Logo:** white lockup on dark. Don't stretch, recolour, put it on busy imagery without a scrim, or use white on low-contrast greys.
+- **Homepage promo banner:** full width, directly below the hero. Desktop 1920×600 (key content inside the central 1200px), mobile 1080×1350, max 4,096 kB per image (Webflow's limit).
+- **Known gap:** the phone screenshots in `site/public/a/` (e.g. `app_score_live.png`) were made with the old cyan `#41C8FF` and will need re-exporting.
 - **The Mind character:** always three antennae, always on the left.
 - **Phones:**
   - Most users will be on phones, and the prototype is tested at 320, 390, 768 and 1280px wide.
