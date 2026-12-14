@@ -137,19 +137,22 @@ const P={
   duck:{kL:1.15,kR:1.15,hL:[-.85,0,.07],hR:[-.15,0,-.07],sp:[.35,0,0],hd:[.3,0,0]},
   // Left body hook (Tom Mullen): dip the left knee, pivot on the lead foot, fire the hip
   bodyL:{sp:[.25,0,0],kL:1,kR:1,hL:[-.75,-.45,.07],hR:[-.05,0,-.07],tL:.6,pz:.12,sL:[-1.15,0,-.15],eL:1.5,ch:[.1,-.5,0],pv:[0,-.35,0],hd:[.1,.3,0]},
+  // Roll (Nathan Jones): bend the knees, head dips on the left, travels under the punch, comes up on the right
+  rollL:{kL:1.15,kR:1,sp:[.3,0,.3],hd:[.25,0,.15],hL:[-.85,0,.07],hR:[-.15,0,-.07]},
+  rollR:{kL:1,kR:1.15,sp:[.3,0,-.3],hd:[.25,0,-.15],hL:[-.85,0,.07],hR:[-.15,0,-.07]},
   // Spinning elbow: turn on the balls of both feet, head first, right arm folded tight, point of the elbow at head height
   elbow:{sR:[-1.35,0,1.25],eR:2.5,sL:[-1.2,0,-.3],eL:2.2,tL:.7,tR:.4,hd:[.05,-.6,0]},
   knee:{hR:[-1.7,0,-.05],kR:2.15,fR:1,sp:[-.05,0,0],pv:[-.15,0,0],pz:.14,kL:.1,tL:.5,sL:[-1.15,0,-.5],sR:[-1.15,0,.5],eL:1.85,eR:1.85,hd:[.35,0,0]}
 };
 const m=(...a)=>Object.assign({},...a);
 const MOVES={
-  jab:{yaw:-.78,len:2,k:[[0,{}],[.35,{}],[.5,P.jab],[.68,{}],[.9,P.cross],[1.2,{}]]},
-  hook:{yaw:-.35,len:2,k:[[0,{}],[.4,{}],[.55,P.hookLoad],[.78,P.hook],[.95,P.hook],[1.25,{}]]},
-  body:{yaw:-.35,len:2.2,k:[[0,{}],[.4,{}],[.62,P.dip],[.82,P.body],[1.02,P.body],[1.3,P.dip],[1.55,{}]]},
-  round:{yaw:-.3,len:2.3,k:[[0,{}],[.4,{}],[.62,P.rhChamber],[.85,P.rhKick],[.98,P.rhKick],[1.18,P.rhChamber],[1.45,{}]]},
+  jab:{yaw:-.6,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
+  hook:{yaw:-.4,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
+  body:{yaw:-.35,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
+  round:{yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
   teep:{yaw:-.4,len:2.6,k:[[0,{}],[.25,{}],[.38,P.jab],[.5,P.upR],[.64,P.cross],[.8,P.bodyL],[1,P.duck],[1.15,P.duck],[1.3,P.upR],[1.44,P.upL],[1.58,P.upR],[1.75,P.bodyL],[2.05,{}]]},
   switch:{yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
-  shadow:{yaw:-.5,len:2.4,k:[[0,{}],[.3,{}],[.44,P.jab],[.58,{}],[.76,P.cross],[.92,{}],[1.1,P.hookLoad],[1.28,P.hook],[1.42,P.hook],[1.7,{}]]},
+  shadow:{yaw:-.5,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
   dleg:{yaw:-.3,len:3,k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
   gnp:{yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
   knee:{yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
