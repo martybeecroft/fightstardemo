@@ -213,6 +213,7 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | `openShare()` | the share sheet (Perfect 10 wording on a 10/10) |
 | `V.clip` | the session screen with its 5 slots |
 | `a/coach3d.js` | the 3D setup guide (three.js) |
+| `a/pose/<clip>.json` | real motion for the 3D guide, tracked frame by frame from each fighter clip (MediaPipe Pose, 30 fps). The uppercut combo (Liam Harrison, clip too close to track) and the double-leg still use hand-made keyframes |
 | `finish()` | handles a completed upload |
 
 ### Plan B: pre-registration page (`/register`)

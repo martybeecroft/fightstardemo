@@ -146,16 +146,16 @@ const P={
 };
 const m=(...a)=>Object.assign({},...a);
 const MOVES={
-  jab:{yaw:-.6,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
-  hook:{yaw:-.4,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
-  body:{yaw:-.35,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
-  round:{yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
+  jab:{pose:'nathan',yaw:-.6,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
+  hook:{pose:'sabir',yaw:-.4,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
+  body:{pose:'broster',yaw:-.35,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
+  round:{pose:'karson',yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
   teep:{yaw:-.4,len:2.6,k:[[0,{}],[.25,{}],[.38,P.jab],[.5,P.upR],[.64,P.cross],[.8,P.bodyL],[1,P.duck],[1.15,P.duck],[1.3,P.upR],[1.44,P.upL],[1.58,P.upR],[1.75,P.bodyL],[2.05,{}]]},
-  switch:{yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
-  shadow:{yaw:-.5,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
+  switch:{pose:'jamie',yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
+  shadow:{pose:'mullen',yaw:-.5,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
   dleg:{yaw:-.3,len:3,k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
-  gnp:{yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
-  knee:{yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
+  gnp:{pose:'elbow',yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
+  knee:{pose:'fknee',yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
 };
 function resolve(mv){
   const base=m(G(mv.yaw),mv.base||{});
@@ -179,6 +179,52 @@ function apply(f,p){
   f.root.position.y=0;f.root.updateMatrixWorld(true);
   const v=new THREE.Vector3();let lo=1e9;f.mk.forEach(o=>{o.getWorldPosition(v);lo=Math.min(lo,v.y)});
   f.root.position.y=-lo+p.lift;
+}
+
+/* ---------- real motion ----------
+   pose/<clip>.json holds the fighter's body tracked frame by frame from their clip (MediaPipe Pose, 30 fps),
+   cleaned and smoothed. Each bone of the mannequin points the same way as the fighter's bone in that frame,
+   so reach, height, knee lift, hip turn and level changes match the video. Bone lengths stay the mannequin's.
+   Joints: 0 nose, 1-2 ears, 3-4 shoulders, 5-6 elbows, 7-8 wrists, 9-10 hips, 11-12 knees, 13-14 ankles, 15-16 heels, 17-18 toes (left, right). */
+const PCACHE={};
+const loadPose=k=>PCACHE[k]||(PCACHE[k]=fetch(new URL('pose/'+k+'.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null));
+const _m=new THREE.Matrix4(),_x=new THREE.Vector3(),_y=new THREE.Vector3(),_z=new THREE.Vector3(),_v=new THREE.Vector3();
+const PJ=[...Array(19)].map(()=>new THREE.Vector3()),Q={},QI=new THREE.Quaternion();
+['p','ab','c','h','uaL','uaR','faL','faR','thL','thR','snL','snR','ftL','ftR'].forEach(k=>Q[k]=new THREE.Quaternion());
+const basis=q=>q.setFromRotationMatrix(_m.makeBasis(_x,_y,_z));
+const perp=(out,v,axis)=>out.copy(v).addScaledVector(axis,-v.dot(axis));
+// y is the main axis (bone hangs along -y), z leans towards hint
+function frYZ(q,y,zh,fb){_y.copy(y).normalize();perp(_z,zh,_y);if(_z.lengthSq()<1e-5)perp(_z,fb,_y);_z.normalize();_x.crossVectors(_y,_z);return basis(q)}
+// y is the main axis, x leans towards hint (left side)
+function frYX(q,y,xh){_y.copy(y).normalize();perp(_x,xh,_y).normalize();_z.crossVectors(_x,_y);return basis(q)}
+// z is the main axis (the foot), y leans towards hint
+function frZY(q,z,yh){_z.copy(z).normalize();perp(_y,yh,_z).normalize();_x.crossVectors(_y,_z);return basis(q)}
+const local=(o,parent,world)=>o.quaternion.copy(parent).invert().multiply(world);
+function drive(f,D,t){
+  const fi=Math.min(D.n-1.001,Math.max(0,t*D.fps)),i=fi|0,u=fi-i,A=D.j[i],B=D.j[i+1]||A;
+  for(let k=0;k<19;k++)PJ[k].set(A[k][0]+(B[k][0]-A[k][0])*u,A[k][1]+(B[k][1]-A[k][1])*u,A[k][2]+(B[k][2]-A[k][2])*u).multiplyScalar(.01);
+  const ra=D.r[i],rb=D.r[i+1]||ra,rx=(ra[0]+(rb[0]-ra[0])*u)*.01,air=(ra[1]+(rb[1]-ra[1])*u)*.01;
+  const V=(a,b)=>new THREE.Vector3().subVectors(PJ[a],PJ[b]);
+  const hipM=new THREE.Vector3().addVectors(PJ[9],PJ[10]).multiplyScalar(.5),shM=new THREE.Vector3().addVectors(PJ[3],PJ[4]).multiplyScalar(.5);
+  const up=shM.clone().sub(hipM),earM=new THREE.Vector3().addVectors(PJ[1],PJ[2]).multiplyScalar(.5);
+  frYX(Q.p,up,V(9,10));frYX(Q.c,up,V(3,4));Q.ab.copy(Q.p).slerp(Q.c,.5);
+  const fwdC=new THREE.Vector3(0,0,1).applyQuaternion(Q.c),fwdP=new THREE.Vector3(0,0,1).applyQuaternion(Q.p);
+  frYZ(Q.h,earM.clone().sub(shM).lerp(up,.35),V(0,1).add(V(0,2)),fwdC);
+  [['L',3,5,7],['R',4,6,8]].forEach(([s,sh,el,wr])=>{
+    const ua=V(el,sh),fa=V(wr,el);
+    frYZ(Q['ua'+s],ua.clone().negate(),fa.clone().normalize().addScaledVector(fwdC,.25),fwdC);
+    frYZ(Q['fa'+s],fa.clone().negate(),_v.set(0,0,1).applyQuaternion(Q['ua'+s]),fwdC)});
+  [['L',9,11,13,15,17],['R',10,12,14,16,18]].forEach(([s,hp,kn,an,he,to])=>{
+    const th=V(kn,hp),sn=V(an,kn),ft=V(to,he);
+    frYZ(Q['th'+s],th.clone().negate(),sn.clone().normalize().negate().addScaledVector(fwdP,.25),fwdP);
+    frYZ(Q['sn'+s],sn.clone().negate(),ft,fwdP);
+    frZY(Q['ft'+s],ft,sn.clone().negate().lerp(_v.set(0,1,0),.3))});
+  f.root.quaternion.copy(QI);f.root.position.set(rx,0,0);
+  f.J.pv.quaternion.copy(Q.p);local(f.J.sp,Q.p,Q.ab);local(f.J.ch,Q.ab,Q.c);local(f.J.hd,Q.c,Q.h);
+  local(f.J.sL,Q.c,Q.uaL);local(f.J.sR,Q.c,Q.uaR);local(f.E.eL,Q.uaL,Q.faL);local(f.E.eR,Q.uaR,Q.faR);
+  local(f.J.hL,Q.p,Q.thL);local(f.J.hR,Q.p,Q.thR);local(f.K.kL,Q.thL,Q.snL);local(f.K.kR,Q.thR,Q.snR);local(f.F.fL,Q.snL,Q.ftL);local(f.F.fR,Q.snR,Q.ftR);
+  f.root.updateMatrixWorld(true);let lo=1e9;f.mk.forEach(o=>{o.getWorldPosition(_v);lo=Math.min(lo,_v.y)});
+  f.root.position.y=-lo+air;
 }
 
 /* ---------- labels ---------- */
@@ -252,7 +298,7 @@ function mount(el,id){
 
   const f=figure();S.add(f.root);const tr=trail(S);
   f.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
-  const ks=resolve(mv);
+  const ks=resolve(mv);let PD=null;if(mv.pose)loadPose(mv.pose).then(d=>{PD=d});
 
   const cam=new THREE.PerspectiveCamera(34,1,.05,40);cam.layers.enable(1);
   const ctl=new OrbitControls(cam,cv);ctl.target.set(0,.9,1.25);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;
@@ -268,9 +314,11 @@ function mount(el,id){
   const ro=new ResizeObserver(size);ro.observe(el);size();
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(el);
   const tick=now=>{raf=requestAnimationFrame(tick);if(!vis||document.hidden||mode==='clip')return;
-    const t=window.__c3t!=null?window.__c3t:(now-t0)/1000,p=sample(ks,t%mv.len);
-    if(mv.prop!=='mount'){const bb=.07*(1+Math.sin(t*Math.PI*3.2));p.kL+=bb;p.kR+=bb;p.hL[0]-=bb*.5;p.hR[0]-=bb*.5;p.pv[1]+=.04*Math.sin(t*Math.PI*1.6)}
-    apply(f,p);f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
+    const t=window.__c3t!=null?window.__c3t:(now-t0)/1000;
+    if(PD)drive(f,PD,t%PD.dur);
+    else{const p=sample(ks,t%mv.len);
+      if(mv.prop!=='mount'){const bb=.07*(1+Math.sin(t*Math.PI*3.2));p.kL+=bb;p.kR+=bb;p.hL[0]-=bb*.5;p.hR[0]-=bb*.5;p.pv[1]+=.04*Math.sin(t*Math.PI*1.6)}
+      apply(f,p)}f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
     if(mode==='orbit'){if(!user)sway(t);else ctl.update();
       pc.aspect=9/16;pc.updateProjectionMatrix();R.setRenderTarget(rt);R.render(S,pc);R.setRenderTarget(null);R.render(S,cam)}
     else{pc.aspect=w/h;pc.updateProjectionMatrix();pc.layers.enable(2);R.render(S,pc);pc.layers.disable(2)}};
