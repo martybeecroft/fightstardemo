@@ -2269,7 +2269,7 @@ footer .f-by img{height:22px;width:auto}
       <button data-dr="waitlist">Waitlist</button>
     </div>
     <p class="dr-h">States</p>
-    <label class="dr-c"><input type="checkbox" data-flag="waitlist"> Sign-ups full (5,000 reached)</label>
+    <label class="dr-c"><input type="checkbox" data-flag="waitlist"> Sign-ups full (10,000 reached)</label>
     <label class="dr-c"><input type="checkbox" data-flag="closed"> Season closed (after 28 Feb)</label>
     <label class="dr-c"><input type="checkbox" data-flag="unscorable"> Next clip can't be scored</label>
     <label class="dr-c"><input type="checkbox" data-flag="drop"> Drop connection on next upload</label>
@@ -2303,7 +2303,7 @@ footer .f-by img{height:22px;width:auto}
           <li>You must be 18 or over.</li>
           <li>Season one is open to residents of the United Kingdom (other territories to be confirmed).</li>
           <li>One account per person. Accounts are personal and cannot be transferred.</li>
-          <li>Season one is capped at 5,000 accounts. Once the cap is reached, new sign-ups join a waitlist for a future season.</li>
+          <li>Season one is capped at 10,000 accounts. Once the cap is reached, new sign-ups join a waitlist for a future season.</li>
         </ul>
 
         <h2 id="t3">3. Season one</h2>
@@ -2433,7 +2433,7 @@ footer .f-by img{height:22px;width:auto}
         <p>If you pre-register before season one opens, this section applies until you first sign in after launch. From then on, the rest of this policy applies.</p>
         <table class="lg-tbl lg-tw"><thead><tr><th>What we collect</th><th>Why</th></tr></thead><tbody>
           <tr><td>The email address and account ID from your AIR Kit sign-in (or an email you give us, if your AIR Kit sign-in doesn't include one)</td><td>To save your place and send you one email when season one opens. This is part of the service you asked for (contract).</td></tr>
-          <tr><td>First name, confirmation you are 18+, that you accepted the Terms, and when you pre-registered</td><td>To hold your place among the 5,000, check you're eligible, and keep a record of what you agreed to (contract and legal obligation).</td></tr>
+          <tr><td>First name, confirmation you are 18+, that you accepted the Terms, and when you pre-registered</td><td>To hold your place among the 10,000, check you're eligible, and keep a record of what you agreed to (contract and legal obligation).</td></tr>
           <tr><td>Whether you asked for season reminders</td><td>To send mid-season and closing reminders, only if you ticked the box (consent; unsubscribe any time).</td></tr>
           <tr><td>Whether you are on the waitlist, if all places are taken</td><td>To email you if a place opens up (contract).</td></tr>
         </tbody></table>
@@ -2509,7 +2509,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG={k:'a/fd_kenu.jpg',i:'a/fd_ihor.jpg',mo:'a/fd_modestas.jpg',pt:'a/roundel_pt.png',nu:'a/roundel_nu.png',mk:'a/roundel_mk.png',
  s1:'a/app_film.jpg',s2:'a/app_fix.jpg',s3:'a/app_mates.jpg',s4:'a/app_table.jpg'};
-const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),cap:5000,taken:3847,icap:5000,isent:4212,
+const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),cap:10000,taken:3847,icap:10000,isent:4212,
  days(){return Math.max(0,Math.ceil((this.end-new Date())/864e5))},
  paint(){const n=x=>x.toLocaleString('en-GB'),left=this.cap-this.taken,il=this.icap-this.isent,d=this.days(),pct=Math.min(100,this.taken/this.cap*100);
   document.querySelectorAll('[data-cap="signup"]').forEach(el=>{el.innerHTML=left>0?`<div class="capbar"><div class="ct"><span><b>${n(this.taken)} / ${n(this.cap)}</b> season one places taken</span><span class="hot">Only ${n(left)} left</span></div><div class="cb"><i style="width:${pct}%"></i></div><div class="ce">Capped at ${n(this.cap)} fighters · season one ends <b>11:59pm, 28 Feb 2027</b> · ${d} days left</div></div>`:`<div class="capbar"><div class="ct"><span><b>Season one is full</b></span><span class="hot">Waitlist open</span></div><div class="ce">All ${n(this.cap)} places are taken. Join the waitlist for season two.</div></div>`});
@@ -2581,7 +2581,7 @@ segs('#lb-mind','mind','m');
 const MY=[8.9,8.2,8.4,8.7,10.0,9.1];
 /* challenge a mate: one share link per move. No accept/decline, no expiry, no win state. */
 const shareChallenge=window.shareChallenge=(moveName,score,onShared)=>{
- if(FSC.isent>=FSC.icap){toast('All 5,000 season one challenge links have gone.');return}
+ if(FSC.isent>=FSC.icap){toast('All 10,000 season one challenge links have gone.');return}
  const code=Math.random().toString(36).slice(2,8).toUpperCase(),url=`fsc-fighter-mind.netlify.app/c/${code}`;
  const txt=`Beat my ${(+score).toFixed(1)} ${moveName.toLowerCase()} on the FSC MMA Mind`;
  const sh=document.getElementById('share');sh.querySelector('#sh-txt').textContent=txt;sh.querySelector('#sh-url').textContent=url;
@@ -2736,7 +2736,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesk=()=>matchMedia('(min-width:900px)').matches;
 
 /* ---------- season (server rules, mocked) ---------- */
-const SEASON={end:Date.UTC(2027,1,28,23,59,0),cap:5000,taken:3847,links:5000,linksUsed:4212,players:3847};
+const SEASON={end:Date.UTC(2027,1,28,23,59,0),cap:10000,taken:3847,links:10000,linksUsed:4212,players:3847};
 const daysLeft=()=>Math.max(0,Math.ceil((SEASON.end-Date.now())/864e5));
 const LIM={tries:5,season:50,mb:100,sec:60};
 
@@ -3304,7 +3304,7 @@ V.c=(code)=>{
   const m=mv(c.mv),fn=c.who.split(' ')[0],lc=m.n.toLowerCase(),mine=S.user?best(m.id):null,took=S.ch.some(x=>x.code===code);
   let cta;
   if(closed()) cta=`<div class="done-st"><b>Season one has ended</b><span>Challenges are closed. See who topped the table.</span></div><button class="btn ghost full" data-to="ranks">See the final table</button>`;
-  else if(!S.user&&S.flags.waitlist) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Join the waitlist</button><p class="muted sm center">All 5,000 places are taken. We'll email you if one opens.</p>`;
+  else if(!S.user&&S.flags.waitlist) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Join the waitlist</button><p class="muted sm center">All 10,000 places are taken. We'll email you if one opens.</p>`;
   else if(!S.user) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Take the challenge</button><p class="muted sm center">Free · 18+ · <button class="lnk" data-act="acceptInv" data-code="${code}" data-login="1">I have an account</button></p>`;
   else cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">${mine!=null&&mine>c.s?(took?'See your challenges':'Add to your challenges'):mine!=null?`Beat ${esc(fn)}'s ${f1(c.s)}`:`Film your ${lc}`}</button>`;
   const steps=[!S.user&&['Sign up free','With AIR Kit. 18+ only. Takes a minute.'],['Film your '+lc,'On your phone. 5 tries, only your best counts.'],["See who's ahead",`You and ${esc(fn)} both see your best scores on this move.`]].filter(Boolean);
@@ -3329,7 +3329,7 @@ V.c=(code)=>{
 
 V.waitlist=()=>({html:`<div class="wrap page"><div class="narrow">
   <p class="eye c">Season one is full</p><h1 class="h h2">You're on the waitlist</h1>
-  <div class="card" style="margin-top:18px"><p class="eye">Your place</p><b class="h h1">#${S.wait?S.wait.pos:312}</b><p class="muted sm" style="margin-top:8px">All 5,000 season one places are taken. If a place opens up, we'll email you straight away.</p></div>
+  <div class="card" style="margin-top:18px"><p class="eye">Your place</p><b class="h h1">#${S.wait?S.wait.pos:312}</b><p class="muted sm" style="margin-top:8px">All 10,000 season one places are taken. If a place opens up, we'll email you straight away.</p></div>
   <p class="lead sm">You can still watch the 10 moves.</p>
   <button class="btn pri full-m" data-to="moves">Watch the 10 moves</button>
 </div></div>`});
@@ -3859,7 +3859,7 @@ function finish(){
   go(`clip/${id}/${n}`);
 }
 
-/* challenge link: 1 of 5,000 per new link; share sheet only */
+/* challenge link: 1 of 10,000 per new link; share sheet only */
 function openShare(id){
   const m=id?mv(id):null,b=m?best(id):null,p10=b!=null&&b>=10;
   const msg=m&&b!=null?(p10?`I just scored a perfect 10 on the ${m.n.toLowerCase()} on the FSC MMA Mind. Think you can match it?`:`I just scored ${f1(b)} on the ${m.n.toLowerCase()} on the FSC MMA Mind. Think you can beat it?`)

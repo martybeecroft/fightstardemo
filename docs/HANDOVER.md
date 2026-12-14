@@ -32,7 +32,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | Uploads | **5 per technique, 50 per user** in total |
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
 | Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
-| Sign-up cap | **5,000** sign-ups, then waitlist |
+| Sign-up cap | **10,000** sign-ups, then waitlist (confirmed by Martin, Dec 2026). At 50 uploads each, plan storage and scoring for up to **500,000 clips** |
 | Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads and scores after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
 | Prize | Two backstage passes (winner + guest) to Fightstar's next O2 event in 2027: meet the fighters before the show, backstage during it. Travel not included |
 | Winner | **Top of the overall leaderboard** at close. A tie at the top is settled by a random draw between those tied. **No entries or tickets** |
@@ -212,7 +212,7 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
 - **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), the fighters, how it works, the Mind, the 10 moves, bringing mates, the prize, an FAQ and a Load more Minds strip.
 - **Sign-up:** AIR Kit, then first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over. In the prototype AIR Kit is mocked, saved only in the browser and labelled Demo. The mock copies AIR's own screens (from AIR's SSO demo at demo.air3.com): "Log in or sign up" (email or Google), a 6-digit email code, then "Continue to FSC MMA Mind" showing what we receive (email address and AIR account ID). In production all of that is AIR's window, opened by `air.login()`; we then read `user.email` and `user.id` from `getUserInfo()` and show our own form (first name, 18+, Terms). Nothing is checked in the demo: any 6 digits work.
 - **Email:** take it from the AIR Kit account and show it back ("We'll email you at …"). Only ask for one if the AIR Kit sign-in has no email (for example a wallet login). Collect nothing beyond email, first name, the 18+ confirmation, Terms acceptance, the reminders choice and the time.
-- **Places:** pre-registering takes one of the 5,000 places, so the counter is the real sign-up count. When it's full, the page switches to "Join the waitlist" (demo: add `?full=1` to the URL).
+- **Places:** pre-registering takes one of the 10,000 places, so the counter is the real sign-up count. When it's full, the page switches to "Join the waitlist" (demo: add `?full=1` to the URL).
 - **After sign-up:** their place number and a share link to `/register` for mates (a plain link, no challenge backend).
 - **Backend needed:** sign-up, the places counter, one launch email, and a way to cancel (the FAQ promises people can change their mind and release their place). Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Pre-registration now open".
 - **Privacy:** the draft Privacy notice has a new section 12 covering pre-registration (linked from the sign-up as `/#privacy/p12`).
