@@ -6,9 +6,20 @@
 <meta name="theme-color" content="#0A0C12">
 <title>Pre-register · FSC MMA Mind · Fightstar Championship</title>
 <meta name="description" content="Train against Fightstar's best. Pre-register for season one of the FSC MMA Mind: film 10 moves, get scored out of 10, and top the table to win backstage at The O2.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FSC MMA Mind">
 <meta property="og:title" content="Pre-register for the FSC MMA Mind">
-<meta property="og:description" content="Season one is capped at 5,000 fighters. Save your place now.">
-<meta property="og:image" content="/a/walkout.jpg">
+<meta property="og:description" content="Train against Fightstar's best. Season one is capped at 10,000 fighters. Save your place now.">
+<meta property="og:url" content="https://fsc-fighter-mind.netlify.app/register">
+<meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FSC MMA Mind: train against Fightstar's best">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pre-register for the FSC MMA Mind">
+<meta name="twitter:description" content="Train against Fightstar's best. Season one is capped at 10,000 fighters. Save your place now.">
+<meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
+<script src="/a/share.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://cdn.prod.website-files.com/68da55573efdcd28f24903f6/68da5be7944e7400e0678e9b_bebasneuepro-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
@@ -360,7 +371,7 @@ footer .wrap{display:grid;gap:22px}
 @keyframes bs{0%{opacity:1;transform:rotate(var(--r)) translateY(0)}100%{opacity:0;transform:rotate(var(--r)) translateY(-90px) scale(.5)}}
 .done .big{font:700 76px/1 var(--fd);color:var(--cyan);margin:6px 0 0;font-variant-numeric:tabular-nums}
 .done .of{font:700 18px/1 var(--fd);text-transform:uppercase;color:var(--fs)}
-.shr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.shr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.shr.s5{grid-template-columns:repeat(5,1fr);gap:6px}.shr.s5 button{font-size:13px;min-height:76px}@media(max-width:420px){.shr.s5{grid-template-columns:repeat(3,1fr)}}
 .shr button,.shr a{display:grid;place-items:center;gap:6px;min-height:68px;border:1px solid var(--fl);background:#0b0f17;color:var(--ink);font:700 16px/1 var(--fd);text-transform:uppercase;text-decoration:none;cursor:pointer;transition:border-color .2s}
 .shr button:hover,.shr a:hover{border-color:var(--cyan)}
 .shr i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal}.shr i svg,.shp-b i svg{display:block}
@@ -451,6 +462,8 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 @keyframes akspin{to{transform:rotate(360deg)}}
 .ak-err{margin-top:12px;border-radius:12px;text-align:left;font-size:15px}
 @media(prefers-reduced-motion:reduce){.ak-spin{animation-duration:2.4s}}
+
+.shp-og{margin:0 0 14px;border:1px solid var(--fl);background:#0b0f17;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px -28px rgba(87,233,246,.6)}.shp-og img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}.shp-og span{display:grid;gap:3px;padding:10px 12px 12px;border-top:1px solid var(--fl)}.shp-og b{font:600 16px/1.2 var(--ui);color:var(--ink)}.shp-og small{font:14px/1.3 var(--ui);color:var(--soft)}.shp-og em{font:600 12px/1 var(--ui);font-style:normal;color:var(--cyan)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -599,7 +612,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
       </div>
       <div class="shp rvl" aria-label="Example: sharing with friends">
         <p class="chl-h"><span>Share with friends</span><small>Example · launch day</small></p>
-        <div class="shp-card"><img src="/a/t_round.jpg" alt="" loading="lazy"><span><small>FSC MMA Mind</small><b>8.7</b><em>Roundhouse kick</em></span></div>
+        <p class="shp-l" style="margin-top:14px">What your friends see</p><div class="shp-og"><img src="/a/share_og.jpg" alt="FSC MMA Mind: train against Fightstar's best" loading="lazy"><span><b>Train against Fightstar's best</b><small>Film your moves. Get scored out of 10. Free to join.</small><em>mmamind.fightstarchampionship.com</em></span></div>
         <p class="shp-l">Your message</p>
         <p class="shp-msg">I just scored 8.7 on the roundhouse kick on the FSC MMA Mind. Think you can beat it?<small>mmamind.fightstarchampionship.com</small></p>
         <ul class="shp-b" aria-hidden="true"><li><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</li><li><i style="background:#000;border:1px solid #3a3f4a"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z" fill="#fff"/></svg></i>X</li><li><i style="background:#1877F2"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M14.2 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7.3v3.6h3.1V24z" fill="#fff"/></svg></i>Facebook</li><li><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</li><li><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy</li></ul>
@@ -891,15 +904,12 @@ function done(first){
     ${me.wait?`<p class="sm">All 10,000 places are taken. You're on the waitlist and we'll email ${esc(me.email||'you')} if one opens up.</p>`
       :`<p class="big" id="place">#${n0(me.place)}</p><p class="of">Your place of 10,000</p><p class="sm">We'll email ${me.email?`<b>${esc(me.email)}</b>`:'you'} the moment season one opens. Sign in with AIR Kit and start filming.</p>`}
     <p class="eye" style="margin-top:24px;justify-content:center;color:var(--fs)">Bring your mates</p>
-    <div class="shr">
-      <a href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener" data-sh><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</a>
-      <a href="sms:?&body=${encodeURIComponent(shareText())}" data-sh><i style="background:#344751"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i>Text</a>
-      <button type="button" data-copy><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy link</button>
-    </div>
+    <div class="shr s5"><button type="button" data-via="WhatsApp"><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</button><button type="button" data-via="X"><i style="background:#000;border:1px solid #3a3f4a"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z" fill="#fff"/></svg></i>X</button><button type="button" data-via="Facebook"><i style="background:#1877F2"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M14.2 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7.3v3.6h3.1V24z" fill="#fff"/></svg></i>Facebook</button><button type="button" data-via="Instagram"><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</button><button type="button" data-via="Copy link"><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy</button></div>
     <button class="btn ol full" type="button" data-x style="margin-top:16px">Done</button></div>`,!first);
   if(first&&!me.wait)count($('#place'),me.place,v=>'#'+n0(v),900,me.place-40);
 }
 const url=()=>location.origin+'/register';
+const shareMsg=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places.`;
 const shareText=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places: ${url()}`;
 async function share(){
   if(navigator.share){try{await navigator.share({title:'FSC MMA Mind',text:shareText(),url:url()});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -919,7 +929,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-x]')||t.id==='sheet')return close();
   if(t.closest('[data-share]'))return share();
   if(t.closest('[data-copy]')){try{navigator.clipboard.writeText(url())}catch(err){}toast('Link copied. Send it to your mates.');return}
-  if(t.closest('[data-sh]'))setTimeout(()=>toast('Opening… (demo)'),50);
+  const via=t.closest('[data-via]');if(via){window.FSCShare&&FSCShare.go(via.dataset.via,shareMsg(),url(),toast);return}
   const b=t.closest('.burger');if(b){const h=$('header.top'),o=!h.classList.contains('open');h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
   if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;draft='';viaGoogle=false;paint(false);close();toast('Reset. You can pre-register again.')}
 });

@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Share visuals for FSC MMA Mind. Render with headless Chrome:
+     ?v=og    -> 1200x630  link preview (WhatsApp, X, Facebook)   -> site/public/a/share_og.jpg
+     ?v=story -> 1080x1920 Instagram story                        -> site/public/a/share_story.jpg
+     Same for everyone: no per-user score (that needs a backend). -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--night:#14161B;--slate:#344751;--cyan:#57E9F6;--white:#F2EEEE;--soft:#B9BEC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--white);font-family:'Barlow Condensed',sans-serif;overflow:hidden}
+.c{position:relative;overflow:hidden;background:var(--night)}
+.ph{position:absolute;background:url(../site/public/a/kick.jpg) center/cover no-repeat;filter:grayscale(1) contrast(1.15) brightness(.9)}
+.tint{position:absolute;inset:0;background:linear-gradient(135deg,rgba(87,233,246,.55),rgba(42,64,127,.55));mix-blend-mode:color}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(87,233,246,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(87,233,246,.07) 1px,transparent 1px);background-size:40px 40px}
+.logo{height:44px;width:auto;display:block;align-self:flex-start}
+.eye{font:600 26px/1 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase;color:var(--cyan)}
+.h{font-family:'Bebas Neue';font-weight:400;line-height:.88;letter-spacing:1px;text-transform:uppercase}
+.h span{color:var(--cyan);text-shadow:0 0 40px rgba(87,233,246,.55)}
+.sub{font:500 30px/1.25 'Barlow Condensed';color:var(--soft)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:700 22px/1 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;border:2px solid var(--cyan);color:var(--cyan)}
+.chip.s{background:var(--cyan);color:var(--night)}
+.url{font:600 24px/1 'Barlow Condensed';letter-spacing:1px;color:var(--white)}
+.by{display:flex;align-items:center;gap:10px;font:500 20px/1 'Barlow Condensed';color:var(--soft)}
+.by img{height:34px}
+/* HUD over the photo */
+.hud{position:absolute;border:0}
+.br{position:absolute;width:46px;height:46px;border-color:var(--cyan);border-style:solid;filter:drop-shadow(0 0 10px rgba(87,233,246,.7))}
+.br.tl{top:0;left:0;border-width:4px 0 0 4px}.br.tr{top:0;right:0;border-width:4px 4px 0 0}
+.br.bl{bottom:0;left:0;border-width:0 0 4px 4px}.br.bR{bottom:0;right:0;border-width:0 4px 4px 0}
+.tag{position:absolute;font:700 22px/1 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;padding:9px 12px;background:rgba(20,22,27,.82);border:2px solid var(--cyan);color:var(--cyan);white-space:nowrap}
+.tag.r{border-color:#FF4D5E;color:#FF8A95}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 6px rgba(87,233,246,.25),0 0 22px var(--cyan)}
+.score{position:absolute;background:rgba(20,22,27,.9);border:2px solid var(--slate);padding:16px 20px}
+.score small{display:block;font:600 18px/1 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.score b{font:400 84px/.85 'Bebas Neue';color:var(--cyan)}
+.score i{font:400 40px/1 'Bebas Neue';font-style:normal;color:var(--soft)}
+
+/* ---------- 1200x630 ---------- */
+.og{width:1200px;height:630px}
+.og .ph{inset:0 0 0 380px}
+.og .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--night) 31%,rgba(20,22,27,.85) 45%,rgba(20,22,27,0) 75%),linear-gradient(0deg,rgba(20,22,27,.9),transparent 35%)}
+.og .txt{position:absolute;left:60px;top:56px;bottom:56px;width:680px;display:flex;flex-direction:column}
+.og .eye{margin:40px 0 16px}
+.og .h{font-size:104px}
+.og .sub{margin-top:22px;width:540px;font-size:28px}
+.og .foot{margin-top:auto;display:flex;align-items:center;gap:22px}
+.og .hud{left:735px;top:70px;width:300px;height:410px}
+.og .t1{left:900px;top:120px}.og .t2{left:640px;top:330px}
+.og .d1{left:905px;top:196px}.og .d2{left:842px;top:296px}
+.og .score{right:46px;bottom:44px}
+.og .byx{position:absolute;right:50px;top:52px}
+
+/* ---------- 1080x1920 ---------- */
+.st{width:1080px;height:1920px}
+.st .ph{left:0;right:0;top:0;height:1150px;background-position:42% center}
+.st .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,27,.75) 0,rgba(20,22,27,0) 16%,rgba(20,22,27,0) 36%,rgba(20,22,27,.85) 50%,var(--night) 58%)}
+.st .top{position:absolute;left:70px;right:70px;top:250px;display:flex;justify-content:space-between;align-items:center}
+.st .logo{height:58px}
+.st .hud{left:250px;top:390px;width:520px;height:540px}
+.st .t1{left:610px;top:440px;font-size:30px}.st .t2{left:150px;top:720px;font-size:30px}
+.st .d1{left:640px;top:520px}.st .d2{left:545px;top:650px}
+.st .txt{position:absolute;left:70px;right:70px;top:960px}
+.st .eye{font-size:34px;margin-bottom:22px}
+.st .h{font-size:176px}
+.st .sub{font-size:40px;margin-top:30px}
+.st .row{display:flex;gap:16px;margin-top:36px}
+.st .chip{font-size:30px;padding:14px 20px}
+.st .cta{position:absolute;left:70px;right:70px;bottom:250px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--slate);padding-top:34px}
+.st .url{font-size:34px}
+.st .by{font-size:28px}.st .by img{height:46px}
+</style></head><body>
+<div id="og" class="c og" hidden>
+  <div class="ph"></div>
+  <div class="grid" style="left:380px"></div><div class="fade"></div>
+  <div class="hud"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i></div>
+  <i class="dot d1"></i><i class="dot d2"></i>
+  <span class="tag t1">Kick speed 94%</span><span class="tag r t2">Guard · fix this</span>
+  <div class="score"><small>Benchmark</small><b>9.9</b><i> /10</i></div>
+  <div class="txt">
+    <img class="logo" src="../site/public/a/fsc_logo.png" alt="">
+    <p class="eye">FSC MMA Mind · Season one</p>
+    <h1 class="h">Train against<br><span>Fightstar's best</span></h1>
+    <p class="sub">Film your moves on your phone. Get scored out of 10 by an AI built from 10 Fightstar fighters.</p>
+    <div class="foot"><div class="chips"><span class="chip s">Free to join</span><span class="chip">10,000 places</span></div></div>
+  </div>
+</div>
+
+<div id="story" class="c st" hidden>
+  <div class="ph"></div><div class="grid" style="height:1150px"></div><div class="fade"></div>
+  <div class="hud"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i></div>
+  <i class="dot d1"></i><i class="dot d2"></i>
+  <span class="tag t1">Kick speed 94%</span><span class="tag r t2">Guard · fix this</span>
+  <div class="top"><img class="logo" src="../site/public/a/fsc_logo.png" alt=""><span class="chip s">Season one</span></div>
+  <div class="txt">
+    <p class="eye">FSC MMA Mind</p>
+    <h1 class="h">Think you can<br><span>match them?</span></h1>
+    <p class="sub">Film 10 moves. Get scored out of 10 against Fightstar's best. Top the table, win backstage at The O2.</p>
+    <div class="row"><span class="chip s">Free to join</span><span class="chip">10,000 places</span><span class="chip">18+</span></div>
+  </div>
+  <div class="cta"><span class="url">mmamind.fightstarchampionship.com</span><span class="by">Powered by <img src="../site/public/a/minds_logo_white.png" alt="Minds"></span></div>
+</div>
+<script>const v=new URLSearchParams(location.search).get('v')||'og';document.getElementById(v).hidden=false</script>
+</body></html>

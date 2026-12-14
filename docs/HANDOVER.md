@@ -77,6 +77,14 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 2. A sheet opens with an **editable message** (pre-filled, e.g. *"I just scored 8.7 on the roundhouse kick on the FSC MMA Mind. Think you can beat it?"*), the link, and buttons for **WhatsApp, X, Facebook, Instagram and Copy link**. A scored move adds a small score card.
 3. Friends open a plain link to the site, sign up and play on their own account. There are no challenge links, pairs or "who's ahead" lists, and nothing to store beyond a share count for reporting.
 
+**How it works (front end only, built in the prototype: `site/public/a/share.js`)**
+- **WhatsApp, X, Facebook** open each platform's own share screen with the message and link filled in (`wa.me`, `x.com/intent/post`, `facebook.com/sharer`). Nothing posts until the user sends it. Facebook doesn't allow pre-filled text, so the message is copied for the user to paste.
+- **Link preview:** the `og:` and `twitter:` tags on the page show a fixed branded card, `a/share_og.jpg` (1200×630). It's the same for everyone.
+- **Instagram:** there's no web share link. On phones the story image `a/share_story.jpg` (1080×1920, kept clear of Instagram's top and bottom bars) goes to the phone's share menu, and the user picks Instagram, then Story. Elsewhere the image downloads. Either way the message and link are copied for a link sticker.
+- **Source** for both images: `design/share-cards.html` (render with headless Chrome at 1200×630 and 1080×1920).
+- **At launch:** set `BASE` in `share.js` to `https://mmamind.fightstarchampionship.com` and point the `og:image`/`og:url` tags at the real domain (they use the Netlify URL for now).
+- **Later, needs a backend:** a share page per score (e.g. `/s/abc123`) with a generated card showing the user's own move and score, so the preview shows their result.
+
 
 ---
 
