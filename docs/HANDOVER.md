@@ -2,7 +2,7 @@
 
 **Season One · launch Sat 19 Dec 2026 (FSC event, The O2) · competition closes 11:59pm UK time, Sun 28 Feb 2027**
 
-FightStar Championship (FSC) × Minds by Animoca Brands. Last updated 14 Dec 2026.
+FightStar Championship (FSC) × Minds by Animoca Brands, with delivery support from [Pellar](https://www.pellar.io/), an Animoca Brands portfolio company. Last updated 14 Dec 2026.
 
 ---
 
@@ -90,8 +90,8 @@ All of this is proposed, not built. AWS London (`eu-west-2`); keep all data in t
 | API | Checks the login token on every request; enforces the caps, attempt limits, season close and 18+ rule |
 | Storage | Private S3 bucket for clips; signed URLs for upload and playback. AB (Animoca Brands) owns storage and deletion. Clips are deleted 90 days after the season ends unless advised otherwise |
 | Database | Postgres for records; Redis for the atomic caps and leaderboard ranks |
-| Scoring | SQS queue and workers. Send each clip to the scoring partner (**Pellar**, contact Roy) and store the result. Build against a mock until their API contract arrives |
-| Mind chat | Server-side proxy to the Mind partner (**Ethoswarm / Minds**, contact Pasquale). Mock until the contract arrives |
+| Scoring | SQS queue and workers. Send each clip to the scoring service from **Pellar** (Animoca Brands portfolio company helping deliver the Mind; contact Roy) and store the result. Build against a mock until their API contract arrives |
+| Mind chat | Server-side proxy to the Mind (**Ethoswarm / Minds**, contact Pasquale; Pellar supports delivery). Mock until the contract arrives |
 | Email | Transactional email: welcome, upload instructions and CS replies, plus mid-season and closing reminders. Users share the link through their own apps, so there's no invite email |
 
 ### Caps must be exact under a rush
@@ -169,7 +169,7 @@ Already settled: keep all 5 clips (D01), the prize (D11), top of the leaderboard
 | Product owner (UX, site, content) | Martin Beecroft |
 | Partnership and costs | Mo |
 | Engineering | Jacky; Edward Tsang (build lead) |
-| Video scoring | Roy (Pellar), Kass |
+| Delivery partner: video scoring and Mind delivery | [Pellar](https://www.pellar.io/) (AI engineering studio, Melbourne; Animoca Brands portfolio company): Roy, Kass |
 | Minds (AI coach) | Pasquale |
 | Mind usage (cognition) | Po, Katherine |
 | QA | Tung |
