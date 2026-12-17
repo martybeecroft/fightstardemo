@@ -2829,7 +2829,7 @@ const CITY=['London','Manchester','Birmingham','Leeds','Bristol','Liverpool','Gl
 const nameAt=k=>NAMES[(k*7+3)%NAMES.length], cityAt=k=>CITY[(k*5+1)%CITY.length];
 
 /* ---------- the Mind (always three antennae, always on the left) ---------- */
-const MIND=`<img class="mind" src="a/mind_coach.png" alt="" aria-hidden="true">`;
+const MIND=`<img class="mind" src="a/mind_fighter.png" alt="" aria-hidden="true">`;
 
 /* Coaching that matches the score: the opening line depends on the score, the detail on the weakest stat. */
 function coach(m,a){
@@ -4021,7 +4021,7 @@ function mchatInit(){
   w.insertAdjacentHTML('afterbegin','<span class="mc-grip" aria-hidden="true"></span>');
   const hd=$('.chat .hd',w);
   if(hd)hd.insertAdjacentHTML('beforeend','<button class="mc-min" type="button" data-act="mcMin" aria-label="Minimise chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>');
-  $('#dmScr').insertAdjacentHTML('beforeend',`<div class="mc-scrim" data-act="mcMin" aria-hidden="true"></div><button class="mc-fab" type="button" data-act="mcOpen" aria-controls="mchat" aria-expanded="false" aria-label="Ask the Mind"><span class="mc-face"><img src="a/mind_coach.png" alt=""></span><span class="mc-tag">Ask the Mind</span><span class="mc-badge" hidden></span></button>`);
+  $('#dmScr').insertAdjacentHTML('beforeend',`<div class="mc-scrim" data-act="mcMin" aria-hidden="true"></div><button class="mc-fab" type="button" data-act="mcOpen" aria-controls="mchat" aria-expanded="false" aria-label="Ask the Mind"><span class="mc-face"><img src="a/mind_fighter.png" alt=""></span><span class="mc-tag">Ask the Mind</span><span class="mc-badge" hidden></span></button>`);
   mcTag();
 }
 function mchatOpen(o){
