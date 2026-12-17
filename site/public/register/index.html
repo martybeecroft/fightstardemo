@@ -470,7 +470,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 <body>
 <!-- Plan B: pre-registration page, used if uploads can't open on the launch date.
      Set OPENS in the script at the bottom to show the opening date; leave it empty to just say pre-registration is open.
-     Demo only: nothing is sent or stored except in this browser. -->
+     Sign-ups are saved by /api/prereg (netlify/functions/prereg.mts). Team export: /api/prereg?export=csv -->
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/#home" aria-label="Fightstar Championship home"><img src="/a/fsc_logo.png" alt="Fightstar Championship"></a>
@@ -693,14 +693,16 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 (()=>{
 /* ===== settings ===== */
 const OPENS='';                 // e.g. '2027-01-09T12:00:00Z' shows "Season one opens 9 January". Empty = "Pre-registration now open"
-const CAP=10000, TAKEN=new URLSearchParams(location.search).has('full')?10000:3847;  // sample numbers; add ?full=1 to the URL to demo the waitlist
+const CAP=10000, Q=new URLSearchParams(location.search), FULL_DEMO=Q.has('full');  // add ?full=1 to the URL to demo the waitlist
+let TAKEN=FULL_DEMO?CAP:null;  // places given out, from /api/prereg (null until it answers)
 const KEY='fsc-prereg';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const n0=n=>Math.round(n).toLocaleString('en-GB');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let me=null;try{me=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const taken=()=>TAKEN+(me?1:0), left=()=>Math.max(0,CAP-taken()), full=()=>left()<=0;
+if(me&&me.v!==2){me=null;try{localStorage.removeItem(KEY)}catch(e){}}  // drop sign-ups from the old demo, which were never saved
+const taken=()=>TAKEN??0, left=()=>Math.max(0,CAP-taken()), full=()=>left()<=0;
 
 /* count-up: fmt turns the running value into text */
 function count(el,to,fmt,dur=1600,from=0){
@@ -728,6 +730,10 @@ function paint(anim){
     $('#faq-open').textContent=`Season one opens on ${when}. Pre-register now and you'll get an email the moment it does.`}
 }
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+
+/* live count of places given out */
+if(!FULL_DEMO)fetch('/api/prereg',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.taken==='number'){TAKEN=d.taken;paint(true)}}).catch(()=>{});
+if(!Q.has('demo')){const r=$('#demoReset');if(r)r.style.display='none'}
 
 /* header height for the sticky bits */
 const setH=()=>document.documentElement.style.setProperty('--hdr',$('header.top').offsetHeight+'px');setH();addEventListener('resize',setH);
@@ -802,99 +808,107 @@ function start(){
   open(`<p class="eye">FSC MMA Mind · Season one</p><h2 class="h" id="s-h">${full()?'Join the waitlist':'Save your place'}</h2>
     <ul class="l"><li>${full()?"All 10,000 places are taken. We'll email you if one opens up":'One of the 10,000 season one places, saved for you'}</li><li>An email the moment season one opens</li><li>The same sign-in on launch day, so you're ready to film</li></ul>
     <button class="btn go full" type="button" data-air>Continue with AIR Kit</button>
+    <p class="sm" style="text-align:center;margin-top:12px"><button type="button" class="lnk" data-email>Or save your place with just your email</button></p>
     <p class="sm" style="text-align:center">Free · 18+ only · UK</p>`);
 }
-/* Look-alike of the AIR Kit sign-in (Log in or sign up -> email code -> consent).
-   Demo only: in production air.login() opens AIR's own window and returns the user. */
-const AK_LOGO=`<span class="ak-logo" aria-hidden="true"><img src="/a/roundel_mk.png" alt=""></span>`;
-const AK_FOOT=`<p class="ak-pw">Powered by <b>AIR</b></p>`;
-const AK_NOTE=t=>`<p class="ak-note">${t} How we use your email: <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a></p>`;
-const mask=e=>{const i=e.indexOf('@');return e.slice(0,Math.min(3,i))+'****'+e.slice(i)};
-const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-const shake=(msg,focus)=>{const e=$('#err');e.hidden=false;e.textContent=msg;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');focus&&focus.focus()};
-let draft='',viaGoogle=false;
-function air(){
-  open(`${AK_LOGO}<h2 class="ak-h" id="s-h">Log in or sign up</h2>
-    <form class="ak-em" id="fe" novalidate>
-      <input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="Email address" aria-label="Email address" value="${esc(draft)}">
-      <button type="submit" aria-label="Continue with email"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
-    </form>
-    <div class="err ak-err" id="err" hidden></div>
-    <div class="ak-or"><span>or</span></div>
-    <button class="ak-btn" type="button" data-google><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-    ${AK_FOOT}${AK_NOTE('Demo of the AIR Kit sign-in: nothing is sent, and your email stays in this browser.')}`,true,true);
+/* ===== AIR Kit sign-in =====
+   "Continue with AIR Kit" opens AIR's own login window (Google, an email code or a wallet) and gives back the
+   person's AIR account: the same AIR account Minds links its users to. If AIR doesn't share an email, or AIR
+   can't load on this address (only addresses on the partner's allowed list can use it), people can still save
+   a place with just their email. Sign-ups are saved by /api/prereg (netlify/functions/prereg.mts). */
+const AIR_PARTNER='ad7f3ca9-e86b-4f28-96f2-00e5a9ebfab5';  // AIR Kit partner "FSC MMA Mind" (sandbox)
+const AIR_ENV='sandbox';                                   // switch to 'production' with a production partner ID from AIR
+const okEmail=e=>e.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const shake=(msg,focus)=>{const e=$('#err');if(!e)return;e.hidden=false;e.textContent=msg;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');focus&&focus.focus()};
+let draft='',src='email',airId=null,air$=null;
+function loadAir(){
+  return air$||(air$=new Promise((ok,no)=>{
+    if(window.Airkit)return ok(window.Airkit);
+    const s=document.createElement('script');s.src='/a/airkit.umd.js';
+    s.onload=()=>window.Airkit?ok(window.Airkit):no(new Error('AIR Kit did not load'));s.onerror=()=>no(new Error('AIR Kit did not load'));
+    document.head.appendChild(s);
+  }).then(async A=>{
+    const svc=new A.AirService({partnerId:AIR_PARTNER});
+    // AIR's setup can stall (e.g. on an address that isn't on the partner's allowed list): give up after 15s
+    await Promise.race([svc.init({buildEnv:AIR_ENV==='production'?A.BUILD_ENV.PRODUCTION:A.BUILD_ENV.SANDBOX}),
+      new Promise((_,no)=>setTimeout(()=>no(new Error('AIR Kit took too long to start')),15000))]);
+    return svc;
+  }).catch(e=>{air$=null;throw e}));
 }
-function airEmail(f){
+const busy=t=>open(`<div class="ak-wait" role="status"><span class="ak-spin" aria-hidden="true"></span><p>${t}</p></div>`,true);
+const userStopped=e=>!!e&&(e.category==='user'||/cancel|closed|reject/i.test(`${e.code||''} ${e.name||''} ${e.message||''}`));
+async function air(){
+  busy('Opening AIR Kit…');const my=tok;
+  let svc;
+  try{svc=await loadAir()}catch(e){console.warn('AIR Kit',e);if(my===tok)emailOnly("AIR Kit sign-in isn't available right now, so save your place with your email instead.");return}
+  if(my!==tok)return;          // they closed the sheet while AIR was loading
+  close();                     // AIR's own window takes over from here
+  try{
+    if(!svc.isLoggedIn)await svc.login();
+    const u=(await svc.getUserInfo())||{},usr=u.user||{};
+    src='air';airId=usr.id||null;
+    const em=String(usr.email||'').trim();
+    if(okEmail(em)){draft=em;details()}
+    else emailOnly("You're signed in with AIR Kit. Add the email we should send your season one news to.",true);
+  }catch(e){
+    if(userStopped(e))return start();
+    console.warn('AIR Kit',e);src='email';airId=null;
+    emailOnly("AIR Kit sign-in didn't work this time, so save your place with your email instead.");
+  }
+}
+async function airOut(){src='email';airId=null;draft='';try{if(air$){const s=await air$;if(s.isLoggedIn)await s.logout()}}catch(e){}}
+function emailOnly(note,keepAir){
+  if(!keepAir){src='email';airId=null}
+  open(`<p class="eye">FSC MMA Mind · Season one</p><h2 class="h" id="s-h">Your email</h2>
+    ${note?`<p class="sm">${esc(note)}</p>`:''}
+    <form class="form" id="fe" novalidate>
+      <label>Email<input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(draft)}"></label>
+      <div class="err" id="err" hidden></div>
+      <button class="btn go full" type="submit">Continue</button>
+    </form>
+    ${keepAir?'':'<p class="sm" style="text-align:center;margin-top:14px">Got an AIR Kit account? <button type="button" class="lnk" data-air>Use AIR Kit instead</button></p>'}`,true);
+}
+function emailNext(f){
   const em=f.em.value.trim();
   if(!okEmail(em))return shake(em?"That email doesn't look right. Check it and try again.":'Please enter your email.',f.em);
-  draft=em;viaGoogle=false;code();
-}
-function google(){
-  const f=$('#fe'),em=f?f.em.value.trim():draft;
-  if(!okEmail(em))return shake('Demo: type your email above first. Real Google sign-in would use your Google account.',f&&f.em);
-  draft=em;viaGoogle=true;verify();
-}
-let rsT=0;
-function code(){
-  open(`<h2 class="ak-h" id="s-h" style="margin-top:22px">Enter email verification code</h2>
-    <p class="ak-sub">Enter the code we sent to<br><b>${esc(draft)}</b></p>
-    <form class="ak-code" id="fc" novalidate>
-      <input type="text" name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" data-f>
-      <div class="ak-boxes" aria-hidden="true">${'<i></i>'.repeat(6)}</div>
-    </form>
-    <div class="err ak-err" id="err" hidden></div>
-    <p class="ak-sub">Check your spam folder if you can't find it in your inbox</p>
-    <button type="button" class="ak-rs" data-resend disabled>Resend code (60s)</button>
-    ${AK_FOOT}<p class="ak-note">Demo: no email is sent. Type any 6 digits, or <button type="button" class="lnk" data-democode>fill it for me</button>. <button type="button" class="lnk" data-air>Use a different email</button></p>`,true,true);
-  boxes('');resend(60);
-}
-function resend(n){
-  const t=tok;clearInterval(rsT);
-  const b=$('[data-resend]');if(!b)return;
-  const tickR=()=>{if(t!==tok||!b.isConnected)return clearInterval(rsT);b.disabled=n>0;b.textContent=n>0?`Resend code (${n}s)`:'Resend code';n--};
-  tickR();rsT=setInterval(tickR,1000);
-}
-function boxes(v){
-  $$('.ak-boxes i').forEach((b,i)=>{b.textContent=v[i]||'';b.classList.toggle('cur',i===Math.min(v.length,5))});
-}
-function codeInput(inp){
-  const v=inp.value.replace(/\D/g,'').slice(0,6);inp.value=v;boxes(v);
-  const e=$('#err');if(e)e.hidden=true;
-  if(v.length===6){inp.blur();verify()}
-}
-function verify(){
-  open(`<div class="ak-wait" role="status"><span class="ak-spin" aria-hidden="true"></span><p>${viaGoogle?'Signing in with Google':'Verifying'}…</p></div>${AK_FOOT}`,true,true);
-  const t=tok;setTimeout(()=>{if(t===tok)consent()},RM?200:900);
-}
-function consent(){
-  open(`${AK_LOGO}<h2 class="ak-h" id="s-h">Continue to<br>FSC MMA Mind</h2>
-    <p class="ak-pill">with <b>${esc(mask(draft))}</b></p>
-    <p class="ak-sub" style="text-align:left">FSC MMA Mind will have access to the following info:</p>
-    <ul class="ak-list"><li><b>${esc(mask(draft))}</b><span>Email address</span></li><li><b>Account ID</b><span>AIR account info</span></li></ul>
-    <div class="ak-row"><button class="ak-btn" type="button" data-akno>Cancel</button><button class="ak-btn pri" type="button" data-akok data-f>Continue</button></div>
-    ${AK_FOOT}`,true,true);
+  draft=em;details();
 }
 function details(){
-    open(`<p class="eye">Signed in with AIR Kit</p><h2 class="h" id="s-h">Nearly there</h2>
-    <p class="who">Signed in as <b>${esc(draft)}</b> <button type="button" class="lnk" data-air>Not you?</button></p>
+    open(`<p class="eye">${src==='air'?'Signed in with AIR Kit':'Almost done'}</p><h2 class="h" id="s-h">Nearly there</h2>
+    <p class="who">${src==='air'?'Signed in as':'Saving your place for'} <b>${esc(draft)}</b> <button type="button" class="lnk" ${src==='air'?'data-airout':'data-email'}>${src==='air'?'Not you?':'Change'}</button></p>
     <form class="form" id="f" novalidate>
       <label>First name<input type="text" name="fn" autocomplete="given-name" maxlength="30" placeholder="Shown on the table as e.g. Sam C."></label>
       <label class="cb"><input type="checkbox" name="age"><span>I'm 18 or over</span></label>
       <label class="cb"><input type="checkbox" name="terms"><span>I accept the <a href="/#terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice</a></span></label>
       <p class="note">${full()?`We'll email <b>${esc(draft)}</b> if a place opens up. That's part of joining the waitlist.`:`We'll send one email to <b>${esc(draft)}</b> when season one opens. That's part of pre-registering.`}</p>
       <label class="cb"><input type="checkbox" name="mkt"><span>Also send me reminders during the season<small>Optional. Mid-season and closing reminders only.</small></span></label>
+      <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="err" id="err" hidden></div>
       <button class="btn go full" type="submit">${full()?'Join the waitlist':'Save my place'}</button>
     </form>`,true);
 }
-function submit(f){
+let saving=false;
+async function submit(f){
+  if(saving)return;
   const fn=f.fn.value.trim();
   const miss=[!fn&&'add your first name',!f.age.checked&&"confirm you're 18 or over",!f.terms.checked&&'accept the Terms'].filter(Boolean);
-  const e=$('#err');
-  if(miss.length){e.hidden=false;e.textContent='Please '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+'.';e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');return}
-  me={fn,email:draft,mkt:f.mkt.checked,wait:full(),place:full()?null:taken()+1,at:Date.now()};
-  try{localStorage.setItem(KEY,JSON.stringify(me))}catch(err){}
-  paint(false);done(true);
+  if(miss.length)return shake('Please '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+'.');
+  const btn=f.querySelector('button[type=submit]'),label=btn.textContent,my=tok;
+  saving=true;btn.disabled=true;btn.textContent='Saving…';
+  try{
+    const r=await fetch('/api/prereg',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({email:draft,fn,age:true,terms:true,mkt:f.mkt.checked,src,airId,hp:f.hp.value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok)throw new Error(d.error||String(r.status));
+    me={v:2,fn:d.existing&&d.fn?d.fn:fn,email:draft,mkt:f.mkt.checked,wait:!!d.wait,place:d.place,at:Date.now()};
+    try{localStorage.setItem(KEY,JSON.stringify(me))}catch(err){}
+    if(!d.existing&&TAKEN!=null&&!FULL_DEMO)TAKEN++;
+    paint(false);if(my===tok)done(!d.existing);
+  }catch(err){
+    if(my!==tok)return;
+    btn.disabled=false;btn.textContent=label;
+    shake(err.message==='email'?"That email doesn't look right. Go back and check it.":"We couldn't save your place just now. Check your connection and try again.");
+  }finally{saving=false}
 }
 function done(first){
   const burst=first&&!RM?`<span class="burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--r:${Math.round(i*360/14)}deg"></i>`).join('')}</span>`:'';
@@ -920,20 +934,16 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-reg]'))return start();
   if(t.closest('[data-air]'))return air();
-  if(t.closest('[data-google]'))return google();
-  if(t.closest('[data-akok]'))return details();
-  if(t.closest('[data-akno]'))return start();
-  if(t.closest('[data-resend]')){resend(60);toast('Demo: code "resent". Nothing is actually sent.');return}
-  if(t.closest('[data-democode]')){const c=$('#fc input');if(c){c.value=String(Math.floor(100000+Math.random()*9e5));codeInput(c)}return}
+  if(t.closest('[data-email]'))return emailOnly();
+  if(t.closest('[data-airout]')){airOut();return emailOnly()}
   if(t.closest('[data-x]')||t.id==='sheet')return close();
   if(t.closest('[data-share]'))return share();
   if(t.closest('[data-copy]')){try{navigator.clipboard.writeText(url())}catch(err){}toast('Link copied. Send it to your mates.');return}
   const via=t.closest('[data-via]');if(via){window.FSCShare&&FSCShare.go(via.dataset.via,shareMsg(),url(),toast);return}
   const b=t.closest('.burger');if(b){const h=$('header.top'),o=!h.classList.contains('open');h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
-  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;draft='';viaGoogle=false;paint(false);close();toast('Reset. You can pre-register again.')}
+  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;airOut();paint(false);close();toast('Cleared from this browser. Your saved place stays on our list.')}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();airEmail(e.target)}else if(e.target.id==='fc'){e.preventDefault();const c=e.target.c;if(c.value.length<6)shake('Enter all 6 digits.',c)}});
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#fc'))codeInput(e.target)});
+document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();emailNext(e.target)}});
 addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('on'))return;
   if(e.key==='Escape')return close();
   if(e.key==='Tab'){const f=[...$('#dlg').querySelectorAll('a[href],button,input')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
