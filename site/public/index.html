@@ -1855,6 +1855,12 @@ footer .f-by img{height:22px;width:auto}
 #demo .frame .c3ui,#demo .frame .c3hint{display:none}
 #demo .frame.c3d .c3cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #demo .frame.c3d .c3cv:active{cursor:grabbing}
+#demo .frame.c3d .c3load{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .4s ease}
+#demo .frame.c3d .c3load i{position:absolute;left:65%;top:52%;margin:-22px 0 0 -22px;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(87,233,246,.25);border-top-color:var(--cyan);animation:c3spin .9s linear infinite}
+#demo .frame.c3d .c3load.done{opacity:0}
+#demo .frame.c3d[data-c3m=clip] .c3load{display:none}
+@keyframes c3spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#demo .frame.c3d .c3load i{animation:none}}
 #demo .frame.c3d video{position:absolute;inset:0;opacity:0;pointer-events:none}
 #demo .frame.c3d .guide{display:none}
 #demo .frame.c3d[data-c3m=clip] video{opacity:.85;filter:none;z-index:1}

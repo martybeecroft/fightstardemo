@@ -928,9 +928,16 @@ function mount(el,id){
     const lb=label(t,.14);lb.layers.set(2);lb.position.set(.68,y+(y>1?.0:.06),0);S.add(lb)});
   if(mv.prop==='mount'){const d=new THREE.Mesh(new THREE.CapsuleGeometry(.15,1.2,6,12),MD);d.rotation.x=Math.PI/2;d.position.set(0,.15,.05);d.castShadow=d.receiveShadow=true;S.add(d)}
 
-  const f=figure();S.add(f.root);const tr=trail(S);let BD=null,dead=false;
-  loadBody().then(r=>{if(!r||dead)return;const d=dressBody(f,r[0],r[1]);if(d){BD=d;S.add(d.scene)}});
-  f.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
+  const f=figure();S.add(f.root);const tr=trail(S);let BD=null,dead=false,ready=false,fade=null;
+  // The simple rig (spheres and capsules) still drives the motion, but stays hidden while the real body downloads:
+  // a loading pulse shows instead, then the body fades in. The rig is shown only if the body can't load.
+  f.root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.visible=false}});
+  const ld=document.createElement('div');ld.className='c3load';ld.setAttribute('aria-hidden','true');ld.innerHTML='<i></i>';el.appendChild(ld);
+  const show=()=>{ready=true;ld.classList.add('done');setTimeout(()=>ld.remove(),400)};
+  loadBody().then(r=>{if(dead)return;const d=r&&dressBody(f,r[0],r[1]);
+    if(d){BD=d;const ms=[];d.scene.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{m.transparent=true;m.opacity=0;ms.push(m)})});fade={ms,t:performance.now()};S.add(d.scene)}
+    else f.root.traverse(o=>{if(o.isMesh)o.visible=true});
+    show()});
   const ks=resolve(mv);let PD=null,LK=null;
   // pose the figure at time t (real motion if loaded, else keyframes with a light fighting bounce)
   const pose=t=>{if(PD){drive(f,PD,((t%PD.dur)+PD.dur)%PD.dur);return}
@@ -964,7 +971,8 @@ function mount(el,id){
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(el);
   const tick=now=>{raf=requestAnimationFrame(tick);if(!vis||document.hidden||mode==='clip')return;
     const t=window.__c3t!=null?window.__c3t:(now-t0)/1000;
-    if(mv.prop==='mount')pose(t);else play(t);if(BD)BD.sync();f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));tr.update(f.tips,mode==='orbit'?cam:pc);
+    if(mv.prop==='mount')pose(t);else play(t);if(BD)BD.sync();f.chest.scale.setScalar(1+.012*Math.sin(t*2.1));if(ready)tr.update(f.tips,mode==='orbit'?cam:pc);
+    if(fade){const k=Math.min(1,(now-fade.t)/450);fade.ms.forEach(m=>{m.opacity=k;if(k>=1)m.transparent=false});if(k>=1)fade=null}
     if(mode==='orbit'){const cc=window.__c3cam;if(cc){cam.position.set(...cc.p);cam.lookAt(...cc.l)}else if(!user)sway(t);else ctl.update(); // __c3cam: checks only
       pc.aspect=9/16;pc.updateProjectionMatrix();R.setRenderTarget(rt);R.render(S,pc);R.setRenderTarget(null);R.render(S,cam)}
     else{// window.__c3yaw (checks only): view from the original video camera's direction
@@ -986,9 +994,11 @@ function mount(el,id){
       rot:Object.fromEntries([['pv',f.J.pv],['sp',f.J.sp],['ch',f.J.ch],['hd',f.J.hd],['sL',f.J.sL],['sR',f.J.sR],['eL',f.E.eL],['eR',f.E.eR],['hL',f.J.hL],['hR',f.J.hR],['kL',f.K.kL],['kR',f.K.kR],['fL',f.F.fL],['fR',f.F.fR]].map(([k,o])=>[k,o.getWorldQuaternion(new THREE.Quaternion()).toArray().map(v=>+v.toFixed(5))]))}};
   cur={el,probe,dispose(){dead=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
     S.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){[].concat(o.material).forEach(q=>{q.map&&q.map!==rt.texture&&q.map.dispose();q.dispose()})}});
-    rt.dispose();R.dispose();cv.remove();el.classList.remove('c3d','c3used');delete el.dataset.c3m}};
+    rt.dispose();R.dispose();cv.remove();ld.remove();el.classList.remove('c3d','c3used');delete el.dataset.c3m}};
 }
 function unmount(){if(cur){try{cur.dispose()}catch(e){}cur=null}}
 
 window.Coach3D={mount,unmount,probe:t=>cur&&cur.probe?cur.probe(t):null};
+// start downloading the body as soon as someone is in the app, so it's usually ready before they reach a 3D view
+const preBody=()=>{if(/^#demo/.test(location.hash))loadBody()};preBody();addEventListener('hashchange',preBody);
 if(window.__c3q){const q=window.__c3q;window.__c3q=null;const el=document.querySelector(q.sel);if(el)mount(el,q.id)}
