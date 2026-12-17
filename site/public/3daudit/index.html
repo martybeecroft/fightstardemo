@@ -40,8 +40,8 @@ footer{padding:0 14px 12px}
   <div id="why"></div>
 </footer>
 <script type="module">
-// the 9 moves: id in coach3d.js, clip name, title
-const MV=[['jab','nathan','1-2 roll'],['hook','sabir','Step-back combo'],['body','broster','Jab to body hook'],['round','karson','Jab-cross head kick'],['switch','jamie','Switch kick montage'],['teep','harrison','Uppercut combo'],['shadow','mullen','Body hook combo'],['gnp','elbow','Spinning elbow combo'],['knee','fknee','Flying knee']];
+// the 10 moves: id in coach3d.js, clip name, title
+const MV=[['jab','nathan','1-2 roll'],['hook','sabir','Step-back combo'],['body','broster','Jab to body hook'],['round','karson','Jab-cross head kick'],['rkick','jkick','Right kicks'],['switch','jcombo','Switch kick combo'],['teep','harrison','Uppercut combo'],['shadow','mullen','Body hook combo'],['gnp','elbow','Spinning elbow combo'],['knee','fknee','Flying knee']];
 const NM={jabC:'Jab',crossSq:'Cross',rollL:'Roll left',rollR:'Roll right',hookLoad:'Hook load',hookSq:'Hook',elbowSq:'Left elbow',jab:'Jab',cross:'Cross',rhSet:'Rear foot up',rhChamber:'Chamber',rhHigh:'Head kick',loadR:'Load right',bodySq:'Right body hook',loadL:'Load left',bodyLSq:'Left body hook',dipSq:'Dip',rhBodySq:'Right body kick',rhBody4:'Right body kick',rhBody10:'Right body kick',jReach:'Lead hand reach',jReachC:'Lead hand reach',jHop:'Switch hop',lkBodySq:'Switch kick',checkJ:'Check',catchJ:'Catch',catchRel:'Release',crossLean:'Cross',gCrossDeep:'Deep cross',gBodyR:'Right body',gSlip:'Slip',gMeasure:'Measure',gTurn1:'Turn',gTurn2:'Turn',gElbow:'Spinning elbow',gFollow:'Follow through',gUnwind1:'Unwind',gUnwind2:'Unwind',hipLoad:'Hip load',fkLoadJ:'Load',fkSwing:'Arm swing',fkUp:'Arms up',fkKnee1:'Knee',fkKnee2:'Knee',fkDrop:'Drop',fkLandJ:'Land',fkAbsorb:'Absorb'};
 const v=document.getElementById('v'),F=[document.getElementById('f1'),document.getElementById('f2')],scrub=document.getElementById('scrub'),tl=document.getElementById('t');
 const q=new URLSearchParams(location.search);let cur=q.get('m')||'body',dur=1,playing=true;

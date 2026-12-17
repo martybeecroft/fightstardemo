@@ -214,7 +214,7 @@ P.rhSpinSq={kL:.05,fL:.45,hL:[-.25,0,.07],hR:[-.75,0,-.05],kR:1.5,fR:.4,pv:[0,0,
 P.rhHighSq=Object.assign({},P.rhKick,{kL:.03,fL:.5,sR:[.7,0,-.2],sL:[-.85,-.5,-.35],eL:2.45,hd:[.12,-.45,.2],hR:[-.2,0,-2.05],pv:[0,2.4,-.25]}); // hips turned right over (about 137°, standing heel to the target) so the shin crosses in front, as tracked
 P.rhLow=Object.assign({},P.rhKick,{hR:[-.15,0,-.95],kR:.12,pv:[0,1.25,0],sp:[0,0,-.15],kL:.3});
 P.crossC=Object.assign({},P.cross,{sL:P.catchL.sL,eL:P.catchL.eL});
-/* Jamie Aryes padwork (move 'switch'): body kicks to pads that come back to stance (no turn after), the switch kick, a check
+/* Jamie Aryes padwork (moves 'rkick' and 'switch'): body kicks to pads that come back to stance (no turn after), the switch kick, a check
    and a catch, as studied frame by frame from the clip */
 P.crossLean=Object.assign({},P.crossSq,{sp:[.55,0,0],kL:.5}); // shadow: the cross after the hooks reaches furthest, ~25° lean over the front knee
 /* uppercut combo (move 'teep'): fists land at chin height ~30 cm out, palm to the face, elbow ~85°; legs drive up */
@@ -285,7 +285,9 @@ const MOVES={
     [1.4,P.hookSq],[1.47,{}],[1.59,P.bodyRLong],[1.64,P.bodyRLong],[1.82,P.duckSq],[1.95,P.upLoadL],[2.01,P.upLSq],[2.07,{}],[2.15,P.upRSq],[2.24,P.upLSq],[2.33,P.loadRLow],
     [2.46,P.bodyRLong],[2.52,P.bodyRLong],[2.67,P.duckSq],[2.8,P.upLoadL],[2.88,P.upLSq],[2.94,{}],[3.02,P.upRSq],[3.17,P.upLSq],[3.27,P.loadRLow],[3.38,P.bodyRLong],[3.45,P.bodyRLong],
     [3.62,{}],[3.9,{}]]},
-  switch:{pose:'jamie',yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
+  // Jamie Aryes' clip is two moves (the breakdown's "Variations of Right Kick" 0-5.45 s and "Combo 1" after it), each with its own cut of the tracked motion
+  rkick:{pose:'jkick',yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.6,P.rhChamber],[.8,P.rhKick],[.95,P.rhKick],[1.15,P.rhChamber],[1.45,{}]]},
+  switch:{pose:'jcombo',yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
   shadow:{pose:'mullen',yaw:-.14,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
   // footwork plan [time, x, z, lift? (0 = drag along the floor)] per foot (left = lead): penetration step, rear knee drops as the back foot trails in, back foot steps up under the hips, reset
   gnp:{pose:'elbow',yaw:-.14,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
