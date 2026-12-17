@@ -45,8 +45,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <div class="meta"><span>Updated 3 Dec 2026</span><span>Status: concept, pre-build</span><span class="r">Season ends 11:59pm UK, 28 Feb 2027</span><span>Live mockup: <a href="https://fsc-fighter-mind.netlify.app">fsc-fighter-mind.netlify.app</a></span></div></header>
 <nav class="rl" aria-label="Show sections for"><b>Show</b><button class="on" data-r="all">Everyone</button><button data-r="pm">PM</button><button data-r="design">Designers</button><button data-r="dev">Developers</button><button data-r="test">Testing</button><button data-r="data">Data</button><button data-r="support">Support</button></nav>
 <div class="wrap"><aside class="toc"><b style="font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em">Sections</b><a href="#overview">Overview</a><a href="#goals-and-key-numbers">Goals and key numbers</a><a href="#product-scope">Product scope</a><a href="#project-management">Project management</a><a href="#design">Design</a><a href="#development">Development</a><a href="#testing">Testing</a><a href="#data">Data</a><a href="#support">Support</a><a href="#legal-and-open-questions">Legal and open questions</a></aside><main><p class="rl-note" id="rl-note" hidden>Showing the <b></b> section only. The Overview, Goals, Product scope and Legal sections apply to everyone. <button type="button" id="rl-all">Show the whole brief</button></p><section id="overview" data-role="all"><h2>Overview</h2>
-<p>FSC MMA Mind is a free AI training tool that scores people's MMA technique against the 10 signature techniques of 10 Fightstar fighters. Season one is capped at 5,000 users and closes on 28 February 2027 and the user at the top of the leaderboard wins two backstage passes to Fightstar's next O2 event in 2027.</p>
-<p>Users film their training on a phone and upload a clip for each of the 10 techniques. One AI, the FSC MMA Mind, scores each clip out of 10, explains what to fix, ranks them on a leaderboard, and lets them send a mate a challenge link on any move to see who's ahead.</p>
+<p>FSC MMA Mind is a free AI training tool that scores people's MMA technique against the 9 signature techniques of 9 Fightstar fighters. Season one is capped at 5,000 users and closes on 28 February 2027 and the user at the top of the leaderboard wins two backstage passes to Fightstar's next O2 event in 2027.</p>
+<p>Users film their training on a phone and upload a clip for each of the 9 techniques. One AI, the FSC MMA Mind, scores each clip out of 10, explains what to fix, ranks them on a leaderboard, and lets them send a mate a challenge link on any move to see who's ahead.</p>
 <table>
 <thead>
 <tr>
@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <li>Logged-in demo: <a href="https://fsc-fighter-mind.netlify.app/#demo">fsc-fighter-mind.netlify.app/#demo</a></li>
 <li>Draft Terms: <a href="https://fsc-fighter-mind.netlify.app/#terms">#terms</a> · Draft Privacy Policy: <a href="https://fsc-fighter-mind.netlify.app/#privacy">#privacy</a></li>
 </ul>
-<p>The mockup uses sample data throughout. Seven of the 10 fighters have made-up names and repeated placeholder photos; only Kenu Suthakaran, Ihor Potieria and Modestas Bukauskas are real.</p>
+<p>The mockup's fighters, moves and clips come from the FSC fighter videos and their technical breakdown. Scores, leaderboards, mates and the Mind's answers are sample data. The double-leg takedown was dropped because the breakdown has no wrestling clip, so season one is 9 moves.</p>
 </section><section id="goals-and-key-numbers" data-role="all"><h2>Goals and key numbers</h2>
 <p>Season one has to fill its 5,000 places and keep people uploading until 28 February 2027. Targets are proposals for the team to agree.</p>
 <p><strong>Goals</strong></p>
@@ -114,7 +114,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>70% of sign-ups</td>
 </tr>
 <tr>
-<td>Users who upload all 10 techniques</td>
+<td>Users who upload all 9 techniques</td>
 <td>25% of sign-ups</td>
 </tr>
 <tr>
@@ -162,19 +162,19 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Techniques</td>
-<td>10, one per fighter</td>
+<td>9, one per fighter</td>
 </tr>
 <tr>
 <td>Score</td>
-<td>Out of 10 per technique, season total out of 100</td>
+<td>Out of 10 per technique, season total out of 90</td>
 </tr>
 <tr>
 <td>Clips stored</td>
-<td>1 per technique, 10 per user</td>
+<td>1 per technique, 9 per user</td>
 </tr>
 <tr>
 <td>Attempts</td>
-<td>5 uploads per technique per user (50 max per season); every clip is kept so users can rewatch old attempts and ask the Mind about each one; best score counts</td>
+<td>5 uploads per technique per user (45 max per season); every clip is kept so users can rewatch old attempts and ask the Mind about each one; best score counts</td>
 </tr>
 <tr>
 <td>Clip limits</td>
@@ -194,7 +194,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>How the winner is decided</td>
-<td>Top of the overall leaderboard (best scores on all 10 techniques, out of 100) at 11:59pm UK time, 28 Feb 2027. A tie at the top is settled by a random draw between those tied. No entries or tickets</td>
+<td>Top of the overall leaderboard (best scores on all 9 techniques, out of 90) at 11:59pm UK time, 28 Feb 2027. A tie at the top is settled by a random draw between those tied. No entries or tickets</td>
 </tr>
 </tbody>
 </table>
@@ -217,18 +217,18 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Landing page</td>
-<td>Hero, How it works, Mates module, 10-fighter carousel with signature technique, leaderboard, competition, Load more Minds, Terms, Privacy</td>
+<td>Hero, How it works, Mates module, 9-fighter carousel with signature technique, leaderboard, competition, Load more Minds, Terms, Privacy</td>
 </tr>
 <tr>
 <td>Account</td>
 <td>Sign up (18+, Terms agreement), sign in, sign out, Apple and Google sign-in, waitlist when full</td>
 </tr>
 <tr>
-<td>My 10 moves</td>
+<td>My 9 moves</td>
 <td>One tile per technique with best score, uploads used (x/5), challenge flags</td>
 </tr>
 <tr>
-<td>Top 10 to beat</td>
+<td>Top 9 to beat</td>
 <td>Each fighter's technique video, benchmark score, breakdown, ask the Mind why it works</td>
 </tr>
 <tr>
@@ -241,7 +241,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Leaderboard</td>
-<td>Overall /100 and per technique, your row highlighted</td>
+<td>Overall /90 and per technique, your row highlighted</td>
 </tr>
 <tr>
 <td>Mates and challenges</td>
@@ -274,8 +274,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <ol>
 <li>Kick-off and sign-off of this brief</li>
 <li>Legal sign-off on Terms, Privacy and prize rules</li>
-<li>Fighter filming: 10 benchmark technique clips captured with FSC</li>
-<li>Minds scoring model tuned on the 10 benchmarks</li>
+<li>Fighter filming: 9 benchmark technique clips captured with FSC</li>
+<li>Minds scoring model tuned on the 9 benchmarks</li>
 <li>Design final: web and app, all states</li>
 <li>Build: upload pipeline, scoring, accounts, caps, leaderboards, mates</li>
 <li>Closed beta with around 50 FSC gym fighters</li>
@@ -352,7 +352,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>Affects legal and prize</td>
 </tr>
 <tr>
-<td>Final 10 fighters, techniques and benchmark scores</td>
+<td>Final 9 fighters, techniques and benchmark scores</td>
 <td><span class="pill op">Open</span></td>
 <td>Kenu: body shot, Ihor: switch kick, Modestas: roundhouse proposed</td>
 </tr>
@@ -392,7 +392,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <td>Decided 3 Dec 2026</td>
 </tr>
 <tr>
-<td>10 techniques, 5 uploads each (50 total), 60s and 100MB limits</td>
+<td>9 techniques, 5 uploads each (45 total), 60s and 100MB limits</td>
 <td><span class="pill ok">Decided</span></td>
 <td>Decided 3 Dec 2026</td>
 </tr>
@@ -436,7 +436,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <tr>
 <td>Video storage and processing cost</td>
 <td>Budget overrun</td>
-<td>Caps: 5,000 users × up to 50 clips stored (5 per technique)</td>
+<td>Caps: 5,000 users × up to 45 clips stored (5 per technique)</td>
 </tr>
 <tr>
 <td>Caps fill slower than expected</td>
@@ -445,7 +445,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Fighter availability for filming</td>
-<td>Delays the Top 10</td>
+<td>Delays the Top 9</td>
 <td>Book filming at an FSC event week</td>
 </tr>
 </tbody>
@@ -498,17 +498,17 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <ul>
 <li>Fighter cards: blue-to-cyan gradient-map photos, scan lines, division in outline letters, auto-scrolling carousel with pause.</li>
 <li>Places-left bar and invite counter: red-edged, "Only X left", progress bar, days-left chip.</li>
-<li>Move tiles (10 slots): best score, uploads x/5, Perfect 10 gold state, challenge flag, empty slot with benchmark.</li>
+<li>Move tiles (9 slots): best score, uploads x/5, Perfect 10 gold state, challenge flag, empty slot with benchmark.</li>
 <li>Session view: analysis overlay with corner brackets and timed callouts; a row of 5 upload slots under the video (thumbnail, score, BEST badge, next empty slot opens the uploader); tapping a slot replays that clip and switches the score card and Mind chat to it, with each clip keeping its own chat; key-moments timeline; score card with five bars; suggested questions including 'Compare with my best'.</li>
-<li>Top 10 list and technique player with breakdown and Mind chat.</li>
-<li>Upload sheet: four rule tiles (60s, 100MB, 5 uploads per move, 50 per season), drop zone, four-step processing state.</li>
+<li>Top 9 list and technique player with breakdown and Mind chat.</li>
+<li>Upload sheet: four rule tiles (60s, 100MB, 5 uploads per move, 45 per season), drop zone, four-step processing state.</li>
 <li>Sign-up modal with Apple, Google and email, 18+ and Terms checkboxes, waitlist state.</li>
 <li>Empty, error, full and sold-out states for every capped item.</li>
 </ul>
 <p><strong>Assets still needed</strong></p>
 <ul>
-<li>☐ Official photos of all 10 fighters (FSC kit, high resolution; current files are 300 to 440px wide and one is in UFC kit)</li>
-<li>☐ 10 benchmark technique videos filmed with the fighters</li>
+<li>☐ Official photos of all 9 fighters (FSC kit, high resolution; current files are 300 to 440px wide and one is in UFC kit)</li>
+<li>☐ 9 benchmark technique videos filmed with the fighters</li>
 <li>☐ Final names, nicknames and techniques for the 7 placeholder fighters</li>
 <li>☐ FSC MMA Mind logo or lockup (currently a text wordmark and an "FSC" roundel)</li>
 <li>☐ Minds white logo at print resolution</li>
@@ -545,7 +545,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>Technique</td>
-<td>id, name, fighter, benchmark score, benchmark video, order 1 to 10</td>
+<td>id, name, fighter, benchmark score, benchmark video, order 1 to 9</td>
 </tr>
 <tr>
 <td>Attempt</td>
@@ -577,7 +577,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <ol>
 <li>Sign-ups stop at 5,000; later sign-ups join the waitlist. Use an atomic counter so two people cannot take the last place.</li>
 <li>Challenge links stop at 5,000 across all users, again with an atomic counter. A link can only be created on a technique the user has scored; one challenge per pair per technique; you can't open your own link.</li>
-<li>Each user has at most 5 uploads per technique (50 in total); the 6th upload on a technique is refused. All 5 clips are kept and can be replayed.</li>
+<li>Each user has at most 5 uploads per technique (45 in total); the 6th upload on a technique is refused. All 5 clips are kept and can be replayed.</li>
 <li>Users can delete any clip. A deleted clip stops counting towards their best score but still uses one of the 5 uploads.</li>
 <li>Clips over 60 seconds or 100MB are refused server-side as well as in the app.</li>
 <li>No uploads or scores after 11:59pm UK time on 28 February 2027; the leaderboard freezes at that moment.</li>
@@ -732,7 +732,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 <p><strong>Season dashboard</strong></p>
 <ul>
 <li>Places filled of 5,000 and challenge links sent of 5,000, by day.</li>
-<li>Sign-up funnel: promo view, start, complete, first upload, all 10 techniques.</li>
+<li>Sign-up funnel: promo view, start, complete, first upload, all 9 techniques.</li>
 <li>Uploads per day and attempts per technique: which techniques are hardest.</li>
 <li>Score distribution per technique and number of 10/10s.</li>
 <li>Weekly active uploaders and retention by sign-up week.</li>
@@ -764,7 +764,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>I've used all 5 uploads on a technique. Can I have more?</td>
-<td>No. Each technique allows 5 uploads per season (50 in total); your best score stands and all 5 clips stay in your account to rewatch.</td>
+<td>No. Each technique allows 5 uploads per season (45 in total); your best score stands and all 5 clips stay in your account to rewatch.</td>
 </tr>
 <tr>
 <td>Where did my old clip go?</td>
@@ -788,11 +788,11 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:30px}
 </tr>
 <tr>
 <td>How do I win the backstage prize?</td>
-<td>Finish top of the overall leaderboard (out of 100) when the season closes at 11:59pm on 28 Feb 2027. If there's a tie at the top, the winner is drawn from those tied.</td>
+<td>Finish top of the overall leaderboard (out of 90) when the season closes at 11:59pm on 28 Feb 2027. If there's a tie at the top, the winner is drawn from those tied.</td>
 </tr>
 <tr>
 <td>Can I train against one fighter's Mind?</td>
-<td>No. There is one FSC MMA Mind built from all 10 fighters' techniques.</td>
+<td>No. There is one FSC MMA Mind built from all 9 fighters' techniques.</td>
 </tr>
 <tr>
 <td>How do I delete my account or data?</td>
