@@ -242,16 +242,16 @@ P.gUnwind2=Object.assign({},P.gUnwind1,{pv:[0,-.3,0],ch:[.06,-.2,0],hd:[.05,.3,0
 P.gCrossDeep=Object.assign({},P.crossSq,{kL:1.25,sp:[.5,0,0],pv:[0,.55,0]}); // the 1.6 s cross: lead knee bends deep, rear heel high
 P.gBodyR=Object.assign({},P.bodyRLong,{kL:1.35,kR:.95}); // right to the body from the knees
 P.gSlip=Object.assign({},P.slipL,{sp:[.25,0,-.2],kL:1.0,sL:[.05,0,-.15],eL:1.5}); // slip, left glove dropping to the waist
-/* flying knee (move 'knee', clip fknee): load from the knees with the gloves at the belt, swing both arms overhead and stand
+/* flying knee (move 'knee', clip fknee): load from the knees with the gloves at the belt, swing both arms up to head height (gloves level with the crown, elbows high, never a straight-arm reach) and stand
    tall onto the ball of the lead foot, the right knee drives up out of that as the arms pull down (right glove to the chest, out to the side so it never meets the rising thigh,
    left forearm framing the face then reaching down), thigh level at hip height, then the right foot lands in front */
 P.fkLoadJ={kL:1.1,kR:1.1,sp:[.32,0,0],hL:[-.95,0,.07],hR:[-.55,0,-.07],sL:[-.35,0,-.2],eL:1.6,sR:[-.35,0,.2],eR:1.6,hd:[.2,0,0],pz:.05};
 P.fkSwing={kL:.45,kR:.45,sp:[.08,0,0],sL:[-1.25,0,-.2],eL:2.0,sR:[-1.25,0,.2],eR:2.0,pv:[0,.25,0],hd:[.1,0,0]};
-P.fkUp={kL:.08,kR:.15,tL:.6,tR:.6,sp:[0,0,0],sL:[-2.7,0,-.3],eL:1.4,sR:[-2.8,0,.3],eR:1.4,pv:[0,.55,0],hd:[.05,0,0]};
+P.fkUp={kL:.08,kR:.15,tL:.6,tR:.6,sp:[0,0,0],sL:[-1.95,0,-.25],eL:1.95,sR:[-2.0,0,.25],eR:1.95,pv:[0,.55,0],hd:[.05,0,0]};
 P.fkKnee1={kL:.15,tL:.6,hR:[-1.3,0,-.05],kR:1.95,fR:.9,pv:[-.15,.6,0],sp:[-.2,0,0],hd:[.2,0,0],sR:[-.7,0,.45],eR:1.7,sL:[-1.9,-.4,.4],eL:2.4};
 P.fkKnee2={kL:.15,tL:.6,hR:[-1.65,0,-.05],kR:1.65,fR:.9,pv:[-.1,.6,0],sp:[.15,0,0],hd:[.4,0,0],sR:[-.55,0,.55],eR:1.8,sL:[-1.15,0,-.05],eL:.9};
 P.fkDrop={kL:.35,tL:.5,hR:[-.9,0,-.05],kR:1.2,pv:[0,.6,0],sp:[.08,0,0],hd:[.15,0,0],sR:[-.6,0,.45],eR:1.8,sL:[-1.1,0,-.1],eL:1.4};
-P.fkLandJ={kL:.45,kR:.45,pv:[0,.6,0],sp:[.1,0,0],sL:[-.75,-.5,-.35],eL:2.45,sR:[-1.0,0,.2],eR:1.8,hd:[.1,0,0]}; // landed square/slight southpaw, right glove forward
+P.fkLandJ={kL:.45,kR:.45,pv:[0,.6,0],sp:[.1,0,0],sL:[-.6,-.2,-.25],eL:2.35,hd:[.1,0,0]}; // landed square/slight southpaw, back in a normal guard: gloves at the cheeks, beside the face (a glove held out front hides the face from the phone)
 P.fkAbsorb=Object.assign({},P.fkLandJ,{kL:.7,kR:.7,sp:[.14,0,0]});
 P.jReach=Object.assign({},P.rhSet,{sL:[-1.5,-.1,-.15],eL:.15,sR:[.3,0,-.15],eR:.9,pv:[0,.2,0]}); // lead arm out to the pad (measuring), rear glove drops by the hip
 P.jReachC=Object.assign({},P.jReach,{sR:[-.58,.4,.25],eR:2.3}); // lead arm out, rear glove still at the chin
@@ -269,8 +269,8 @@ P.lkBodySq=Object.assign({},P.lkKick,{kR:.05,fR:.5,hL:[-.2,0,1.62],pv:[0,-2.0,.2
 P.lkDrop=Object.assign({},P.lkBodySq,{hL:[-1.0,0,.9],kL:.35,pv:[0,-1.6,.15],sp:[.05,0,.15],sL:[-.85,.5,.35],eL:2.45}); // leg drops in one piece, still pointing forward, gloves back up
 P.lkLow=Object.assign({},P.lkDrop,{hL:[-.75,0,.3],kL:.7,pv:[0,-.8,.05],sp:[.1,0,.05]}); // knee bends, foot comes down in front
 P.checkJ={hL:[-1.75,-.2,.25],kL:1.75,fL:.3,kR:.3,hR:[-.15,0,-.07],sp:[.25,0,0],tR:.3}; // knee-up check: thigh level in front, shin straight down, gloves tight at the head
-P.catchJ={sL:[-.55,.2,.55],eL:1.3,sR:[-.95,-.55,-.3],eR:1.25,ch:[.06,.5,0],pv:[0,.15,0],kL:.45,kR:.45,hd:[.1,.3,0]}; // catch: left arm under the shin at the left hip, right glove on top near the knee
-P.catchRel=Object.assign({},P.catchJ,{sL:[-1.3,.1,.4],eL:.7,sR:[-.45,.6,.65],eR:2.6}); // release: left arm throws the leg off, right glove cocked by the ear
+P.catchJ={sL:[-.25,.1,.1],eL:1.75,sR:[-.5,.55,-.05],eR:1.8,ch:[.06,.5,0],pv:[0,.15,0],kL:.45,kR:.45,hd:[.1,.3,0]}; // catch: left forearm cradles the shin at the left hip, right glove comes across on top (arms tight, never flung wide)
+P.catchRel=Object.assign({},P.catchJ,{sL:[-1.0,.05,.12],eL:.55,sR:[-.45,.6,.65],eR:2.6}); // release: left arm throws the leg off, right glove cocked by the ear
 const m=(...a)=>Object.assign({},...a);
 const MOVES={
   jab:{pose:'nathan',yaw:-.16,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
