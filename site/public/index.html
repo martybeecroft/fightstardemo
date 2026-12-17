@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FSC MMA Mind">
 <meta property="og:title" content="FSC MMA Mind: train against Fightstar's best">
-<meta property="og:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 10 Fightstar fighters. Free to join, 10,000 places.">
+<meta property="og:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 9 Fightstar fighters. Free to join, 10,000 places.">
 <meta property="og:url" content="https://fsc-fighter-mind.netlify.app/">
 <meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="FSC MMA Mind: train against Fightstar's best">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FSC MMA Mind: train against Fightstar's best">
-<meta name="twitter:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 10 Fightstar fighters. Free to join, 10,000 places.">
+<meta name="twitter:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 9 Fightstar fighters. Free to join, 10,000 places.">
 <meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
 <script src="a/share.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1108,7 +1108,7 @@ summary{padding:12px 0;min-height:48px;align-items:center}
 #demo .car3::after{content:"";position:absolute;left:50%;bottom:38px;width:min(70%,640px);height:46px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(87,233,246,.32),transparent 70%);filter:blur(10px);pointer-events:none}
 #demo .c3-stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 28%}
 #demo .c3-ring{position:absolute;left:50%;top:44px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.22,.61,.36,1);will-change:transform}
-#demo .c3{position:absolute;inset:0;display:block;transform:rotateY(calc(var(--i) * 36deg)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #3a3a44;background:#111;transition:border-color .4s,box-shadow .6s;cursor:pointer}
+#demo .c3{position:absolute;inset:0;display:block;transform:rotateY(calc(var(--i) * 40deg)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #3a3a44;background:#111;transition:border-color .4s,box-shadow .6s;cursor:pointer}
 #demo .c3::before{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:.6;transition:opacity .7s ease;pointer-events:none}
 #demo .c3.near::before{opacity:.3}
 #demo .c3.front::before{opacity:0}
@@ -1804,7 +1804,7 @@ footer .f-by img{height:22px;width:auto}
 #demo .done-st b{font:700 22px/1 var(--disp);text-transform:uppercase}
 #demo .done-st span{color:var(--soft);font-size:15px}
 #demo .done-st em{font-style:normal;color:var(--cyan);font-weight:700}
-/* Desktop: keep the home summary in view while the 10 moves scroll past */
+/* Desktop: keep the home summary in view while the 9 moves scroll past */
 @media(min-width:900px){#demo .cols>.stick{position:sticky;top:calc(var(--hdr,0px) + 84px)}}
 /* Move picker: tighter on phones, no dead space */
 @media(max-width:640px){#demo .sp-h,#demo .ch-h{margin-bottom:6px}}
@@ -1999,7 +1999,7 @@ footer .f-by img{height:22px;width:auto}
         <div>
           <p class="eye">New from Fightstar · FSC MMA Mind Season One</p>
           <h2 class="h h1" id="promo-h" style="font-size:clamp(44px,6.6vw,88px)">Train against <span class="blue">Fightstar's best</span></h2>
-          <p class="lead">Join season one and shoot your training on your phone. The FSC MMA Mind, one AI built from the techniques of 10 FightStar fighters, scores every clip, tells you what to fix, and puts you on the leaderboard. Top the leaderboard and win two backstage passes to Fightstar's next event at The O2 in 2027.</p>
+          <p class="lead">Join season one and shoot your training on your phone. The FSC MMA Mind, one AI built from the techniques of 9 FightStar fighters, scores every clip, tells you what to fix, and puts you on the leaderboard. Top the leaderboard and win two backstage passes to Fightstar's next event at The O2 in 2027.</p>
           <div class="ctas">
             <a class="btn bl" href="#fighter-mind" data-signin="up">Sign up</a>
             <a class="btn demo" href="#demo">Try the logged-in demo</a>
@@ -2011,7 +2011,7 @@ footer .f-by img{height:22px;width:auto}
         <div class="p-phone">
           <div class="ph phl" role="img" aria-label="The FSC MMA Mind scoring a head kick 8.7 out of 10"><video src="a/v_karson.mp4" poster="a/t_karson.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><img src="a/app_score_live.png" alt=""></div>
           <div class="chip c1"><strong>#755</strong><span>Your rank<br>of 3,847</span></div>
-          <div class="chip c2"><strong>60.7</strong><span>Your total<br>out of 100</span></div>
+          <div class="chip c2"><strong>60.7</strong><span>Your total<br>out of 90</span></div>
         </div>
       </div>
 
@@ -2019,13 +2019,13 @@ footer .f-by img{height:22px;width:auto}
         <h3 class="h h3">Shoot it. Upload it. <span class="blue">Get scored.</span></h3>
         <ol><li><b>1</b><span><strong>Shoot it</strong>Pick a move. Film it with your whole body in shot.</span></li><li><b>2</b><span><strong>Upload</strong>Send it to the FSC MMA Mind.</span></li><li><b>3</b><span><strong>Get scored</strong>Every move out of 10, with the fix.</span></li><li><b>4</b><span><strong>Top the table</strong>Highest total out of 100 at the close wins backstage.</span></li></ol>
       </div>
-      <div class="p-row"><h3 class="h h3">The fighters behind the Mind</h3><span class="mock" style="margin-right:96px">The FightStar MMA Mind is made from the techniques of ten FightStar fighters.</span></div>
+      <div class="p-row"><h3 class="h h3">The fighters behind the Mind</h3><span class="mock" style="margin-right:96px">The FightStar MMA Mind is made from the techniques of nine FightStar fighters.</span></div>
       <div class="car"><div class="track" id="pf" tabindex="0" aria-label="Fighters"></div><button class="cprev" type="button" aria-label="Previous fighters">‹</button><button class="cnext" type="button" aria-label="Next fighters">›</button></div>
 
       <div class="p-feat">
-        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><h3 class="h h3">Get scored</h3><p>Every move scored out of 10 against the Top 10 benchmark, with the fix.</p></div></div>
+        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><div><h3 class="h h3">Get scored</h3><p>Every move scored out of 10 against the Top 9 benchmark, with the fix.</p></div></div>
         <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg></i><div><h3 class="h h3">Challenge your mates</h3><p>Compare scores move by move and dare them to beat yours.</p></div></div>
-        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><h3 class="h h3">Climb the leaderboard</h3><p>One season table: your best on each move, out of 100. Top of the table at the close wins backstage.</p></div></div>
+        <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><h3 class="h h3">Climb the leaderboard</h3><p>One season table: your best on each move, out of 90. Top of the table at the close wins backstage.</p></div></div>
       </div>
 
       <div class="p-prize">
@@ -2155,7 +2155,7 @@ footer .f-by img{height:22px;width:auto}
         <div class="so-only">
           <p class="eye">FSC MMA Mind · Season one</p>
           <h1 class="h h1">Train against <span class="blue">Fightstar's best</span></h1>
-          <p class="lead">Shoot your training on your phone. The FSC MMA Mind, built from the techniques of 10 Fightstar fighters, scores every clip out of 10, tells you what to fix, and ranks you against everyone else. Season one: 10 techniques to beat. Free to join.</p>
+          <p class="lead">Shoot your training on your phone. The FSC MMA Mind, built from the techniques of 9 Fightstar fighters, scores every clip out of 10, tells you what to fix, and ranks you against everyone else. Season one: 9 techniques to beat. Free to join.</p>
           <div class="ctas"><button class="btn bl" type="button" data-signin="up">Sign up</button><a class="btn demo" href="#demo">Try the logged-in demo</a></div>
         </div>
         <div class="si-only">
@@ -2164,8 +2164,8 @@ footer .f-by img{height:22px;width:auto}
           <p class="lead" id="hi-line">Upload today's session and chase that 10/10.</p>
           <div class="dash">
             <div><b id="d-rank">#755</b><span>Season rank</span></div>
-            <div><b>60.7</b><span>Season total /100</span></div>
-            <div><b>7/10</b><span>Moves scored</span></div>
+            <div><b>60.7</b><span>Season total /90</span></div>
+            <div><b>7/9</b><span>Moves scored</span></div>
             <div><b>10.0</b><span>Best score</span></div>
           </div>
           <div class="ctas"><button class="btn bl" type="button" data-toast="Upload opens in the app. This is a mockup.">Upload a session</button><button class="btn gh" type="button" data-toast="Share with friends opens in the app. This is a mockup.">Share with friends</button></div>
@@ -2191,11 +2191,11 @@ footer .f-by img{height:22px;width:auto}
   <section class="fm-band" id="fi">
     <div class="wrap">
       <p class="eye">The fighters behind the Mind</p>
-      <h2 class="h h2">One Mind. <span class="blue">10 fighters.</span></h2>
-      <p class="lead">The FSC MMA Mind is made from the techniques of ten Fightstar fighters. Each one brings a signature technique to season one's Top 10.</p>
-      <ol class="flist" id="fl" aria-label="The 10 fighters"></ol>
+      <h2 class="h h2">One Mind. <span class="blue">9 fighters.</span></h2>
+      <p class="lead">The FSC MMA Mind is made from the techniques of nine Fightstar fighters. Each one brings a signature technique to season one's Top 9.</p>
+      <ol class="flist" id="fl" aria-label="The 9 fighters"></ol>
       <div class="fl-cta"><p><b>Think you can match them?</b> Pick a move, film it, and get your score out of 10.</p><button class="btn bl so-only" type="button" data-signin="up">Sign up and try a move</button><a class="btn bl si-only" href="#demo/moves">Choose a move</a></div>
-      <p class="mock" style="margin-top:12px">Mockup: fighters, moves and clips come from the FSC fighter videos and their technical breakdown. The double-leg takedown and its fighter are still placeholders.</p>
+      <p class="mock" style="margin-top:12px">Mockup: fighters, moves and clips come from the FSC fighter videos and their technical breakdown.</p>
     </div>
   </section>
 
@@ -2203,9 +2203,9 @@ footer .f-by img{height:22px;width:auto}
     <div class="wrap">
       <div class="row" style="margin-bottom:0"><div><p class="eye">Leaderboard</p><h2 class="h h2">Who's top of <span class="blue">the card?</span></h2></div></div>
       <div class="lb-ctrl">
-        <div class="lb-l"><div class="seg" id="lb-mind"><button class="on" data-m="all">Overall</button></div><span class="mock">Season one · total across the Top 10 techniques</span></div>
+        <div class="lb-l"><div class="seg" id="lb-mind"><button class="on" data-m="all">Overall</button></div><span class="mock">Season one · total across the Top 9 techniques</span></div>
       </div>
-      <div class="tbl"><table><thead><tr><th>#</th><th>Fighter</th><th class="hide-s">Best move</th><th class="n">Moves</th><th class="n">Total /100</th></tr></thead><tbody id="lb-body"></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Fighter</th><th class="hide-s">Best move</th><th class="n">Moves</th><th class="n">Total /90</th></tr></thead><tbody id="lb-body"></tbody></table></div>
       <p class="mock" style="margin-top:12px">Sample data for the mockup.</p>
     </div>
   </section>
@@ -2226,7 +2226,7 @@ footer .f-by img{height:22px;width:auto}
           </ul>
           <div class="entries">
             <div class="si-only"><strong>#14</strong></div>
-            <div><b class="si-only">Your overall rank</b><b class="so-only">How to win</b><br><small style="color:var(--fs)">Finish top of the overall leaderboard (best scores on all 10 moves, out of 100) at 11:59pm on 28 Feb 2027. A tie at the top is settled by a draw.</small></div>
+            <div><b class="si-only">Your overall rank</b><b class="so-only">How to win</b><br><small style="color:var(--fs)">Finish top of the overall leaderboard (best scores on all 9 moves, out of 90) at 11:59pm on 28 Feb 2027. A tie at the top is settled by a draw.</small></div>
             <button class="btn cy sm so-only" type="button" data-signin="up" style="margin-left:auto">Sign up</button>
           </div>
           <p class="capline" data-cap="ends" style="margin-top:10px"></p><p class="mock" style="margin-top:4px">Event date in 2027 to be confirmed by Fightstar.</p>
@@ -2272,7 +2272,7 @@ footer .f-by img{height:22px;width:auto}
     <div class="dr-g">
       <button data-dr="start">1 · MMA Mind page</button>
       <button data-dr="register">Plan B · Pre-register (/register)</button>
-      <button data-dr="moves">2 · The 10 moves</button>
+      <button data-dr="moves">2 · The 9 moves</button>
       <button data-dr="move">2 · Move page</button>
       <button data-dr="signup">3 · Sign up</button>
       <button data-dr="film">4 · Film guide</button>
@@ -2324,15 +2324,15 @@ footer .f-by img{height:22px;width:auto}
         <h2 id="t3">3. Season one</h2>
         <ul>
           <li>Season one runs from launch (date to be confirmed) until 11:59pm UK time on 28 February 2027. Uploads and scores after that time do not count.</li>
-          <li>The FSC MMA Mind scores your clips against 10 techniques ("the Top 10"), each taken from a Fightstar fighter.</li>
-          <li>Each technique is scored out of 10, so the maximum season total is 100.</li>
+          <li>The FSC MMA Mind scores your clips against 9 techniques ("the Top 9"), each taken from a Fightstar fighter.</li>
+          <li>Each technique is scored out of 10, so the maximum season total is 90.</li>
           <li>We may pause or end the season early, or change the techniques, if we need to for technical, safety or legal reasons. We will tell you if we do.</li>
         </ul>
 
         <h2 id="t4">4. Uploading your training clips</h2>
         <ul>
           <li>Clips must be 60 seconds or shorter and no larger than 100MB, in MP4 or MOV format.</li>
-          <li>You can upload up to 5 clips per technique per season, 50 in total. All of your clips are kept in your account for the season so you can rewatch them and ask the FSC MMA Mind about each one. Your best score on each technique counts. You can delete any clip at any time; a deleted clip no longer counts towards your score, and it still uses one of your 5 tries.</li>
+          <li>You can upload up to 5 clips per technique per season, 45 in total. All of your clips are kept in your account for the season so you can rewatch them and ask the FSC MMA Mind about each one. Your best score on each technique counts. You can delete any clip at any time; a deleted clip no longer counts towards your score, and it still uses one of your 5 tries.</li>
           <li>Only upload clips of yourself. Do not upload clips showing other people unless they have agreed to it, and never anyone under 18.</li>
           <li>Clips must not contain nudity, violence against others, hateful content, or anything illegal.</li>
         </ul>
@@ -2356,7 +2356,7 @@ footer .f-by img{height:22px;width:auto}
         <h2 id="t9">9. Season one prize</h2>
         <ul>
           <li>The prize is two backstage passes, one for the winner and one for a guest, to Fightstar's next event at The O2, London, in 2027. It includes meeting fighters before the show and backstage access during it. The event date will be confirmed by Fightstar. Travel and accommodation are not included.</li>
-          <li>No purchase is necessary. The winner is the user at the top of the overall leaderboard (their best score on each of the 10 techniques added together, out of 100) when season one closes at 11:59pm UK time on 28 February 2027.</li>
+          <li>No purchase is necessary. The winner is the user at the top of the overall leaderboard (their best score on each of the 9 techniques added together, out of 90) when season one closes at 11:59pm UK time on 28 February 2027.</li>
           <li>If two or more users are tied at the top, the winner is picked at random from those tied.</li>
           <li>We check the winning scores before confirming the winner. Scores from clips that break these terms (for example, someone else performing the technique) are removed.</li>
           <li>We will contact the winner by email within 14 days of the season closing. If they do not reply within 14 days, the prize goes to the next user on the leaderboard.</li>
@@ -2409,7 +2409,7 @@ footer .f-by img{height:22px;width:auto}
         </ul>
 
         <h2 id="p4">4. Your clips and AI analysis</h2>
-        <p>The FSC MMA Mind analyses the movement in your clips to estimate body position and compare it with the Top 10 benchmarks. It does not use facial recognition and does not identify you from your face. We do not use your clips to train AI models unless you separately agree (to be confirmed). Whether body-movement analysis counts as special category data under UK GDPR is to be confirmed by legal review.</p>
+        <p>The FSC MMA Mind analyses the movement in your clips to estimate body position and compare it with the Top 9 benchmarks. It does not use facial recognition and does not identify you from your face. We do not use your clips to train AI models unless you separately agree (to be confirmed). Whether body-movement analysis counts as special category data under UK GDPR is to be confirmed by legal review.</p>
 
         <h2 id="p5">5. Who we share it with</h2>
         <ul>
@@ -2561,8 +2561,7 @@ const F=[
  {id:'f4',sig:'switch',sn:'Switch kick',bm:9.7,n:'Jamie Aryes',k:'Thai fighter',dv:'Muay Thai',img:'ja',p:'55% 25%'},
  {id:'f5',sig:'jab',sn:'1-2 roll',bm:9.8,n:'Nathan Jones',k:'Boxing',dv:'Striker',img:'na',p:'62% 30%'},
  {id:'f6',sig:'hook',sn:'Step-back combo',bm:9.7,n:'Sabir Hussein',k:'Boxing',dv:'Striker',img:'sa',p:'50% 22%'},
- {id:'f7',sig:'body',sn:'Jab to body hook',bm:9.8,n:'Billy Broster',k:'Boxing',dv:'Striker',img:'bb',p:'40% 25%'},
- {id:'f8',sig:'dleg',sn:'Double-leg takedown',bm:9.8,n:'Jamal Okafor',k:'Placeholder until a wrestling clip is filmed',dv:'Wrestler',img:'k',fl:1,p:'40% 10%'}
+ {id:'f7',sig:'body',sn:'Jab to body hook',bm:9.8,n:'Billy Broster',k:'Boxing',dv:'Striker',img:'bb',p:'40% 25%'}
 ];
 const FIMG=f=>`<img src="${IMG[f.img]}" alt="${f.n}" style="object-position:${f.p||'50% 12%'};${f.fl?'transform:scaleX(-1)':''}">`;
 $('#pf').innerHTML=dup(F.map(f=>`<a class="fc sm" href="#fighter-mind" data-jump="fi" data-pick="${f.id}"><span class="fp">${FIMG(f)}</span><span class="dvc">${f.dv}</span><span class="fn"><small>${f.sn}</small><b>${f.n}</b></span></a>`).join(''));
@@ -2575,17 +2574,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-top]');if(
 /* leaderboard */
 const NAMES=['Connor D.','Jordan K.','Marcus T.','Tyrese M.','Kofi A.','Liam P.','Jaylen B.','Harry W.','Yusuf H.','Ollie G.','Kai N.','Femi J.','Dev S.','Reece L.','Ade O.'];
 const CITY=['Glasgow','Manchester','Glasgow','London','London','Manchester','Leeds','Bristol','Birmingham','London','Leeds','Manchester','Manchester','Glasgow','Manchester'];
-const MOVES=['1-2 roll','Step-back combo','Jab to body hook','Jab-cross head kick','Body hook combo','Double-leg takedown'];
-const LBMV=['1-2 roll','Step-back combo','Jab to body hook','Jab-cross head kick','Uppercut combo','Switch kick','Body hook combo','Double-leg takedown','Spinning elbow combo','Flying knee'];
+const MOVES=['1-2 roll','Step-back combo','Jab to body hook','Jab-cross head kick','Body hook combo','Switch kick'];
+const LBMV=['1-2 roll','Step-back combo','Jab to body hook','Jab-cross head kick','Uppercut combo','Switch kick','Body hook combo','Spinning elbow combo','Flying knee'];
 const rnd=s=>{let x=Math.sin(s)*10000;return x-Math.floor(x)};
 const drawLB=()=>{
-  // Season table, same shape as the app: total out of 100 (best score on each of the 10 moves)
-  let rows=NAMES.map((n,j)=>({n,c:CITY[j],mv:LBMV[Math.floor(rnd(31+j)*LBMV.length)],a:j<3?[95,94.5,94.2][j]:+(93.8-(j-3)*0.45-rnd(j+1)*0.3).toFixed(1),t:10}));
+  // Season table, same shape as the app: total out of 90 (best score on each of the 9 moves)
+  let rows=NAMES.map((n,j)=>({n,c:CITY[j],mv:LBMV[Math.floor(rnd(31+j)*LBMV.length)],a:j<3?[85.5,85.1,84.8][j]:+(84.4-(j-3)*0.4-rnd(j+1)*0.27).toFixed(1),t:9}));
   if(S.user){rows.push({n:S.user.name+' (you)',c:'You',mv:'Body hook combo',a:60.7,t:7,me:1})}
   rows.sort((a,b)=>b.a-a.a);
   const show=rows.slice(0,10);const mi=rows.findIndex(r=>r.me);
   if(mi>=10)show.push(rows[mi]);
-  $('#lb-body').innerHTML=show.map(r=>{const i=r.me?755:rows.indexOf(r)+1;return `<tr class="${r.me?'me':''} ${i<4?'top'+i:''}"><td class="rk">${i}</td><td><div class="who"><span class="av">${esc(r.n[0])}</span><div>${esc(r.n)}<small>${esc(r.c)}</small></div></div></td><td class="hide-s">${r.mv}</td><td class="n">${r.t}/10</td><td class="n"><b>${r.a.toFixed(1)}</b></td></tr>`}).join('');
+  $('#lb-body').innerHTML=show.map(r=>{const i=r.me?755:rows.indexOf(r)+1;return `<tr class="${r.me?'me':''} ${i<4?'top'+i:''}"><td class="rk">${i}</td><td><div class="who"><span class="av">${esc(r.n[0])}</span><div>${esc(r.n)}<small>${esc(r.c)}</small></div></div></td><td class="hide-s">${r.mv}</td><td class="n">${r.t}/9</td><td class="n"><b>${r.a.toFixed(1)}</b></td></tr>`}).join('');
 };
 const segs=(id,key,attr)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));S[key]=b.dataset[attr];drawLB()});
 segs('#lb-mind','mind','m');
@@ -2622,7 +2621,7 @@ $('#chal-b')&&$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up')
   shareChallenge(MOVES[S.move],MY[S.move],()=>{MATES.push({n:null,mv:S.move,t:null});drawM()})});
 
 /* how + more minds */
-$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 10 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 10 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Climb the table','Your best on all 10 moves makes a total out of 100. Top the table on 28 Feb to win backstage at The O2.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
+$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 9 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 9 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Climb the table','Your best on all 9 moves makes a total out of 90. Top the table on 28 Feb to win backstage at The O2.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
  .map((s,i)=>`<div><img src="${s[0]}" alt="${s[1]} screen"><span style="color:var(--cyan);font:700 17px/1 var(--fd)">Step ${i+1}</span><h3 class="h h3">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const drawX=()=>{};
 
@@ -2659,7 +2658,7 @@ const paintUser=()=>{
   if(S.user){
     $('#acct-in').innerHTML=`<span class="av">${esc(S.user.name[0].toUpperCase())}</span><span class="nm">${esc(S.user.name)}</span><button class="btn gh sm" type="button" id="logout">Log out</button>`;
     $('#hi-name').textContent=S.user.name;$('#me-av').textContent=S.user.name[0].toUpperCase();$('#mate-sub').dataset.me=S.user.name;
-    $('#hi-line').textContent=`Season one: 10 techniques to beat. Upload today's session and chase that 10/10.`;
+    $('#hi-line').textContent=`Season one: 9 techniques to beat. Upload today's session and chase that 10/10.`;
     $('#acct-in').style.display='flex';$('#acct-in').style.alignItems='center';$('#acct-in').style.gap='10px';
   } else $('#acct-in').innerHTML='';
   drawLB();
@@ -2700,12 +2699,12 @@ const scrollToSel=()=>{const s=$('#fl .fc.sel:not([data-clone])');if(s)$('#fl').
 <script>
 /* ===== FSC MMA Mind demo (guided flow v2). Sample data only; nothing leaves the browser. ===== */
 (()=>{'use strict';
-/* The 10 moves. Copied from ../index.html (const M). Sample data. */
+/* The 9 moves. Copied from ../index.html (const M). Sample data. */
 const M=[
  {id:"jab",fn:"Nathan Jones",fk:"",fi:'nathan',ff:0,fp:'62% 30%',bm:9.8,why:"Nathan throws the one-two, rolls under the hook that comes back, and punches straight back out of the roll. The defence flows into the attack with no pause.",stp:["Jab and cross straight down the centre line", "Bend the knees to roll under the hook", "Come up firing the jab, then the cross"],mis:"Leaning back or shelling up behind the gloves, instead of dropping under the punch with the legs.",n:"1-2 roll",c:"Striking",clip:'nathan',dur:4.8,s:8.9,m:[9.2, 8.8, 8.6, 8.4, 9.0],ago:"3 days ago",
   fb:"Sharp one-two. On the roll you bend at the waist, so your head comes up out of position for the counter.",fix:"Bend your knees to drop under the hook. Your head dips on your left, travels under the punch and comes up on your right, eyes on the target.",drill:"3 rounds of 2 minutes on the pads: 1-2, roll under the hook, 1-2. Have your partner throw the hook every time.",k:"{F} uses the weight left over from the cross to start the roll, so the defence is part of the combo.",
   tags:[[0.45, "HAND SPEED 92%", 1, "58%", "30%"], [2.75, "ROLL FROM THE WAIST", 0, "40%", "18%"]],marks:[[0.45, "Jab out", 1], [0.8, "Cross turns over", 1], [2.75, "Roll", 0], [3.1, "Counter jab", 1]]},
- {id:"hook",fn:"Sabir Hussein",fk:"",fi:'sabir',ff:0,fp:'50% 22%',bm:9.7,why:"Sabir steps in behind a left hook, then steps back behind two jabs. Anyone who follows him in walks onto the cross.",stp:["Step in and land the hook as the foot lands", "Step back, jab as the lead foot settles", "Twice, then the cross meets them coming in"],mis:"Leaning in to reach with the jab while stepping back, instead of staying upright over your base.",n:"Step-back combo",c:"Striking",clip:'sabir',dur:2.9,s:8.2,m:[8.6, 7.8, 8.4, 8.1, 8.7],ago:"3 days ago",
+ {id:"hook",fn:"Sabir Hussein",fk:"",fi:'sabir',ff:0,fp:'50% 22%',bm:9.7,why:"Sabir steps in behind a left elbow, then steps back behind two jabs. Anyone who follows him in walks onto the cross.",stp:["Step in and land the elbow as the foot lands", "Step back, jab as the lead foot settles", "Twice, then the cross meets them coming in"],mis:"Leaning in to reach with the jab while stepping back, instead of staying upright over your base.",n:"Step-back combo",c:"Striking",clip:'sabir',dur:2.9,s:8.2,m:[8.6, 7.8, 8.4, 8.1, 8.7],ago:"3 days ago",
   fb:"Good hook off the step. On the step-back jabs you lean forward to reach, so your weight never loads the back leg.",fix:"Stay upright as you step back. Land the jab as the lead foot settles, with your weight on the rear leg ready for the cross.",drill:"4 rounds of 2 minutes down the gym: step back and jab, step back and jab, cross.",k:"{F} uses the two step-back jabs to draw you forward, then the cross meets you as you come in.",
   tags:[[0.25, "HIP TURN ✓", 1, "30%", "62%"], [1.65, "LEANING IN", 0, "52%", "34%"]],marks:[[0.25, "Step-in hook", 1], [1.65, "Leans on the jab", 0], [2.45, "Cross on the way in", 1]]},
  {id:"body",fn:"Billy Broster",fk:"",fi:'broster',ff:0,fp:'40% 25%',bm:9.8,why:"Billy's jab brings the guard up, then he drops his level and digs a right hook into the ribs. Next rep he doubles the left hook to the body.",stp:["Step out and land the jab as the foot settles", "Level change from the knees, not the waist", "Fire the hip into the body hook, elbow tight"],mis:"Bending at the waist so your head drops forward, and letting the elbow swing wide.",n:"Jab to body hook",c:"Striking",clip:'broster',dur:3.4,s:8.4,m:[8.3, 8.6, 8.4, 7.9, 8.8],ago:"2 days ago",
@@ -2723,9 +2722,6 @@ const M=[
  {id:"shadow",fn:"Tom Mullen",fk:"",fi:'mullen',ff:0,fp:'45% 20%',bm:9.9,why:"Jab, cross, dip, left hook to the body, left hook to the head, cross. What makes Tom's a 9.9 is that his hands are home before the next rep.",stp:["Jab and cross set the range", "Dip the left knee, fire the body hook", "Double up to the head, finish with the cross", "Hands back in guard"],mis:"Dropping your level by bending at the waist, and bringing the hand back between the two hooks.",n:"Body hook combo",c:"Striking",clip:'mullen',dur:8.0,s:10.0,m:[10, 10, 9.9, 10, 9.8],ago:"yesterday",p10:true,
   fb:"That's a 10. Jab, cross, body, head, cross, and you're back in stance with your hands up. Post it.",fix:"Nothing to fix. Now keep it this sharp when you're tired: film it again at the end of a session.",drill:"Same combo at a quicker tempo: 3 rounds of 2 minutes.",k:"That's exactly how {F} finishes his combos: hands home, weight 50/50, ready for the next rep.",
   tags:[[1.35, "FLOW 100%", 1, "58%", "26%"], [2.5, "GUARD 98%", 1, "30%", "62%"]],marks:[[0.65, "Jab", 1], [1.35, "Body hook", 1], [1.9, "Cross", 1], [2.5, "Hands home", 1], [6.85, "Head hook", 1]]},
- {id:'dleg',fn:"Jamal Okafor",fk:"\u201cThe Engine\u201d",fi:'kenu',ff:1,fp:'40% 10%',bm:9.8,why:"Jamal times the double-leg off the opponent's jab, so they're already moving forward into the shot.",stp:["Level change before the step", "Penetration step between their feet", "Head on the chest, drive through"],mis:"Reaching with the arms before the level change, and the head on the outside.",n:'Double-leg takedown',c:'Wrestling',clip:'dleg',s:9.1,m:[9.3,9.0,9.2,8.6,9.4],ago:'4 days ago',
-  fb:"Great penetration step. Drive with your head on their chest, not to the side.",fix:"Head in the middle of their chest, hands behind the knees, and run your feet through.",drill:"Penetration steps down the mat: 4 lengths, then 10 shots on a partner.",k:"{F} shoots when they throw the jab. Time the level change off their punch.",
-  tags:[[0.6,'LEVEL CHANGE ✓',1,'54%','30%'],[1.4,'DRIVE 93%',1,'30%','62%']],marks:[[0.6,'Penetration step',1],[1.4,'Drive',1],[2.4,'Head to the side',0]]},
  {id:"gnp",fn:"Tom Mullen",fk:"",fi:'mullen',ff:0,fp:'45% 20%',bm:9.6,why:"Tom builds the spin off the body hook. His lead hand reaches out to measure, he turns on the balls of both feet, and the point of the elbow lands at head height.",stp:["Left body hook starts the rotation", "Head turns first to find the target", "Elbow lands, unwind back to stance"],mis:"Spinning without looking, and stepping across so the turn is slow and easy to read.",n:"Spinning elbow combo",c:"Striking",clip:'elbow',dur:8.0,s:7.4,m:[7.6, 7.2, 7.0, 7.4, 8.1],ago:"4 days ago",
   fb:"Good rotation. Your head turns late, so the elbow arrives before you've found the target.",fix:"Turn your head first and look over your right shoulder. Keep your feet wide and turn on the balls of both feet.",drill:"Slow spins on the bag: 3 x 10, freezing at impact with your eyes on the target.",k:"{F} sets up the spin with the body hook, so the turn has already started.",
   tags:[[3.25, "ROTATION ✓", 1, "54%", "28%"], [5.7, "HEAD LATE", 0, "30%", "64%"]],marks:[[3.25, "Body hook", 1], [5.7, "Head turns late", 0], [6.05, "Elbow lands", 1]]},
@@ -2751,7 +2747,7 @@ const isDesk=()=>matchMedia('(min-width:900px)').matches;
 /* ---------- season (server rules, mocked) ---------- */
 const SEASON={end:Date.UTC(2027,1,28,23,59,0),cap:10000,taken:3847,links:10000,linksUsed:4212,players:3847};
 const daysLeft=()=>Math.max(0,Math.ceil((SEASON.end-Date.now())/864e5));
-const LIM={tries:5,season:50,mb:100,sec:60};
+const LIM={tries:5,season:45,mb:100,sec:60};
 
 /* ---------- state ---------- */
 const KEY='fscfm-v2';
@@ -2783,7 +2779,7 @@ const linksLeft=()=>SEASON.links-SEASON.linksUsed-S.linksUsed;
 
 /* rank model: ~3,847 players on the season table */
 const N=SEASON.players;
-const rankFor=t=>t<=0?null:Math.max(1,Math.min(N,Math.round(N*Math.pow(Math.max(0,1-t/95),1.6))+1));
+const rankFor=t=>t<=0?null:Math.max(1,Math.min(N,Math.round(N*Math.pow(Math.max(0,1-t/85.5),1.6))+1));
 const totalAt=r=>95*(1-Math.pow(Math.max(0,(r-1)/N),1/1.6));
 const NMV=Math.round(N*.55);
 const rankMove=s=>s==null?null:Math.max(1,Math.min(NMV,Math.round(NMV*Math.pow(Math.max(0,1-s/10.15),1.25))+1));
@@ -2818,7 +2814,7 @@ function mindAnswer(q,m,a){
   if(/\bbet|odds|gambl/.test(s)) return "I don't do betting. I'm here to help you train.";
   if(/drill|practi|train|session/.test(s)) return m.drill;
   if(/how does|pro do|benchmark|fighter/.test(s)||s.includes(F.toLowerCase())) return k;
-  if(/#1|top|rank|win|leader|table/.test(s)) return a?`Your best on this move is ${f1(best(m.id))}. Every 0.1 you add to any move is 0.1 on your total, so fix your lowest sub-score first.`:`Whoever is top of the overall table at 11:59pm on 28 Feb wins. Your best score on each of the 10 moves adds up to your total out of 100.`;
+  if(/#1|top|rank|win|leader|table/.test(s)) return a?`Your best on this move is ${f1(best(m.id))}. Every 0.1 you add to any move is 0.1 on your total, so fix your lowest sub-score first.`:`Whoever is top of the overall table at 11:59pm on 28 Feb wins. Your best score on each of the 9 moves adds up to your total out of 90.`;
   if(a&&/best|compare/.test(s)){const b=best(m.id),bi=bestIx(m.id);return a.s>=b?`This is your best try on the move so far.`:`Your best is ${f1(b)} on try ${bi+1}. Compared with that, this try lost most on ${MET[a.m.indexOf(Math.min(...a.m))].toLowerCase()}.`}
   if(/fix|better|improve|wrong|mistake/.test(s)) return a?coach(m,a).fix:`Most people lose points here: ${m.mis} ${m.fix}`;
   if(/film|camera|record|angle/.test(s)) return "Prop your phone at waist height, 2 to 3 metres away, so I can see you from head to feet. Just you in shot, in good light.";
@@ -2863,7 +2859,7 @@ function chatHTML(key,m,ai){
   if(!S.chat[key]) S.chat[key]=[{r:'m',t:a?`Try ${ai+1} scored ${f1(a.s)}. ${coach(m,a).fb}`:`Ask me anything about the ${m.n.toLowerCase()} before you film it.`}];
   const chips=a?['How do I fix it?','Give me a drill',`How does ${first(m)} do it?`,'Compare with my best']:['What do most people get wrong?','How should I film it?',`How does ${first(m)} do it?`,'Give me a drill'];
   return `<div class="chat" data-chat="${key}" data-m="${m.id}" data-a="${ai==null?'':ai}">
-    <div class="hd">${MIND}<span class="hdt"><b>FSC MMA Mind</b><small>${a?`Talking about try ${ai+1} · scored ${f1(a.s)}`:`AI coach · built from 10 Fightstar fighters`}</small></span><span class="pwm"><small>Powered by</small><img src="a/minds_logo_white.png" alt="Minds"></span></div>
+    <div class="hd">${MIND}<span class="hdt"><b>FSC MMA Mind</b><small>${a?`Talking about try ${ai+1} · scored ${f1(a.s)}`:`AI coach · built from 9 Fightstar fighters`}</small></span><span class="pwm"><small>Powered by</small><img src="a/minds_logo_white.png" alt="Minds"></span></div>
     <div class="msgs">${S.chat[key].map(msgHTML).join('')}</div>
     <div class="chips">${chips.map(c=>`<button class="chip" data-act="ask" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <form class="ask" data-form="ask"><input name="q" placeholder="Ask the Mind about ${a?'this try':'this move'}" autocomplete="off" aria-label="Your question"><button class="btn sm mindb" type="submit">Send</button></form>
@@ -2879,17 +2875,17 @@ function prizeHTML(mini){
 /* ---------- views ---------- */
 const V={};
 
-/* Pick a move: a 3D carousel of all 10 moves, each card playing the fighter's clip */
+/* Pick a move: a 3D carousel of all 9 moves, each card playing the fighter's clip */
 const CAR={k:0,a:0,t:null,idle:0,size:null};
 const carDim=()=>matchMedia('(max-width:640px)').matches?{w:240,h:152,f:1.02}:matchMedia('(max-width:1000px)').matches?{w:340,h:214,f:1.02}:{w:420,h:262,f:1.02};
-const carMod=k=>((k%10)+10)%10;
+const carN=()=>M.length,carDeg=()=>360/carN(),carMod=k=>((k%carN())+carN())%carN(),carD=x=>{const n=carN(),h=Math.floor(n/2);return((x%n)+n+h)%n-h};
 /* Choose your move: a game-style select screen. The wheel only turns when the user turns it. */
-const DIFF={jab:1,hook:1,body:2,round:2,teep:1,switch:2,shadow:3,dleg:3,gnp:2,knee:2};
+const DIFF={jab:1,hook:1,body:2,round:2,teep:1,switch:2,shadow:3,gnp:2,knee:2};
 V.moves=()=>{
   const u=!!S.user;
   return {title:'Choose your move',after:carInit,html:`<div class="selscr">
     <div class="wrap sel-top">
-      ${u&&scoredN()?`<p class="sel-step">Total <b>${f1(total())}</b>/100 · #${n0(myRank())}</p>`:''}
+      ${u&&scoredN()?`<p class="sel-step">Total <b>${f1(total())}</b>/90 · #${n0(myRank())}</p>`:''}
       <h1 class="h sel-h">Choose your move</h1>
     </div>
     ${carHTML()}
@@ -2898,8 +2894,8 @@ V.moves=()=>{
 };
 function carHTML(){
   const u=!!S.user;
-  return `<section class="car3" id="car3" tabindex="0" aria-roledescription="carousel" aria-label="The 10 moves. Left and right arrows to browse, Enter to select.">
-      <div class="c3-stage"><div class="c3-ring" id="c3ring">${M.map((m,i)=>{const b=best(m.id);return `<div class="c3" data-ci="${i}" style="--i:${i}" role="group" aria-roledescription="slide" aria-label="${i+1} of 10: ${esc(m.n)}">
+  return `<section class="car3" id="car3" tabindex="0" aria-roledescription="carousel" aria-label="The 9 moves. Left and right arrows to browse, Enter to select.">
+      <div class="c3-stage"><div class="c3-ring" id="c3ring">${M.map((m,i)=>{const b=best(m.id);return `<div class="c3" data-ci="${i}" style="--i:${i}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${M.length}: ${esc(m.n)}">
         <video muted loop playsinline preload="none" poster="${THUMB(m)}" data-src="${CLIP(m.clip)}"></video>
         <span class="c3-no">${pad2(i+1)}</span>${u&&b!=null?`<span class="c3-sc ${b>=10?'ten':''}">${f1(b)}</span>`:''}
         <span class="c3-tx"><b>${m.n}</b><small>${esc(m.fn)}</small></span></div>`}).join('')}</div></div>
@@ -2941,7 +2937,7 @@ const CARL={cur:0,raf:0};
 function carPlace(a){
   const ring=$('#c3ring');if(!ring)return;
   const R=parseFloat(getComputedStyle(ring).getPropertyValue('--r'))||600,T=Math.sin(9*Math.PI/180);
-  $$('.c3',ring).forEach(c=>{const th=(+c.dataset.ci*36+a)*Math.PI/180,z=R*(Math.cos(th)-1);
+  $$('.c3',ring).forEach(c=>{const th=(+c.dataset.ci*carDeg()+a)*Math.PI/180,z=R*(Math.cos(th)-1);
     c.style.transform=`translate3d(${(R*Math.sin(th)).toFixed(1)}px,${(z*T).toFixed(1)}px,${z.toFixed(1)}px)`;
     c.style.zIndex=Math.round(1000+z)});
 }
@@ -2955,11 +2951,11 @@ function carTo(a,instant){
 function carSet(k,instant){
   const ring=$('#c3ring');if(!ring)return;
   if(!instant&&carMod(k)!==carMod(CAR.k)&&PHONE()&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
-  CAR.k=k;CAR.a=-k*36;
+  CAR.k=k;CAR.a=-k*carDeg();
   carTo(CAR.a,instant);
   const i=carMod(k);
   $$('.c3',ring).forEach(c=>{
-    let d=((+c.dataset.ci-i)%10+15)%10-5;
+    let d=carD(+c.dataset.ci-i);
     c.classList.toggle('front',d===0);c.classList.toggle('near',Math.abs(d)===1);c.classList.toggle('far',Math.abs(d)===2);
     const v=$('video',c);
     if(Math.abs(d)<=(LITE()?1:2)&&!v.src){v.preload='auto';v.src=v.dataset.src}
@@ -2972,7 +2968,7 @@ function carSet(k,instant){
   const t=$$('button',ro)[i];if(t&&ro.scrollWidth>ro.clientWidth)ro.scrollTo({left:t.offsetLeft-ro.clientWidth/2+t.offsetWidth/2,behavior:instant?'auto':'smooth'});
 }
 function carStep(d){carSet(CAR.k+d)}
-function carGo(i){const cur=carMod(CAR.k);const d=((i-cur)%10+15)%10-5;carSet(CAR.k+d)}
+function carGo(i){const cur=carMod(CAR.k);const d=carD(i-cur);carSet(CAR.k+d)}
 function carPick(){
   const i=carMod(CAR.k),m=M[i],front=$('.c3.front');if(!m||$('.flash'))return;
   if(front)front.classList.add('picked');
@@ -2984,7 +2980,7 @@ function carPick(){
 }
 function carInit(){
   const car=$('#car3'),ring=$('#c3ring');if(!car)return;
-  CAR.size=()=>{const s=carDim();car.style.setProperty('--w',s.w+'px');car.style.setProperty('--h',s.h+'px');car.style.setProperty('--r',Math.round(s.w/2/Math.tan(Math.PI/10)*s.f)+'px')};
+  CAR.size=()=>{const s=carDim();car.style.setProperty('--w',s.w+'px');car.style.setProperty('--h',s.h+'px');car.style.setProperty('--r',Math.round(s.w/2/Math.tan(Math.PI/carN())*s.f)+'px')};
   CAR.size();
   carSet(CAR.k,true);
   let drag=null;
@@ -3018,9 +3014,9 @@ addEventListener('resize',()=>{if(CAR.size&&$('#car3')){CAR.size();carPlace(CARL
 V.move=(id)=>{
   const m=mv(id); if(!m) return V.moves();
   if(carMod(CAR.k)!==ix(id))CAR.k=ix(id);
-  const i=ix(id),t=tries(id),b=best(id),pv=M[(i+9)%10],nx=M[(i+1)%10];
+  const i=ix(id),t=tries(id),b=best(id),pv=M[(i+M.length-1)%M.length],nx=M[(i+1)%M.length];
   const inc=S.user&&S.ch.find(x=>x.inc&&x.mv===id&&!(b>x.them));
-  const titleBlk=`${inc?`<p class="inv-ban"><span class="ai">${esc(inc.who[0])}</span><span><b>${esc(inc.who)} challenged you</b>Beat their ${f1(inc.them)} on this move</span></p>`:''}<p class="eye">Move ${i+1} of 10 · ${m.c}</p><h1 class="h h2">${m.n}</h1>`;
+  const titleBlk=`${inc?`<p class="inv-ban"><span class="ai">${esc(inc.who[0])}</span><span><b>${esc(inc.who)} challenged you</b>Beat their ${f1(inc.them)} on this move</span></p>`:''}<p class="eye">Move ${i+1} of ${M.length} · ${m.c}</p><h1 class="h h2">${m.n}</h1>`;
   return {title:m.n,back:'moves',html:`<div class="wrap page mtop"><div class="cols">
     <div class="stick">
       <div class="vid bleed"><video src="${CLIP(m.clip)}" muted loop playsinline autoplay></video><span class="vlab c">Benchmark · ${esc(m.fn)} · ${f1(m.bm)}</span></div>
@@ -3045,7 +3041,7 @@ function moveCTA(m){
   if(closed()) return `<button class="btn pri full" disabled>Season one has closed</button>`;
   if(!S.user) return `<button class="btn pri full" data-act="try" data-id="${m.id}">Try this move</button><p class="note">Free · 5 tries on each move · only your best counts</p>`;
   if(l<=0) return `<div class="done-st"><b>All 5 tries used</b><span>Your best, <em>${f1(best(m.id))}</em>, counts towards your total.</span></div>`;
-  if(usedAll()>=LIM.season) return `<button class="btn pri full" disabled>All 50 season tries used</button>`;
+  if(usedAll()>=LIM.season) return `<button class="btn pri full" disabled>All ${LIM.season} season tries used</button>`;
   return `<button class="btn pri full" data-act="try" data-id="${m.id}">${t.length?`Try again · ${l} left`:'Try this move'}</button><p class="note">${t.length?'Only your best score counts':'5 tries · a failed upload never uses one'}</p>`;
 }
 
@@ -3055,7 +3051,7 @@ V.film=(id)=>{
   const stop=(h,p)=>({title:'Set up your shot',back:'move/'+id,html:`<div class="wrap page narrow"><h1 class="h h2">${h}</h1><p class="lead">${p}</p><button class="btn pri" data-to="home">Back to Home</button></div>`});
   if(closed()) return stop('Season one has closed','Uploads closed at 11:59pm (UK time) on 28 Feb 2027. Your scores and clips are still here to watch.');
   if(l<=0) return stop('No tries left',`You've used all 5 tries on the ${m.n.toLowerCase()}. Your best, ${f1(best(id))}, counts.`);
-  if(usedAll()>=LIM.season) return stop('No tries left',"You've used all 50 tries this season.");
+  if(usedAll()>=LIM.season) return stop('No tries left',"You've used all ${LIM.season} tries this season.");
   return {title:'Set up your shot',back:'move/'+id,html:`<div class="wrap page"><div class="cols">
     <div class="stick">
       <p class="eye c">${m.n} · try ${t.length+1} of 5</p>
@@ -3094,7 +3090,7 @@ V.clip=(id,n)=>{
   else if(ctx) badge=ctx.prevBest==null?'<span class="badge first">Your first score on this move</span>':a.s>ctx.prevBest?`<span class="badge pb">New personal best · +${f1(a.s-ctx.prevBest)}</span>`:`<span class="badge">Your best is still ${f1(ctx.prevBest)}</span>`;
   else badge=isBest?'<span class="badge">Your best on this move</span>':`<span class="badge">Your best is ${f1(b)} (try ${bi+1})</span>`;
   const tot=total(),rk=myRank(),gap=m.bm-a.s;
-  const tDelta=ctx&&tot>ctx.prevTotal?`<em class="up">+${f1(tot-ctx.prevTotal)} on your total</em>`:`<em>${scoredN()} of 10 moves scored</em>`;
+  const tDelta=ctx&&tot>ctx.prevTotal?`<em class="up">+${f1(tot-ctx.prevTotal)} on your total</em>`:`<em>${scoredN()} of ${M.length} moves scored</em>`;
   const rDelta=ctx?(ctx.prevRank==null?'<em class="up">You\'re on the table</em>':rk<ctx.prevRank?`<em class="up">↑ ${n0(ctx.prevRank-rk)} places</em>`:'<em>No change</em>'):`<em>of ${n0(N)} players</em>`;
   const bad=MK.find(x=>!okM(x));
   const l=left(id),nx=nextUntried();
@@ -3174,13 +3170,13 @@ V.home=()=>{
     lcol=`<div class="card"><p class="eye c">Start here</p><h2 class="h h3">Get your first score</h2><p class="muted sm">Three steps. About five minutes.</p>
       <ol class="check"><li class="done"><i></i><span>Sign up</span></li><li class="${UP?'done':''}"><i></i><span>Pick a move and watch the fighter</span></li><li><i></i><span>Film it and upload</span></li></ol>
       <p class="tipline">New to this? Start with the <b>1-2 roll</b>. It's the easiest move to film.</p>
-      <div class="btns"><button class="btn pri full" data-to="move/jab">Start with the 1-2 roll</button><button class="lnk" data-to="moves" style="align-self:center">See all 10 moves</button></div></div>`;
+      <div class="btns"><button class="btn pri full" data-to="move/jab">Start with the 1-2 roll</button><button class="lnk" data-to="moves" style="align-self:center">See all 9 moves</button></div></div>`;
     rcol=`${prizeHTML(false).replace('class="prize"','class="prize" style="grid-template-columns:1fr"')}`;
   } else {
     const ns=nextStep();
-    lcol=`<div class="card prog"><div class="top2"><div><p class="eye" style="margin-bottom:6px">Your total</p><span class="tot">${f1(tot)}<span>/100</span></span></div><div class="rk"><b>#${n0(rk)}</b><small>of ${n0(N)}</small>${delta}</div></div>
+    lcol=`<div class="card prog"><div class="top2"><div><p class="eye" style="margin-bottom:6px">Your total</p><span class="tot">${f1(tot)}<span>/90</span></span></div><div class="rk"><b>#${n0(rk)}</b><small>of ${n0(N)}</small>${delta}</div></div>
       <div class="segs">${M.map(m=>{const b=best(m.id)||0;return `<i class="${b>=10?'ten':''}" style="--v:${b/10}" title="${esc(m.n)}"></i>`}).join('')}</div>
-      <p class="muted sm">${sc} of 10 moves scored · ${usedAll()} of 50 tries used</p></div>
+      <p class="muted sm">${sc} of ${M.length} moves scored · ${usedAll()} of ${LIM.season} tries used</p></div>
       <div class="card next"><p class="eye c">${ns.eye}</p><h2 class="h h3">${ns.t}</h2><p>${ns.b}</p>${ns.btn?`<button class="btn pri full" data-to="${ns.go}">${ns.btn}</button>`:''}</div>
       ${!S.prof&&!S.profDone?`<div class="card"><p class="eye">One quick thing</p><h3 class="h h4">Where do you train?</h3><p class="muted sm">So we can show you rivals from your gym. Optional.</p>
         <form class="form" data-form="prof"><label>Gym or club<input name="gym" placeholder="e.g. Fight Factory" autocomplete="organization"></label><label>Level<select name="lvl"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
@@ -3196,15 +3192,15 @@ V.home=()=>{
       <div class="wrap sp-in">
         <p class="sp-eye">FSC MMA Mind · Season one</p>
         <h1 class="sp-h"><span>Welcome,</span><span class="c">${esc(name)}</span></h1>
-        <p class="sp-sub">Meet the FSC MMA Mind: an AI coach built from the signature moves of 10 Fightstar fighters. Film yourself, get scored against the pros, and find out exactly what to fix.</p>
+        <p class="sp-sub">Meet the FSC MMA Mind: an AI coach built from the signature moves of 9 Fightstar fighters. Film yourself, get scored against the pros, and find out exactly what to fix.</p>
         <ol class="sp-steps">
-          <li><b>01</b><strong>Choose your move</strong><span>10 signature moves from Fightstar fighters, from the 1-2 roll to the flying knee.</span></li>
+          <li><b>01</b><strong>Choose your move</strong><span>9 signature moves from Fightstar fighters, from the 1-2 roll to the flying knee.</span></li>
           <li><b>02</b><strong>Film it</strong><span>Phone propped up, whole body in shot. 5 to 20 seconds.</span></li>
           <li><b>03</b><strong>Get your score</strong><span>Out of 10 against the pro, plus the one thing to fix.</span></li>
         </ol>
         <ul class="sp-rules">
           <li><b>5 tries</b> per move. Only your best counts.</li>
-          <li><b>10 moves</b> add up to a total out of 100.</li>
+          <li><b>9 moves</b> add up to a total out of 90.</li>
           <li><b class="g">Top the table</b> on 28 Feb to win backstage at The O2.</li>
         </ul>
         <button class="btn pri sp-go" data-to="moves">${closed()?'See the moves':'Next: choose your move'} <span aria-hidden="true">›</span></button>
@@ -3258,13 +3254,13 @@ V.ranks=()=>{
     ${closed()?`<div class="banner"><div class="wrap"><b>Final table</b>Season one closed at 11:59pm on 28 Feb 2027. A tie at the top is settled by a draw.</div></div>`:''}
     <div class="wrap page"><div class="narrow">
       <p class="eye c">Season one</p><h1 class="h h2">Leaderboard</h1>
-      <div class="seg" role="tablist"><button class="${all?'on':''}" data-act="lbmode" data-v="all" role="tab" aria-selected="${all}">Overall /100</button><button class="${all?'':'on'}" data-act="lbmode" data-v="mv" role="tab" aria-selected="${!all}">By move /10</button></div>
+      <div class="seg" role="tablist"><button class="${all?'on':''}" data-act="lbmode" data-v="all" role="tab" aria-selected="${all}">Overall /90</button><button class="${all?'':'on'}" data-act="lbmode" data-v="mv" role="tab" aria-selected="${!all}">By move /10</button></div>
       ${all?'':`<div class="mchips">${M.map(x=>`<button class="${x.id===m.id?'on':''}" data-act="lbmv" data-v="${x.id}">${x.n}</button>`).join('')}</div>`}
       ${!rk?`<div class="card" style="margin-top:16px"><h3 class="h h4">You're not on the table yet</h3><p class="muted sm" style="margin:4px 0 12px">${all?"Get your first score and you'll appear here.":"Score this move and you'll appear here."}</p>${u?`<button class="btn pri" data-to="${all?'moves':'move/'+m.id}">${all?'Pick a move':'Try the '+m.n.toLowerCase()}</button>`:`<button class="btn pri" data-act="signup">Sign up free</button>`}</div>`:''}
       <div class="lb-h"><span>${rk?'Top 3 and the players around you':'Top 10'}</span><span>${all?'Total':'Best'}</span></div>
       <ol class="lb">${rows}</ol>
       ${pass}
-      <p class="muted sm" style="margin-top:14px">${all?'Your total is your best score on each of the 10 moves, out of 100. Whoever is top at 11:59pm (UK time) on 28 Feb 2027 wins. A tie at the top is settled by a draw.':`Your best score on the ${m.n.toLowerCase()}. Ranks update when a best score changes.`}</p>
+      <p class="muted sm" style="margin-top:14px">${all?'Your total is your best score on each of the 9 moves, out of 90. Whoever is top at 11:59pm (UK time) on 28 Feb 2027 wins. A tie at the top is settled by a draw.':`Your best score on the ${m.n.toLowerCase()}. Ranks update when a best score changes.`}</p>
     </div></div>`};
 };
 
@@ -3312,8 +3308,8 @@ V.c=(code)=>{
   const c=INV[code];
   if(!c) return {title:'Challenge',back:'moves',html:`<div class="wrap page"><div class="narrow inv-bad">
     <p class="eye c">Challenge link</p><h1 class="h h2">This link doesn't work</h1>
-    <p class="lead sm">It may have been copied wrong. Ask your mate to send it again, or join season one and score all 10 moves.</p>
-    <div class="btns" style="margin-top:18px"><button class="btn pri" data-to="moves">See the 10 moves</button></div></div></div>`};
+    <p class="lead sm">It may have been copied wrong. Ask your mate to send it again, or join season one and score all 9 moves.</p>
+    <div class="btns" style="margin-top:18px"><button class="btn pri" data-to="moves">See the 9 moves</button></div></div></div>`};
   const m=mv(c.mv),fn=c.who.split(' ')[0],lc=m.n.toLowerCase(),mine=S.user?best(m.id):null,took=S.ch.some(x=>x.code===code);
   let cta;
   if(closed()) cta=`<div class="done-st"><b>Season one has ended</b><span>Challenges are closed. See who topped the table.</span></div><button class="btn ghost full" data-to="ranks">See the final table</button>`;
@@ -3343,8 +3339,8 @@ V.c=(code)=>{
 V.waitlist=()=>({html:`<div class="wrap page"><div class="narrow">
   <p class="eye c">Season one is full</p><h1 class="h h2">You're on the waitlist</h1>
   <div class="card" style="margin-top:18px"><p class="eye">Your place</p><b class="h h1">#${S.wait?S.wait.pos:312}</b><p class="muted sm" style="margin-top:8px">All 10,000 season one places are taken. If a place opens up, we'll email you straight away.</p></div>
-  <p class="lead sm">You can still watch the 10 moves.</p>
-  <button class="btn pri full-m" data-to="moves">Watch the 10 moves</button>
+  <p class="lead sm">You can still watch the 9 moves.</p>
+  <button class="btn pri full-m" data-to="moves">Watch the 9 moves</button>
 </div></div>`});
 
 /* ---------- render + router ---------- */
@@ -3396,7 +3392,7 @@ function renderBar(r,view){
   const back=view.back?`<button class="back" data-to="${view.back}" aria-label="Back">${I.back}</button><span class="ttl m-only">${esc(view.title||'')}</span>`:'';
   const brand=`<button class="fmt ${view.back?'d-only':''}" data-to="${S.user?'home':'moves'}"><span><span class="full">FSC </span>MMA <b>Mind</b></span><span class="demo">Demo</span></button>`;
   const tabs=S.user?`<nav class="dtabs" aria-label="MMA Mind">${[['home','Home'],['moves','Moves'],['ranks','Table']].map(([k,l])=>`<button class="${on===k?'on':''}" data-to="${k}" aria-current="${on===k?'page':'false'}">${l}</button>`).join('')}</nav>`
-    :`<nav class="dtabs" aria-label="MMA Mind">${[['moves','The 10 moves'],['ranks','Table']].map(([k,l])=>`<button class="${(r===k||(k==='moves'&&on==='moves'))?'on':''}" data-to="${k}">${l}</button>`).join('')}</nav>`;
+    :`<nav class="dtabs" aria-label="MMA Mind">${[['moves','The 9 moves'],['ranks','Table']].map(([k,l])=>`<button class="${(r===k||(k==='moves'&&on==='moves'))?'on':''}" data-to="${k}">${l}</button>`).join('')}</nav>`;
   const right=S.user?`<span class="who-chip"><span class="av" aria-hidden="true">${esc(S.user.name[0])}</span><span class="nm">${esc(S.user.name)}</span></span><a class="tlink line fm-x" href="#fighter-mind">${I.ov}<span>Overview</span></a>`
     :`<button class="tlink" data-act="signup" data-login="1">Log in</button><button class="tlink solid" data-act="signup">Sign up</button>`;
   $('#dmBar').innerHTML=`<div class="wrap">${back}${brand}${tabs}<span class="sp"></span>${right}</div>`;
@@ -3977,7 +3973,7 @@ function ensureUser(){if(!S.user){S.user={name:'Sam',mkt:true,terms:'draft-2026-
 function returning(){
   const flags=S.flags;S=blank();S.flags=flags;
   S.user={name:'Sam',mkt:true,terms:'draft-2026-12',at:Date.now()-9*864e5};S.prof={gym:'Fight Factory',lvl:'Intermediate'};S.profDone=true;
-  const plan={jab:3,hook:5,body:2,round:5,shadow:4,dleg:3,gnp:2};
+  const plan={jab:3,hook:5,body:2,round:5,shadow:4,gnp:2};
   M.forEach(m=>{const k=plan[m.id];if(!k||m.s==null)return;const arr=[];
     for(let i=0;i<k;i++){const s=i===k-2||k===1?m.s:Math.round((m.s-0.4-(k-i)*0.35+(i===k-1?0.2:0))*10)/10;const sc=Math.min(m.s,Math.max(5,s));arr.push({s:sc,m:m.m.map(v=>Math.round(Math.max(3,Math.min(10,v+(sc-m.s)))*10)/10),t:Date.now()-(k-i)*864e5})}
     if(m.s>=10) arr.forEach((x,i)=>{if(i===k-2)x.m=[10,10,10,10,10]});

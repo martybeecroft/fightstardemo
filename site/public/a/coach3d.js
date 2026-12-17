@@ -10,7 +10,7 @@ import {clone as cloneSkinned} from 'three/addons/utils/SkeletonUtils.js';
 
 const CY=0x41c8ff, PH={x:0,y:0.98,z:2.6}, LOOK=new THREE.Vector3(0,0.93,0);
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
-// Studio mannequin: soft satin skin, dark shorts and wraps, cyan gloves so the striking hands read at a glance
+// Studio mannequin: soft satin skin, dark shorts, bare fists (the simple rig's cyan gloves only show if the body fails to load)
 const MB=new THREE.MeshPhysicalMaterial({color:0xe9edf3,roughness:.42,clearcoat:.35,clearcoatRoughness:.5,sheen:.4,sheenColor:new THREE.Color(0xbcd6ff)});
 const MG=new THREE.MeshPhysicalMaterial({color:CY,roughness:.35,clearcoat:.6,emissive:0x0a3048});
 const MD=mat(0x161c28,{roughness:.7}), MS=mat(0x121823,{roughness:.85});
@@ -97,18 +97,29 @@ function trail(scene){
 
 /* ---------- poses ---------- */
 const V3=['pv','sp','ch','hd','sL','sR','hL','hR'],SC=['eL','eR','kL','kR'];
-const G=yaw=>({r:yaw,px:0,pz:0,lift:0,pv:[0,0,0],sp:[.1,0,0],ch:[.06,0,0],hd:[.05,0,0],
+const G=yaw=>({r:yaw,px:0,pz:0,lift:0,uL:0,uR:0,pv:[0,0,0],sp:[.1,0,0],ch:[.06,0,0],hd:[.05,0,0],
   sL:[-.62,-.38,-.25],sR:[-.58,.4,.25],eL:2.2,eR:2.3,hL:[-.32,0,.07],hR:[.28,0,-.07],kL:.38,kR:.38});
 /* Poses follow standard coaching cues (FightCamp, Evolve MMA, Muay Thai Guy, Low Kick MMA, BJJ Fanatics):
    t = heel lift (onto the ball of the foot), hip y = foot pivot, pz = step. */
 const P={
   // Jab: weight stays on the rear foot, small step, chin behind the lead shoulder, snap back
   jab:{sL:[-1.55,0,-.12],eL:.05,ch:[.06,-.3,0],hd:[.2,.25,0],pz:.06},
+  // Jab for square-on clips (1-2 roll): lead shoulder turns through and rises to cover the chin, fist lands on the centre line at head height
+  jabC:{sL:[-2.25,.45,.56],eL:.05,sR:[-1.1,1.0,.35],eR:2.45,pv:[0,-.12,0],ch:[.08,-.5,.2],hd:[.3,.4,-.08],pz:.06},
   // Cross: rear heel lifts and pivots, hips then shoulders turn, lead hand guards the chin
   cross:{sR:[-1.55,0,.12],eR:.05,pv:[0,.4,0],ch:[.06,.45,0],hd:[.15,-.3,0],hR:[.22,.5,-.07],kR:.25,tR:.7,pz:.06},
+  // Cross for square-on clips (1-2 roll): rear shoulder rises to the chin, chest leans over the lead knee, fist lands on the centre line
+  crossSq:{sL:[-.85,-.55,-.45],eL:2.5,sR:[-2.22,-.1,-.2],eR:.05,pv:[0,.38,0],sp:[.45,0,0],ch:[.1,.42,-.22],hd:[.12,-.35,.06],hR:[.22,.5,-.07],kR:.25,tR:.7,pz:.06},
   hookLoad:{ch:[.06,.25,0],pv:[0,.1,0]},
   // Lead hook: elbow at 90°, pivot on the ball of the lead foot, body rotation does the work
   hook:{sL:[-.15,0,1.42],eL:1.57,ch:[.06,-.65,0],pv:[0,-.4,0],hd:[.15,.4,0],hL:[-.32,-.6,.07],tL:.6},
+  // Lead hook for square-on clips (step-back combo): elbow level with the fist, turn through the target not past it,
+  // fist lands on the centre line at jaw height, rear hand stays on the chin
+  // Lead horizontal elbow (step-back combo opener): steps in, rear heel loads, upper arm comes up level with the shoulder,
+  // forearm folded tight so the fist sits back by the head, palm to the floor; the point of the elbow cuts across at jaw
+  // height as the shoulder and hips turn through; the rear hand stays high at the forehead
+  elbowSq:{sL:[-.45,-.5,1.5],eL:2.4,sR:[-.95,.6,.3],eR:2.6,ch:[.06,-.45,0],pv:[0,-.25,0],hd:[.15,.3,0],hL:[-.6,-.4,.07],kL:.75,hR:[-.2,0,-.07],kR:.6,tL:.3,tR:.5},
+  hookSq:{sL:[-.5,0,1.72],eL:1.57,ch:[.06,-.4,0],pv:[0,-.25,0],hd:[.15,.3,0],hL:[-.6,-.4,.07],kL:.75,hR:[-.2,0,-.07],kR:.6,tL:.3},
   // Body shot: bend the knees (not the waist), step in, spine stays tall, chin covered
   dip:{sp:[.22,0,0],kL:1,kR:1,hL:[-.75,0,.07],hR:[-.05,0,-.07],pz:.12,hd:[.2,0,0]},
   body:{sp:[.25,0,0],kL:1,kR:1,hL:[-.75,0,.07],hR:[-.05,.45,-.07],tR:.6,pz:.12,sR:[-1.15,0,.15],eR:.12,ch:[.1,.5,0],pv:[0,.35,0],hd:[.1,-.3,0]},
@@ -141,10 +152,21 @@ const P={
   upL:{sL:[-1.1,0,-.15],eL:1.75,pv:[0,-.3,0],ch:[.06,-.3,0],kL:.3,kR:.3,hd:[.15,.2,0]},
   duck:{kL:1.15,kR:1.15,hL:[-.85,0,.07],hR:[-.15,0,-.07],sp:[.35,0,0],hd:[.3,0,0]},
   // Left body hook (Tom Mullen): dip the left knee, pivot on the lead foot, fire the hip
-  bodyL:{sp:[.25,0,0],kL:1,kR:1,hL:[-.75,-.45,.07],hR:[-.05,0,-.07],tL:.6,pz:.12,sL:[-1.15,0,-.15],eL:1.5,ch:[.1,-.5,0],pv:[0,-.35,0],hd:[.1,.3,0]},
+  // Body shots for square-on clips (jab to body hook). Load: sink from the knees, back fairly upright, the punching
+  // hand drops from the chin to waist height by its own hip, that shoulder dips, the other hand stays high at the temple.
+  // Strike: the hips fire first and the fist travels forward and slightly up from the low position into the ribs,
+  // elbow bent and close to the side. Head stays tucked behind the lead shoulder.
+  loadR:{sp:[.14,0,0],kL:1.45,kR:1.4,hL:[-1,0,.07],hR:[-.3,-.1,-.07],tR:.3,pz:.12,sR:[.1,0,.15],eR:1.35,uR:.7,sL:[-.85,-.5,-.3],eL:2.5,ch:[.06,-.15,.12],pv:[0,-.1,0],hd:[.15,.1,0]},
+  bodySq:{sp:[.14,0,0],kL:1.45,kR:1.35,hL:[-1,0,.07],hR:[-.3,.4,-.07],tR:.6,pz:.12,sR:[-.45,.15,.15],eR:1.0,uR:1,sL:[-.85,-.5,-.3],eL:2.5,ch:[.06,.15,.15],pv:[0,.38,0],hd:[.15,-.2,0]},
+  loadL:{sp:[.14,0,0],kL:1.45,kR:1.4,hL:[-1,.1,.07],hR:[-.3,0,-.07],tL:.2,pz:.12,sL:[.1,0,-.15],eL:1.35,uL:.7,sR:[-.85,.6,.3],eR:2.55,ch:[.06,.15,-.12],pv:[0,.1,0],hd:[.15,-.1,0]},
+  bodyLSq:{sp:[.14,0,0],kL:1.45,kR:1.4,hL:[-1,-.4,.07],hR:[-.3,0,-.07],tL:.5,pz:.12,sL:[-.45,-.15,-.1],eL:1.0,uL:1,sR:[-.85,.6,.3],eR:2.55,ch:[.06,-.13,-.15],pv:[0,-.3,0],hd:[.15,.2,0]},
+  dipSq:{sp:[.14,0,0],kL:1.35,kR:1.3,hL:[-.95,0,.07],hR:[-.25,0,-.07],pz:.12,hd:[.12,0,0]},
+  bodyL:{sp:[.25,0,0],kL:1,kR:1,hL:[-.75,-.45,.07],hR:[-.05,0,-.07],tL:.6,pz:.12,sL:[-1.15,0,-.15],eL:1.5,uL:1,ch:[.1,-.5,0],pv:[0,-.35,0],hd:[.1,.3,0]},
   // Roll (Nathan Jones): bend the knees, head dips on the left, travels under the punch, comes up on the right
-  rollL:{kL:1.15,kR:1,sp:[.3,0,-.3],hd:[.25,0,-.15],hL:[-.85,0,.07],hR:[-.15,0,-.07]},
-  rollR:{kL:1,kR:1.15,sp:[.3,0,.3],hd:[.25,0,.15],hL:[-.85,0,.07],hR:[-.15,0,-.07]},
+  // Roll (1-2 roll): hips hinge forward, back rounds, head ducks under the hook in a U from the left side to the right,
+  // eyes kept up on the target, gloves stay glued to the face
+  rollL:{pv:[.5,-.12,0],sp:[.38,0,-.32],ch:[.16,-.1,-.12],hd:[-.25,0,-.12],kL:1.5,kR:1.3,hL:[-1.5,0,.07],hR:[-.85,0,-.07]},
+  rollR:{pv:[.46,.12,0],sp:[.34,0,.32],ch:[.14,.1,.12],hd:[-.22,0,.12],kL:1.25,kR:1.45,hL:[-1.3,0,.07],hR:[-.8,0,-.07]},
   // Spinning elbow: turn on the balls of both feet, head first, right arm folded tight, point of the elbow at head height
   elbow:{sR:[-1.35,0,1.25],eR:2.5,sL:[-1.2,0,-.3],eL:2.2,tL:.7,tR:.4,hd:[.05,-.6,0]},
   knee:{hR:[-1.7,0,-.05],kR:2.15,fR:1,sp:[.08,0,0],pv:[-.15,0,0],pz:.14,kL:.1,tL:.5,sL:[-1.2,0,-.1],eL:.45,hd:[.3,0,0]},
@@ -173,42 +195,120 @@ const P={
 // kicks: the left arm reaches out for balance and distance while the right arm swings down and back
 Object.assign(P.rhChamber,{sL:[-1.3,0,-.1],eL:.55});Object.assign(P.rhKick,{sL:[-1.35,0,-.1],eL:.4});
 P.rhHigh=Object.assign({},P.rhKick,{hR:[-.2,0,-1.8],sp:[0,0,-.5],hd:[.1,-.5,.3]});
+// Right head kick for square-on clips (jab-cross head kick): rear foot steps up, knee lifts and the standing heel turns to the
+// target, the hip turns right over so the shin lands across the head at head height, right arm swings down behind as a
+// counterweight, left hand stays on the chin; then the leg folds back and is put down, not dropped
+P.rhSetSq=Object.assign({},P.rhSet,{sL:[-.85,-.5,-.35],eL:2.45,sR:[-.45,.3,0],eR:1.9});
+P.rhChamberSq=Object.assign({},P.rhChamber,{kL:.05,fL:.45,sL:[-.85,-.5,-.35],eL:2.45,sR:[.6,0,-.6],eR:.4,hR:[-1.6,0,-.2],kR:2.2,pv:[0,.6,0],fR:.5});
+P.rhRecoilSq=Object.assign({},P.rhChamber,{kL:.05,fL:.45,sL:[-.85,-.5,-.35],eL:2.45,sR:[-.45,.25,-.6],eR:2.2,hR:[-1.45,0,-.75],kR:2.2,pv:[0,1.6,-.1],fR:.5}); // folding back on the way down: knee about hip height, foot under it, hips still turned over
+// on the way down from the kick (tracked: knee still above the hips, foot about hip height, the shin starting to fold)
+P.rhDropSq=Object.assign({},P.rhKick,{kL:.04,fL:.45,sL:[-.85,-.5,-.35],eL:2.45,sR:[.6,0,-.55],eR:.5,hd:[.12,-.3,.1],hR:[-.5,0,-1.8],kR:.6,pv:[0,2.2,-.2]});
+P.rhFoldSq=Object.assign({},P.rhDropSq,{sR:[-.35,.25,-.85],eR:1.7,hR:[-1.0,0,-1.45],kR:.95,pv:[0,2.0,-.15]}); // halfway: knee coming down past the hips as the shin folds in
+P.rhRecoil2Sq=Object.assign({},P.rhRecoilSq,{pv:[0,.9,-.05]}); // (the hips square back up to the feet as the leg comes down)
+// landing the kick: the foot comes down right beside the standing foot, both knees soft, weight on both feet
+P.rhLandSq={kL:.35,kR:.35,hL:[-.35,0,.07],hR:[-.35,0,-.07],fL:.2,fR:.2,pv:[0,0,0],sp:[.14,0,0],ch:[.06,0,0],hd:[.1,0,0]};
+// turning through on the balls of both feet, feet close, guard up
+P.rhPivotSq={kL:.25,kR:.25,hL:[-.25,0,.05],hR:[-.25,0,-.05],fL:.35,fR:.35,pv:[0,0,0],sp:[.12,0,0],ch:[.06,0,0],hd:[.1,0,0]};
+// turning through after the kick: on the ball of the straight standing leg, kicking leg tucked under, guard up
+P.rhSpinSq={kL:.05,fL:.45,hL:[-.25,0,.07],hR:[-.75,0,-.05],kR:1.5,fR:.4,pv:[0,0,0],sp:[.12,0,0],ch:[.06,0,0],hd:[.1,0,0]};
+P.rhHighSq=Object.assign({},P.rhKick,{kL:.03,fL:.5,sR:[.7,0,-.2],sL:[-.85,-.5,-.35],eL:2.45,hd:[.12,-.45,.2],hR:[-.2,0,-2.05],pv:[0,2.4,-.25]}); // hips turned right over (about 137°, standing heel to the target) so the shin crosses in front, as tracked
 P.rhLow=Object.assign({},P.rhKick,{hR:[-.15,0,-.95],kR:.12,pv:[0,1.25,0],sp:[0,0,-.15],kL:.3});
 P.crossC=Object.assign({},P.cross,{sL:P.catchL.sL,eL:P.catchL.eL});
+/* Jamie Aryes padwork (move 'switch'): body kicks to pads that come back to stance (no turn after), the switch kick, a check
+   and a catch, as studied frame by frame from the clip */
+P.crossLean=Object.assign({},P.crossSq,{sp:[.55,0,0],kL:.5}); // shadow: the cross after the hooks reaches furthest, ~25° lean over the front knee
+/* uppercut combo (move 'teep'): fists land at chin height ~30 cm out, palm to the face, elbow ~85°; legs drive up */
+P.crossT=Object.assign({},P.crossSq,{eR:.15}); // (a hair of elbow bend: a dead-straight arm can flip its roll for a frame)
+P.upLSq={sL:[-1.0,-.1,-.3],eL:1.4,pv:[0,-.3,0],ch:[.08,-.3,0],kL:.55,kR:.55,hd:[.15,.15,0],sR:[-.85,.6,.3],eR:2.55};
+P.upRSq={sR:[-1.0,.1,.3],eR:1.4,pv:[0,.35,0],ch:[.08,.35,0],tR:.5,kL:.55,kR:.55,hd:[.15,-.15,0],sL:[.05,0,-.15],eL:1.5}; // left drops to the waist, loading
+P.upRShort=Object.assign({},P.upRSq,{sR:[-1.0,.05,.1],eR:1.25,sL:[-.85,-.5,-.3],eL:2.5}); // short rising right, forearm ~35° up
+P.upLoadL={sL:[.05,0,-.15],eL:1.5,kL:.75,kR:.75,sp:[.18,0,0],pv:[0,.1,0]}; // left glove dips to the belly before the uppercut
+P.loadRLow={sR:[.1,0,.15],eR:1.4,kL:.7,kR:.7,pv:[0,-.1,0],ch:[.06,-.12,0]}; // right glove to the belt before the body shot
+P.bodyRLong=Object.assign({},P.bodySq,{sR:[-1.0,.1,.12],eR:.3,kL:.75,kR:.6,sp:[.2,0,0],pv:[0,.6,0],ch:[.06,.35,.1]}); // long straight right, slightly down, hips turned
+P.cover={sL:[-.75,-.6,-.4],eL:2.55,sR:[-.7,.65,.35],eR:2.6,sp:[.25,0,0],kL:.55,kR:.55,hd:[.25,0,0]}; // high guard tight, elbows to the ribs
+P.duckSq={kL:1.1,kR:1.0,hL:[-1.0,0,.07],hR:[-.3,0,-.07],sp:[.5,0,0],hd:[.25,0,0],pz:.1,sL:[-.85,-.55,-.35],eL:2.4,sR:[-.8,.6,.35],eR:2.45}; // bob forward and down, ~28 cm
+/* spinning back elbow combo (move 'gnp', clip elbow): both feet stay planted and pivot on the balls; the hips turn ~135° and
+   the shoulders ~165° clockwise (seen from above), the head snaps round first, the right elbow lands horizontally at head
+   height with the forearm folded across the chest, then he unwinds back the way he came */
+P.gMeasure={sL:[-1.45,-.1,-.15],eL:.35,pv:[0,-.1,0],ch:[.06,-.2,0],kL:.4,kR:.25};
+P.gTurn1={pv:[0,-.65,0],ch:[.06,-.5,0],hd:[.05,-.2,0],kL:.15,kR:.2,sL:[-.9,-.4,-.3],eL:2.4,sR:[-.6,.3,.2],eR:2.5,hL:[-.32,.3,.07],hR:[.28,.3,-.07],tL:.5,tR:.6};
+P.gTurn2={pv:[0,-1.0,0],ch:[.06,-.6,0],hd:[.1,1.25,0],kL:.5,kR:.6,sL:[-.85,-.55,-.35],eL:2.5,sR:[-.3,0,-1.1],eR:2.55,hL:[-.4,.5,.07],hR:[.15,.5,-.07],tL:.6,tR:.6};
+P.gElbow={pv:[0,-.96,0],ch:[.06,-.9,0],hd:[.1,1.3,0],kL:.8,kR:.95,sL:[-.85,-.55,-.35],eL:2.5,sR:[-.3,0,-1.45],eR:2.5,hL:[-.55,.5,.07],hR:[.05,.5,-.07],tL:.6,tR:.6};
+P.gFollow=Object.assign({},P.gElbow,{pv:[0,-.8,0],ch:[.06,-.95,0],sR:[-.3,0,-1.5],eR:2.1,kL:.7,kR:.8});
+P.gUnwind1={pv:[0,-.5,0],ch:[.06,-.4,0],hd:[.05,.8,0],kL:.3,kR:.25,sL:[-.85,-.55,-.35],eL:2.5,sR:[-.75,.55,.3],eR:2.5,hL:[-.4,.3,.07],hR:[.2,.3,-.07],tL:.6,tR:.6};
+P.gUnwind2=Object.assign({},P.gUnwind1,{pv:[0,-.3,0],ch:[.06,-.2,0],hd:[.05,.3,0],kL:.2,kR:.15,hL:[-.35,.15,.07],hR:[.25,.15,-.07]});
+P.gCrossDeep=Object.assign({},P.crossSq,{kL:1.25,sp:[.5,0,0],pv:[0,.55,0]}); // the 1.6 s cross: lead knee bends deep, rear heel high
+P.gBodyR=Object.assign({},P.bodyRLong,{kL:1.35,kR:.95}); // right to the body from the knees
+P.gSlip=Object.assign({},P.slipL,{sp:[.25,0,-.2],kL:1.0,sL:[.05,0,-.15],eL:1.5}); // slip, left glove dropping to the waist
+/* flying knee (move 'knee', clip fknee): load from the knees with the gloves at the belt, swing both arms overhead and stand
+   tall onto the ball of the lead foot, the right knee drives up out of that as the arms pull down (right glove to the chest, out to the side so it never meets the rising thigh,
+   left forearm framing the face then reaching down), thigh level at hip height, then the right foot lands in front */
+P.fkLoadJ={kL:1.1,kR:1.1,sp:[.32,0,0],hL:[-.95,0,.07],hR:[-.55,0,-.07],sL:[-.35,0,-.2],eL:1.6,sR:[-.35,0,.2],eR:1.6,hd:[.2,0,0],pz:.05};
+P.fkSwing={kL:.45,kR:.45,sp:[.08,0,0],sL:[-1.25,0,-.2],eL:2.0,sR:[-1.25,0,.2],eR:2.0,pv:[0,.25,0],hd:[.1,0,0]};
+P.fkUp={kL:.08,kR:.15,tL:.6,tR:.6,sp:[0,0,0],sL:[-2.7,0,-.3],eL:1.4,sR:[-2.8,0,.3],eR:1.4,pv:[0,.55,0],hd:[.05,0,0]};
+P.fkKnee1={kL:.15,tL:.6,hR:[-1.3,0,-.05],kR:1.95,fR:.9,pv:[-.15,.6,0],sp:[-.2,0,0],hd:[.2,0,0],sR:[-.7,0,.45],eR:1.7,sL:[-1.9,-.4,.4],eL:2.4};
+P.fkKnee2={kL:.15,tL:.6,hR:[-1.65,0,-.05],kR:1.65,fR:.9,pv:[-.1,.6,0],sp:[.15,0,0],hd:[.4,0,0],sR:[-.55,0,.55],eR:1.8,sL:[-1.15,0,-.05],eL:.9};
+P.fkDrop={kL:.35,tL:.5,hR:[-.9,0,-.05],kR:1.2,pv:[0,.6,0],sp:[.08,0,0],hd:[.15,0,0],sR:[-.6,0,.45],eR:1.8,sL:[-1.1,0,-.1],eL:1.4};
+P.fkLandJ={kL:.45,kR:.45,pv:[0,.6,0],sp:[.1,0,0],sL:[-.75,-.5,-.35],eL:2.45,sR:[-1.0,0,.2],eR:1.8,hd:[.1,0,0]}; // landed square/slight southpaw, right glove forward
+P.fkAbsorb=Object.assign({},P.fkLandJ,{kL:.7,kR:.7,sp:[.14,0,0]});
+P.jReach=Object.assign({},P.rhSet,{sL:[-1.5,-.1,-.15],eL:.15,sR:[.3,0,-.15],eR:.9,pv:[0,.2,0]}); // lead arm out to the pad (measuring), rear glove drops by the hip
+P.jReachC=Object.assign({},P.jReach,{sR:[-.58,.4,.25],eR:2.3}); // lead arm out, rear glove still at the chin
+P.jReachLow=Object.assign({},P.jReach,{sL:[-1.15,-.1,-.15],eL:.2}); // the same, reaching at belly height
+P.rhBodySq=Object.assign({},P.rhHighSq,{hR:[-.2,0,-1.62],pv:[0,2.0,-.2],sp:[-.05,0,-.3],hd:[.12,-.4,.15]}); // body kick: thigh level, shin into the pad at chest height, lean away, lead glove at the brow, rear arm swung down
+P.rhBody4=Object.assign({},P.rhBodySq,{sL:[-1.5,-.3,-.35],eL:.3}); // kick 4: lead arm still out over the kicking leg
+P.rhBody10=Object.assign({},P.rhBodySq,{hR:[-.25,0,-1.5],sR:[-.55,0,-.45],eR:.2}); // kick 10: a little lower, rear arm reaching down along the leg
+P.rhFoldJ=Object.assign({},P.rhRecoilSq,{hR:[-1.2,0,-.75],kR:1.6,pv:[0,1.2,-.1],sL:P.rhBodySq.sL,eL:P.rhBodySq.eL}); // knee folds, shin hangs, hips still turned
+P.rhDownFwd=Object.assign({},P.rhBody10,{hR:[-.75,0,-.6],kR:.25,pv:[0,1.0,-.05],sp:[.05,0,-.1],sR:[.3,0,-.2],eR:1.6}); // kick 10 comes down forwards, leg nearly straight
+P.jSink={kL:.6,kR:.6,sp:[.16,0,0]}; // loading before kick 4
+P.jHop=Object.assign({},P.swap,{lift:.04,kL:.45,kR:.45,sL:P.jReach.sL,eL:P.jReach.eL,sR:[-.3,.3,.1],eR:1.8}); // (lead arm stays out through the hop) // the switch: a small hop, feet together under the hips
+P.lkSet=Object.assign({},P.swap,{sL:[-1.5,.1,.15],eL:.15,sR:[.35,0,-.2],eR:.8,pv:[0,-.2,0]}); // after the switch: lead arm out, rear glove drops
+P.lkChamberSq=Object.assign({},P.lkChamber,{kR:.1,fR:.45,sL:[-1.5,.1,.15],eL:.15,sR:[.3,0,-.25],eR:.9,hL:[-1.6,0,.2],kL:2.1,pv:[0,-.6,0]});
+P.lkBodySq=Object.assign({},P.lkKick,{kR:.05,fR:.5,hL:[-.2,0,1.62],pv:[0,-2.0,.2],sp:[-.05,0,.3],ch:[0,.6,0],hd:[.12,.4,-.15],sL:[-1.45,.1,.2],eL:.2,sR:[-.85,.5,.35],eR:2.45}); // switch kick: lead arm out over the leg, rear glove at the face
+P.lkDrop=Object.assign({},P.lkBodySq,{hL:[-1.0,0,.9],kL:.35,pv:[0,-1.6,.15],sp:[.05,0,.15],sL:[-.85,.5,.35],eL:2.45}); // leg drops in one piece, still pointing forward, gloves back up
+P.lkLow=Object.assign({},P.lkDrop,{hL:[-.75,0,.3],kL:.7,pv:[0,-.8,.05],sp:[.1,0,.05]}); // knee bends, foot comes down in front
+P.checkJ={hL:[-1.75,-.2,.25],kL:1.75,fL:.3,kR:.3,hR:[-.15,0,-.07],sp:[.25,0,0],tR:.3}; // knee-up check: thigh level in front, shin straight down, gloves tight at the head
+P.catchJ={sL:[-.55,.2,.55],eL:1.3,sR:[-.95,-.55,-.3],eR:1.25,ch:[.06,.5,0],pv:[0,.15,0],kL:.45,kR:.45,hd:[.1,.3,0]}; // catch: left arm under the shin at the left hip, right glove on top near the knee
+P.catchRel=Object.assign({},P.catchJ,{sL:[-1.3,.1,.4],eL:.7,sR:[-.45,.6,.65],eR:2.6}); // release: left arm throws the leg off, right glove cocked by the ear
 const m=(...a)=>Object.assign({},...a);
 const MOVES={
-  jab:{pose:'nathan',yaw:-.6,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
-  hook:{pose:'sabir',yaw:-.4,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
-  body:{pose:'broster',yaw:-.35,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
-  round:{pose:'karson',yaw:-.3,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
+  jab:{pose:'nathan',yaw:-.16,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.68,P.cross],[.88,P.rollL],[1.06,P.rollR],[1.22,{}],[1.34,P.jab],[1.46,{}],[1.6,P.cross],[1.9,{}]]},
+  hook:{pose:'sabir',yaw:-.14,len:2.8,k:[[0,{}],[.3,{}],[.5,m(P.hook,{pz:.22})],[.7,{pz:.22}],[.84,m(P.jab,{pz:.22})],[.98,{pz:.22}],[1.12,m(P.cross,{pz:.22})],[1.3,{pz:.22}],[1.5,m(P.jab,{pz:.02})],[1.66,{pz:.02}],[1.86,m(P.jab,{pz:-.18})],[2,{pz:-.18}],[2.2,m(P.cross,{pz:-.12})],[2.5,{}]]},
+  body:{pose:'broster',yaw:-.14,len:2.3,k:[[0,{}],[.3,{}],[.42,P.jab],[.56,P.dip],[.74,P.body],[.9,P.body],[1.1,{}],[1.3,P.dip],[1.48,P.bodyL],[1.6,P.dip],[1.72,P.bodyL],[2,{}]]},
+  round:{pose:'karson',yaw:-.14,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.82,{}],[1,P.rhChamber],[1.2,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.33,m(P.rhKick,{hR:[-.2,0,-1.75],sp:[0,0,-.5]})],[1.52,P.rhChamber],[1.8,{}]]},
   // Liam Harrison rapid-fire uppercut combo, timed to the breakdown: jab .8, uppercut .93, hook feint 1.1, cross 1.3, body hook 1.53,
   // duck 1.8, uppercuts 1.95/2.07/2.23, body shot 2.43, duck 2.6, uppercuts 2.8/2.9/3.08, body shot 3.33
-  teep:{yaw:0,len:3.9,plant:1,k:[[0,{}],[.7,{}],[.8,P.jab],[.87,{}],[.93,P.upR],[1,{}],[1.1,m(P.hookLoad,{ch:[.06,-.4,0],pv:[0,-.25,0],sL:[-.4,0,.9],eL:1.6})],[1.2,{}],
-    [1.3,P.cross],[1.4,{}],[1.53,P.bodyL],[1.62,{}],[1.8,P.duck],[1.86,m(P.duck,{kL:.8,kR:.8,sp:[.25,0,0]})],[1.95,P.upR],[2.01,{}],[2.07,P.upL],[2.14,{}],[2.23,P.upR],[2.3,{}],
-    [2.43,P.bodyL],[2.5,{}],[2.6,P.duck],[2.7,m(P.duck,{kL:.8,kR:.8,sp:[.25,0,0]})],[2.8,P.upR],[2.85,{}],[2.9,P.upL],[2.97,{}],[3.08,P.upR],[3.18,{}],[3.33,P.bodyL],[3.43,{}],[3.9,{}]]},
+  // teep: the clip (Liam Harrison pads) is really an uppercut combo: cross, L uppercut, short right, cover, L hook, long right to
+  // the body, duck, then L-R-L uppercuts + right to the body + duck, twice (times from the frame-by-frame study)
+  teep:{yaw:0,len:3.9,plant:1,k:[[0,{}],[.62,{}],[.8,P.crossT],[.86,P.crossT],[.93,P.upLoadL],[1.0,P.upLSq],[1.04,{}],[1.09,P.upRShort],[1.16,P.cover],[1.24,P.cover],[1.3,{}],
+    [1.4,P.hookSq],[1.47,{}],[1.59,P.bodyRLong],[1.64,P.bodyRLong],[1.82,P.duckSq],[1.95,P.upLoadL],[2.01,P.upLSq],[2.07,{}],[2.15,P.upRSq],[2.24,P.upLSq],[2.33,P.loadRLow],
+    [2.46,P.bodyRLong],[2.52,P.bodyRLong],[2.67,P.duckSq],[2.8,P.upLoadL],[2.88,P.upLSq],[2.94,{}],[3.02,P.upRSq],[3.17,P.upLSq],[3.27,P.loadRLow],[3.38,P.bodyRLong],[3.45,P.bodyRLong],
+    [3.62,{}],[3.9,{}]]},
   switch:{pose:'jamie',yaw:-.3,len:2.4,k:[[0,{}],[.3,{}],[.42,m(P.swap,{lift:.1})],[.54,P.swap],[.68,P.lkChamber],[.88,P.lkKick],[1.1,P.lkKick],[1.3,P.lkChamber],[1.55,{}]]},
-  shadow:{pose:'mullen',yaw:-.5,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
+  shadow:{pose:'mullen',yaw:-.14,len:2.1,k:[[0,{}],[.3,{}],[.42,P.jab],[.54,{}],[.66,P.cross],[.8,P.dip],[.94,P.bodyL],[1.06,P.bodyL],[1.2,P.hook],[1.32,P.hook],[1.48,P.cross],[1.76,{}]]},
   // footwork plan [time, x, z, lift? (0 = drag along the floor)] per foot (left = lead): penetration step, rear knee drops as the back foot trails in, back foot steps up under the hips, reset
-  dleg:{yaw:0,len:3,feet:[[[0,.21,.22],[.75,.21,.22],[1,.21,.78],[1.9,.21,.78],[2.2,.21,.22]],[[0,-.17,-.32],[.8,-.17,-.32],[1,-.17,0,0],[1.3,-.17,0],[1.5,-.17,.5],[2.25,-.17,.5],[2.6,-.17,-.32]]],k:[[0,{}],[.35,{}],[.7,P.dlDrop],[1,P.dlShoot],[1.3,P.dlStep],[1.6,P.dlDrive],[1.85,P.dlDrive],[2.35,{}]]},
-  gnp:{pose:'elbow',yaw:-.3,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
-  knee:{pose:'fknee',yaw:-.2,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
+  gnp:{pose:'elbow',yaw:-.14,len:2.8,k:[[0,{}],[.3,{}],[.5,P.dip],[.68,P.bodyL],[.88,{}],[1.05,{sL:[-1.55,0,-.12],eL:.1}],[1.3,m(P.elbow,{r:-2.2})],[1.45,m(P.elbow,{r:-3.4})],[1.58,m(P.elbow,{r:-3.4})],[2,{r:-1.2}],[2.3,{}]]},
+  knee:{pose:'fknee',yaw:-.14,len:2.2,k:[[0,{}],[.3,{}],[.5,{kL:1.3,kR:1.3,hL:[-.9,0,.07],hR:[-.6,0,-.07],sp:[.3,0,0],sL:[-.3,0,-.3],sR:[-.3,0,.3],eL:.6,eR:.6}],[.66,{lift:.3,sL:[-2.9,0,-.2],sR:[-2.9,0,.2],eL:.3,eR:.3,kL:.2,kR:.2}],[.82,m(P.knee,{lift:.42})],[.96,m(P.knee,{lift:.32})],[1.15,{kL:.9,kR:.9,hL:[-.5,0,.18],hR:[-.35,0,-.18]}],[1.45,{}]]}
 };
 function resolve(mv){
   const base=m(G(mv.yaw),mv.base||{});
-  const ks=mv.k.map(([t,o])=>{const p=m(base,o);
-    ['L','R'].forEach(s=>{if(p['f'+s]==null)p['f'+s]=-(p['h'+s][0]+p['k'+s])+(p['t'+s]||0)});return [t,p]});
+  const ks=mv.k.map(([t,o,fl])=>{const p=m(base,o);
+    ['L','R'].forEach(s=>{if(p['f'+s]==null)p['f'+s]=-(p['h'+s][0]+p['k'+s])+(p['t'+s]||0)});return [t,p,fl]});
   ks.push([mv.len,ks[0][1]]);return ks;
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function sample(ks,t){
   let i=0;while(i<ks.length-2&&t>=ks[i+1][0])i++;
-  const [ta,a]=ks[i],[tb,b]=ks[i+1],u=ease(Math.min(1,Math.max(0,(t-ta)/(tb-ta||1))));
-  const L=(x,y)=>x+(y-x)*u,o={};
-  for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,j)=>L(v,b[k][j])):L(a[k],b[k]);
+  const [ta,a,fa]=ks[i],[tb,b,fb]=ks[i+1],x=Math.min(1,Math.max(0,(t-ta)/(tb-ta||1))),
+    u=ease(x),P0=fa&&ks[i-1],P3=fb&&ks[i+2],T=tb-ta,x2=x*x,x3=x2*x;
+  // a key marked 1 is passed through without stopping: the curve keeps its speed there (one flowing motion), instead of easing to a stop
+  const L=(fa||fb)?(y0,y1,a0,a3)=>{const m0=P0?(y1-a0)/(tb-P0[0])*T:0,m1=P3?(a3-y0)/(P3[0]-ta)*T:0;
+      return (2*x3-3*x2+1)*y0+(x3-2*x2+x)*m0+(3*x2-2*x3)*y1+(x3-x2)*m1}:(y0,y1)=>y0+(y1-y0)*u,o={};
+  const g=(Q,k,j)=>Q?(j==null?Q[1][k]:Q[1][k][j]):0;
+  for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((v,j)=>L(v,b[k][j],g(P0,k,j),g(P3,k,j))):L(a[k],b[k],g(P0,k),g(P3,k));
   return o;
 }
 function apply(f,p){
-  f.root.rotation.y=p.r;f.root.position.x=p.px;f.root.position.z=p.pz;
+  f.up={L:p.uL||0,R:p.uR||0};f.root.rotation.y=p.r;f.root.position.x=p.px;f.root.position.z=p.pz;
   V3.forEach(k=>f.J[k].rotation.set(...p[k]));
   f.E.eL.rotation.x=-p.eL;f.E.eR.rotation.x=-p.eR;f.K.kL.rotation.x=p.kL;f.K.kR.rotation.x=p.kR;
   f.F.fL.rotation.x=p.fL;f.F.fR.rotation.x=p.fR;
@@ -229,15 +329,16 @@ const PCACHE={};
    all the work (tracked motion, planted feet, IK); every frame each body bone copies the world rotation of its rig
    joint. The rig's proportions are the body's own, so feet and hands land where the rig puts them. */
 let BODY=null;
+const FIST={palm:1,sp:6,f:[95,105,75],t:[25,30]}; // fist shape, degrees. Fingers: knuckle, middle and end joints (sp: close the spread). Thumb: its two bends
 const loadBody=()=>BODY||(BODY=Promise.all([new GLTFLoader().loadAsync(new URL('body/fighter.gltf',import.meta.url).href),
   new THREE.TextureLoader().loadAsync(new URL('body/fighter_n.jpg',import.meta.url).href).catch(()=>null)]).catch(()=>null));
 function dressBody(f,g,nm){
   const sc=cloneSkinned(g.scene),B={};let mesh=null;
   sc.traverse(o=>{if(o.isBone)B[o.name]=o;if(o.isSkinnedMesh)mesh=o});if(!mesh||!B.pelvis)return null;
-  // studio skin with the body's muscle detail; dark shorts and a cyan waistband painted on by height
+  // studio skin with the body's muscle detail; dark shorts (mid-thigh, so the knees show) and a cyan waistband painted on by height
   const geo=mesh.geometry,pos=geo.attributes.position,col=new Float32Array(pos.count*3),c=new THREE.Color();
   for(let i=0;i<pos.count;i++){const y=pos.getY(i),x=Math.abs(pos.getX(i));
-    c.set(y>.6&&y<1.03&&x<.26?(y>1.005?CY:0x10141c):0xe9edf3);c.toArray(col,i*3)}
+    c.set(y>.7&&y<1.03&&x<.26?(y>1.005?CY:0x10141c):0xe9edf3);c.toArray(col,i*3)}
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));
   if(nm){nm.flipY=false;nm.colorSpace=THREE.NoColorSpace}
   mesh.material=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.46,clearcoat:.3,clearcoatRoughness:.55,sheen:.35,sheenColor:new THREE.Color(0xbcd6ff),
@@ -245,8 +346,28 @@ function dressBody(f,g,nm){
   mesh.castShadow=true;mesh.frustumCulled=false;
   sc.updateMatrixWorld(true);
   const W=n=>B[n].getWorldQuaternion(new THREE.Quaternion()),P=n=>B[n].getWorldPosition(new THREE.Vector3());
-  // hands sit inside the gloves: shrink the body's own hands into the wrist so no fingers poke through
-  for(const sd of ['l','r'])B[`hand_${sd}`].scale.setScalar(.45);
+  // bare hands, no gloves: the body's own fingers curl into a fist (all three finger joints tucked, thumb folded across the
+  // index and middle fingers). Each joint turns about the knuckle line, towards the palm.
+  const turnW=(b,ax,a)=>{const pw=b.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+    b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(ax.clone().applyQuaternion(pw).normalize(),a));b.updateMatrixWorld(true)};
+  for(const sd of ['l','r']){if(!B[`index_01_${sd}`]||!B[`pinky_01_${sd}`])continue;
+    const fd=P(`middle_02_${sd}`).sub(P(`middle_01_${sd}`)).normalize(),kn=P(`pinky_01_${sd}`).sub(P(`index_01_${sd}`)).normalize();
+    const pn=new THREE.Vector3().crossVectors(fd,kn).multiplyScalar(sd=='r'?FIST.palm:-FIST.palm).normalize() /* the hands are mirrored, so the palm side flips */,ax=new THREE.Vector3().crossVectors(fd,pn).normalize();
+    // each finger bends about its own hinge (square to that finger and the palm), and the four close up side by side
+    const mid=P(`middle_01_${sd}`);
+    for(const fg of ['index','middle','ring','pinky']){const b1=B[`${fg}_01_${sd}`];if(!b1)continue;
+      const d=P(`${fg}_02_${sd}`).sub(P(`${fg}_01_${sd}`)).normalize(),hx=new THREE.Vector3().crossVectors(d,pn).normalize();
+      const side=P(`${fg}_01_${sd}`).sub(mid).dot(kn);if(Math.abs(side)>.004){turnW(b1,pn,-Math.sign(side)*Math.sign(hx.dot(kn)||1)*FIST.sp*DEG);sc.updateMatrixWorld(true)}
+      FIST.f.forEach((a,k)=>{const bb=B[`${fg}_0${k+1}_${sd}`];if(bb){turnW(bb,hx,a*DEG);sc.updateMatrixWorld(true)}})}
+    const tb=B[`thumb_01_${sd}`];if(tb){
+      // thumb: its two end joints bend a little, then the whole thumb swings so its tip rests on the middle joints of the
+      // index and middle fingers (where a fist's thumb sits)
+      [2,3].forEach((k,j)=>{const b=B[`thumb_0${k}_${sd}`],c=B[`thumb_0${k+1}_${sd}`]||B[`thumb_04_leaf_${sd}`];if(!b||!c)return;
+        const td=P(c.name).sub(P(b.name)).normalize(),th=new THREE.Vector3().crossVectors(td,pn).normalize();turnW(b,th,FIST.t[j]*DEG);sc.updateMatrixWorld(true)});
+      const o=P(`thumb_01_${sd}`),tip=P(`thumb_04_leaf_${sd}`).sub(o).normalize();
+      const tgt=P(`index_03_${sd}`).lerp(P(`middle_03_${sd}`),.4).addScaledVector(pn,.012).sub(o).normalize();
+      const wq0=tb.getWorldQuaternion(new THREE.Quaternion());
+      setW(tb,new THREE.Quaternion().setFromUnitVectors(tip,tgt).multiply(wq0));sc.updateMatrixWorld(true)}}
   sc.updateMatrixWorld(true);
   // each body bone's rest rotation, relative to the frame the rig would have in that rest pose
   const fr=(n,ch,zh)=>{const q=new THREE.Quaternion();if(!ch)return q;frYZ(q,P(n).sub(P(ch)),zh,new THREE.Vector3(0,0,1));return q};
@@ -260,17 +381,75 @@ function dressBody(f,g,nm){
   const drv=new Map(D.map(d=>[d.b,d])),order=[];B.root.traverse(o=>{if(o.isBone)order.push(o)});
   const pelRest=P('pelvis'),thRest=P('thigh_l').add(P('thigh_r')).multiplyScalar(.5).sub(pelRest),pelQ0=W('pelvis').invert();
   const WQ=new Map(),pq=new THREE.Quaternion(),hm=new THREE.Vector3(),hr=new THREE.Vector3();
-  f.root.traverse(o=>{if(o.isMesh&&o.material!==MG&&!o.userData.keep)o.visible=false});
+  f.root.traverse(o=>{if(o.isMesh)o.visible=false}); // the body replaces the whole simple rig, gloves included
+  // fist turn: each hand's palm and knuckle line in the hand bone's own frame, so the forearm can roll the fist the way a
+  // fighter's does: upright in the guard (palms facing each other, a little towards the face), turning over palm down as
+  // the arm straightens into a punch
+  const HR={};for(const sd of ['l','r'])if(B[`middle_01_${sd}`]&&B[`pinky_01_${sd}`]){const iq=W(`hand_${sd}`).invert();
+    const fd=P(`middle_01_${sd}`).sub(P(`hand_${sd}`)).normalize(),kn=P(`pinky_01_${sd}`).sub(P(`index_01_${sd}`)).normalize();
+    HR[`hand_${sd}`]={sd,fd:fd.clone().applyQuaternion(iq),pn:fd.clone().cross(kn).multiplyScalar(sd=='r'?1:-1).normalize().applyQuaternion(iq)}}
+  const _a=new THREE.Vector3(),_c=new THREE.Vector3(),_t=new THREE.Vector3(),_s=new THREE.Vector3(),_h=new THREE.Vector3(),_r=new THREE.Quaternion();
+  const fistTurn=(b,w)=>{const h=HR[b.name];if(!h)return;const S=h.sd=='l'?'L':'R',cq=wq(f.J.ch);
+    _a.copy(h.fd).applyQuaternion(w);_c.copy(h.pn).applyQuaternion(w);
+    f.J['s'+S].getWorldPosition(_s);f.E['e'+S].getWorldPosition(_h);const ua=_s.distanceTo(_h);f.E['e'+S].localToWorld(_h.set(0,-.243,0));
+    const ext=clampN((_s.distanceTo(_h)/(ua+.243)-.78)/.18,0,1),e=ext*ext*(3-2*ext);
+    _t.set(h.sd=='l'?-1:1,0,-.35).normalize().applyQuaternion(cq).lerp(_v.set(0,-1,0),e);
+    // body shots: the fist turns palm up, back of the hand to the floor (uL / uR in the pose, 0..1)
+    // (negative = palm down, for elbows)
+    const pu=f.up?f.up[S]:0;if(pu>0)_t.lerp(_v.set(0,1,0),pu).normalize();else if(pu<0)_t.lerp(_v.set(0,-1,0),-pu).normalize();
+    const pc=_c.addScaledVector(_a,-_c.dot(_a)),pt=_t.addScaledVector(_a,-_t.dot(_a));if(pc.lengthSq()<1e-6||pt.lengthSq()<1e-6)return;
+    // body shots need the fist turned right over (about 180 degrees from the rest pose); past what the wrist takes
+    // (about 110 degrees) the forearm turns too, the way the forearm bones roll over each other, so the wrist doesn't twist
+    const lim=1.9+1.2*Math.abs(pu),ang=clampN(Math.atan2(_v.crossVectors(pc,pt).dot(_a),pc.dot(pt)),-lim,lim);
+    const fo=pu?Math.sign(ang)*Math.max(0,Math.abs(ang)-1.5)*.6*Math.min(1,Math.abs(pu)*2):0;
+    if(fo){const lb=b.parent,lw=WQ.get(lb);if(lb&&lw){_r.setFromAxisAngle(_a,fo);lw.premultiply(_r);const pp=lb.parent&&lb.parent.isBone?WQ.get(lb.parent):sc.quaternion;lb.quaternion.copy(pp).invert().multiply(lw)}}
+    w.premultiply(_r.setFromAxisAngle(_a,ang));};
   const sync=()=>{
     for(const b of order){const par=b.parent&&b.parent.isBone?WQ.get(b.parent):sc.quaternion;const d=drv.get(b);
-      if(d){const w=d.get().multiply(d.o);b.quaternion.copy(par).invert().multiply(w);WQ.set(b,w)}else WQ.set(b,par.clone().multiply(b.quaternion))}
+      if(d){const w=d.get().multiply(d.o);fistTurn(b,w);const pq2=b.parent&&b.parent.isBone?WQ.get(b.parent):par;b.quaternion.copy(pq2).invert().multiply(w);WQ.set(b,w)}else WQ.set(b,par.clone().multiply(b.quaternion))}
     // hips: the body's hip joints sit on the rig's hip joints
     f.J.hL.getWorldPosition(hm);f.J.hR.getWorldPosition(hr);hm.add(hr).multiplyScalar(.5);
     pq.copy(WQ.get(B.pelvis)).multiply(pelQ0);B.pelvis.position.copy(hm).sub(thRest.clone().applyQuaternion(pq));
     if(B.pelvis.parent!==sc&&B.pelvis.parent.isBone){B.pelvis.parent.updateMatrixWorld(true);B.pelvis.parent.worldToLocal(B.pelvis.position)}};
   return {scene:sc,sync};
 }
-const loadPose=k=>PCACHE[k]||(PCACHE[k]=fetch(new URL('pose/'+k+'.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null));
+const loadPose=k=>PCACHE[k]||(PCACHE[k]=fetch(new URL('pose/'+k+'.json',import.meta.url)).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.steps)scriptSteps(d);return d}).catch(()=>null));
+/* Scripted footwork (pose/<clip>.json "steps"), for clips where the camera moves around the fighter so the tracked feet
+   slide instead of stepping. Each foot has a home spot in a stance facing the phone and a list of steps
+   [start, end, offset forward in metres]: it stays planted between steps and slides low to its new spot during one.
+   The body travels with the feet (halfway between them), so the hips stay over the stance. */
+const sstepN=u=>u*u*(3-2*u);
+// A step marked air ([start, end, offset, 1]) is a kick: the foot leaves the floor (lock fades out), the pose moves the
+// leg freely, and it lands on its new spot at the end. The body only travels with it as it comes down.
+function stepCore(L,t,k){L=L||[];const n=L.length,V=e=>e?e[k]??0:0; // (no steps: the foot stays home)
+  let off=V(L[n-1]),u=0,from=off,air=0,tgt=off,w=1;
+  for(const e of L){const [a,b]=e,dz=V(e),ai=e[3],lf=e[5]??.7; /* e[5]: when a kicking foot starts heading for its landing spot, as a share of the step */if(t>=b){from=off=tgt=dz;continue}
+    if(t>a){u=(t-a)/(b-a);if(ai){air=1;off=from+(dz-from)*sstepN(Math.min(1,Math.max(0,(u-lf)/(1-lf))));tgt=u<.5?from:dz;
+      w=u<.5?1-sstepN(Math.min(1,u/.15)):sstepN(Math.max(0,(u-lf)/(1-lf)))}else{off=tgt=from+(dz-from)*sstepN(u)}break}
+    from=off=tgt;break}
+  // before the first step of the loop the foot sits where the last step left it
+  return {off,tgt,w,air,u:u>0&&u<1?u:0}}
+// a step is [start, end, forward offset, in the air (a kick), sideways offset]
+function footAt(S,side,t){const z=stepCore(S[side],t,2),x=stepCore(S[side],t,4);z.offx=x.off;z.tgtx=x.tgt;return z}
+// follow-through turn after a kick (steps.spin: [[t, radians]...], smooth monotone curve; steps.pivot: the floor spot the
+// body turns about, the standing foot). The feet's spots and the hips turn about it together, so nothing slides.
+function spinAt(S,t){const K=S&&S.spin;if(!K||t<=K[0][0])return 0;const n=K.length;if(t>=K[n-1][0])return K[n-1][1];
+  let i=0;while(t>K[i+1][0])i++;const sl=j=>(K[j+1][1]-K[j][1])/(K[j+1][0]-K[j][0]);
+  const m=j=>{if(j<=0||j>=n-1)return 0;const a=sl(j-1),b=sl(j);return a*b<=0?0:2*a*b/(a+b)}; // Fritsch-Carlson slopes
+  const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,u2=u*u,u3=u2*u;
+  return (2*u3-3*u2+1)*K[i][1]+(u3-2*u2+u)*h*m(i)+(-2*u3+3*u2)*K[i+1][1]+(u3-u2)*h*m(i+1)}
+function spinXZ(S,t,x,z){const a=spinAt(S,t);if(!a)return [x,z];const [px,pz]=S.pivot,dx=x-px,dz=z-pz,c=Math.cos(a),s=Math.sin(a);
+  return [px+dx*c+dz*s,pz-dx*s+dz*c]}
+// steps.over: when a kick's standing leg carries the body. Either one window [t0,t1,t2,t3,k] (standing foot steps.overFoot,
+// default L) or a list of them [[t0,t1,t2,t3,k,foot],...]. w: 0..1 in over t0-t1, held, back out over t2-t3.
+function overAt(S,t){const O=S&&S.over;if(!O)return null;const L=Array.isArray(O[0])?O:[[...O,S.overFoot||'L']];
+  for(const [t0,t1,t2,t3,k,ft] of L){if(t<t0||t>t3)continue;return {w:sstepN(clampN((t-t0)/(t1-t0),0,1))*(1-sstepN(clampN((t-t2)/(t3-t2),0,1))),k:k??1,foot:ft||S.overFoot||'L'}}
+  return null}
+function scriptSteps(d){const S=d.steps;for(let i=0;i<d.n;i++){const t=i/d.fps,fa=footAt(S,'L',t),fb=footAt(S,'R',t),a=fa.off,b=fb.off;
+  // (steps.over: [t0,t1,t2,t3,k] the hips move over the standing foot, the pivot, for a kick: k of the way, in t0-t1, back t2-t3)
+  let x0=(fa.offx+fb.offx)/2,z0=(a+b)/2;const ov=overAt(S,t);if(ov&&ov.w){const w=ov.k*ov.w,F=ov.foot=='L'?fa:fb,h=S.home[ov.foot];
+    x0+=(h[0]+F.offx-x0)*w;z0+=(h[1]+F.off-z0)*w} // (towards the standing foot's spot)
+  const [x,z]=spinXZ(S,t,x0,z0);d.r[i]=[100*x,100*z,d.r[i][2]||0]}}
 const _m=new THREE.Matrix4(),_x=new THREE.Vector3(),_y=new THREE.Vector3(),_z=new THREE.Vector3(),_v=new THREE.Vector3();
 const PJ=[...Array(19)].map(()=>new THREE.Vector3()),Q={},QI=new THREE.Quaternion();
 ['p','ab','c','h','uaL','uaR','faL','faR','thL','thR','snL','snR','ftL','ftR'].forEach(k=>Q[k]=new THREE.Quaternion());
@@ -324,13 +503,17 @@ function drive(f,D,t){
    trunk leads). Hips, travel and turning always come from the video; the limbs follow the doc's technique wherever the tracking can't be trusted. Joint limits run after the blend. */
 const _e=new THREE.Euler(),_qd=new THREE.Quaternion(),XA=new THREE.Vector3(1,0,0);
 function docMix(D,yaw){
-  const ks=resolve({yaw,len:D.dur,k:D.doc.map(([t,n])=>[t,n==='g'?{}:P[n]||{}])});
+  const ks=resolve({yaw,len:D.dur,base:D.base,k:D.doc.map(([t,n,fl])=>[t,n==='g'?{}:P[n]||{},fl])}); // base: per-clip stance tweaks
   return (f,t)=>{const p=sample(ks,t),fi=Math.min(D.n-1,Math.max(0,t*D.fps)),i=fi|0,u=fi-i,
     W=a=>1-(a[i]+((a[i+1]??a[i])-a[i])*u)/100,wa=W(D.wa),wl=W(D.wl),wt=D.wt?W(D.wt):.4;
     const E=(o,v,w)=>o.quaternion.slerp(_qd.setFromEuler(_e.set(v[0],v[1],v[2])),w),X=(o,a,w)=>o.quaternion.slerp(_qd.setFromAxisAngle(XA,a),w);
     if(D.tl){// the hips stay level in stance; they tilt only for kicks, knees, jumps and spins
       const mx=(D.tl[i]+((D.tl[i+1]??D.tl[i])-D.tl[i])*u)*DEG,up=AY.clone().applyQuaternion(f.J.pv.quaternion),a=Math.acos(clampN(up.y,-1,1));
       if(a>mx){const tgt=up.clone().lerp(AY,1-mx/a).normalize();f.J.pv.quaternion.premultiply(_qd.setFromUnitVectors(up,tgt))}}
+    // wp (opt-in per clip): how much the breakdown's stance and hip turn lead the pelvis, for clips where the tracker
+    // reads the hips twisted the wrong way. Height and travel still come from the video.
+    if(D.wp){const q=_qd.setFromEuler(_e.set(p.pv[0],p.pv[1]+p.r+spinAt(D.steps,t),p.pv[2]));f.J.pv.quaternion.slerp(q,D.wp)}
+    f.up={L:p.uL||0,R:p.uR||0};
     E(f.J.sp,p.sp,wt);E(f.J.ch,p.ch,wt);E(f.J.hd,p.hd,Math.max(.5,wt));
     E(f.J.sL,p.sL,wa);E(f.J.sR,p.sR,wa);X(f.E.eL,-p.eL,wa);X(f.E.eR,-p.eR,wa);
     E(f.J.hL,p.hL,wl);E(f.J.hR,p.hR,wl);X(f.K.kL,p.kL,wl);X(f.K.kR,p.kR,wl);X(f.F.fL,p.fL,wl);X(f.F.fR,p.fR,wl)};
@@ -354,7 +537,7 @@ function groundFor(f,D){
    - spine twist ±55° (past that the hips turn with the shoulders), lean back 30° / forward 75°, side 35°
    - neck turn ±75°, nod ±50°, tilt ±40° */
 const DEG=Math.PI/180,clampN=(v,a,b)=>Math.min(b,Math.max(a,v)),sstep=(a,b,x)=>{const t=clampN((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-const AY=new THREE.Vector3(0,1,0),AZ=new THREE.Vector3(0,0,1);
+const AX=new THREE.Vector3(1,0,0),AY=new THREE.Vector3(0,1,0),AZ=new THREE.Vector3(0,0,1);
 const wqN=o=>o.getWorldQuaternion(new THREE.Quaternion()),wpN=o=>o.getWorldPosition(new THREE.Vector3());
 const setW=(o,w)=>{o.quaternion.copy(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(w));o.updateMatrixWorld(true)};
 const perpN=(v,n)=>v.clone().addScaledVector(n,-v.dot(n));
@@ -381,7 +564,8 @@ function rigFix(f){
     const {ua,fa,back}=S[s],y=ua.clone().negate(),cy=AY.clone().applyQuaternion(C),cz=AZ.clone().applyQuaternion(C);
     const zDef=cz.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(cy,y)).normalize();
     const bend=Math.acos(clampN(ua.dot(fa),-1,1)),bp=perpN(fa,y);let a=0;
-    if(bp.lengthSq()>1e-6)a=sstep(12*DEG,40*DEG,bend)*sAngN(zDef,bp.normalize(),y);a=clampN(a,-85*DEG,85*DEG);
+    // (the bend's direction is only trusted gradually: an arm just starting to bend can swing its bend plane between frames)
+    if(bp.lengthSq()>1e-6)a=sstep(12*DEG,70*DEG,bend)*sAngN(zDef,bp.normalize(),y);a=clampN(a,-85*DEG,85*DEG);
     const z=zDef.clone().applyAxisAngle(y,a);frYZ(Q,y,z,cz);setW(f.J['s'+s],Q);
     const x=new THREE.Vector3().crossVectors(y,z);let fd=perpN(fa,x);if(fd.lengthSq()<1e-6)fd.copy(ua);fd.normalize();
     let t=Math.acos(clampN(fd.dot(ua),-1,1));if(fd.dot(z)<0)t=0;t=Math.min(t,150*DEG);
@@ -399,15 +583,38 @@ function rigFix(f){
     const kb=Math.acos(clampN(th.dot(sn),-1,1)),toes=perpN(ftZ,yl),bpl=perpN(sn.clone().negate(),yl);
     let at=toes.lengthSq()>1e-4?sAngN(zD,toes.normalize(),yl):0;
     if(bpl.lengthSq()>1e-6)at+=sstep(12*DEG,40*DEG,kb)*wrapA(sAngN(zD,bpl.normalize(),yl)-at);
-    at=clampN(at,-45*DEG,45*DEG);const zl=zD.clone().applyAxisAngle(yl,at);frYZ(Q,yl,zl,pz);setW(f.J['h'+s],Q);
+    at=clampN(wrapA(at),-45*DEG,45*DEG);const zl=zD.clone().applyAxisAngle(yl,at); // wrap first: a folded leg's toes point back (~180°)frYZ(Q,yl,zl,pz);setW(f.J['h'+s],Q);
     const xl=new THREE.Vector3().crossVectors(yl,zl);let sd2=perpN(sn,xl);if(sd2.lengthSq()<1e-6)sd2.copy(th);sd2.normalize();
     let k=Math.acos(clampN(sd2.dot(th),-1,1));if(sd2.dot(zl)>0)k=0;k=Math.min(k,150*DEG);
     sd2=th.clone().multiplyScalar(Math.cos(k)).addScaledVector(zl,-Math.sin(k));
-    const Qs=new THREE.Quaternion();frYZ(Qs,sd2.clone().negate(),zl,pz);setW(f.K['k'+s],Qs);
+    // the shin's front turns with the bend (thigh front rotated by the knee angle): a hint of the thigh's own front would
+    // flip the shin over (180° about itself) once the knee bends past 90°, twisting the knee and turning the foot back
+    const zs=zl.clone().multiplyScalar(Math.cos(k)).addScaledVector(th,Math.sin(k));
+    const Qs=new THREE.Quaternion();frYZ(Qs,sd2.clone().negate(),zs,pz);setW(f.K['k'+s],Qs);
     const Qf=new THREE.Quaternion();frZY(Qf,ftZ,ftY);const Lf=Qs.clone().invert().multiply(Qf);
     clampLocal(Lf,[-30*DEG,30*DEG],[-45*DEG,55*DEG],[-25*DEG,25*DEG]);setW(f.F['f'+s],Qs.clone().multiply(Lf));
   }
-  f.root.updateMatrixWorld(true);
+  f.root.updateMatrixWorld(true);noClip(f);
+}
+/* ---------- no body part through another ----------
+   The fists, forearms and elbows are kept outside the head, face, neck and chest. Each is a few spheres fitted to the
+   body model (measured from its skin in the rig's own frames); an arm part inside one is moved back out to the surface
+   by turning the arm at the shoulder, so the elbow bend and the fist stay as they were. A guard can rest against the
+   face, never sink into it. */
+const NC_BODY=[// [frame, centre, radius]
+  ['hd',[0,.18,.01],.1],['hd',[0,.12,.075],.08],['hd',[0,.055,.06],.06],['hd',[0,0,0],.065], // cranium, face, jaw, neck
+  ['ch',[.08,.05,0],.125],['ch',[-.08,.05,0],.125],['ch',[0,.16,-.02],.11],['ch',[0,-.1,-.01],.125]]; // chest, upper chest, ribs
+const NC_ARM=[[[0,-.325,0],.068],[[0,-.2,0],.046],[[0,-.1,0],.05]]; // in the forearm's frame: fist (thumb included), lower and upper forearm
+const _nc=[...Array(4)].map(()=>new THREE.Vector3()),_ncq=new THREE.Quaternion();
+function noClip(f){
+  for(const S of ['L','R']){const sh=f.J['s'+S],el=f.E['e'+S];
+    for(let it=0;it<4;it++){let best=0,bp=null;
+      for(const [c,r] of NC_ARM){const a=el.localToWorld(_nc[0].set(...c));
+        for(const [fr,bc,br] of NC_BODY){const b=f.J[fr].localToWorld(_nc[1].set(...bc)),d=a.distanceTo(b),pen=br+r-d;
+          if(pen>best){best=pen;bp=[a.clone(),a.clone().sub(b).normalize().multiplyScalar(pen+.002)]}}}
+      if(!bp)break;
+      const o=wpN(sh),u=bp[0].clone().sub(o),v=bp[0].clone().add(bp[1]).sub(o);if(u.lengthSq()<1e-6)break;
+      _ncq.setFromUnitVectors(u.normalize(),v.normalize());setW(sh,_ncq.multiply(wqN(sh)));f.root.updateMatrixWorld(true)}}
 }
 // after the feet are planted: the knee is a hinge. Each leg bone is turned only about its own line (hip-knee for the
 // thigh, knee-ankle for the shin), so no joint moves and planted feet stay put: the knee faces its bend (or the toes
@@ -416,26 +623,35 @@ const _rq=new THREE.Quaternion();
 function legHinge(f){const P=wqN(f.J.pv),pz=AZ.clone().applyQuaternion(P),py=AY.clone().applyQuaternion(P);
   for(const [s,si] of [['L',0],['R',1]]){const H=wpN(f.J['h'+s]),A=wpN(f.F['f'+s]),Fw=wqN(f.F['f'+s]);let K=wpN(f.K['k'+s]);
     const lo=Math.min(wpN(f.mk[si*3]).y,wpN(f.mk[si*3+1]).y);
-    if(lo<.05){// planted: a bent knee tracks over the toes (swing it about the hip-ankle line, within 20° of the toes)
+    // how planted the foot is: fully on the floor below 3 cm, fully in the air above 8 cm, blended between so the
+    // knee and foot rules fade in and out instead of snapping as the foot lifts
+    const pw=1-sstep(.03,.08,lo);
+    if(pw>0){// planted: a bent knee tracks over the toes (swing it about the hip-ankle line, within 20° of the toes)
       const ax=A.clone().sub(H).normalize(),kd=perpN(K.clone().sub(H),ax),toe=perpN(AZ.clone().applyQuaternion(Fw),ax);
-      if(kd.length()>.02&&toe.lengthSq()>.04){const ph=sAngN(kd.normalize(),toe.normalize(),ax),ex=ph-clampN(ph,-20*DEG,20*DEG);
+      if(kd.length()>.02&&toe.lengthSq()>.04){const ph=sAngN(kd.normalize(),toe.normalize(),ax),ex=(ph-clampN(ph,-20*DEG,20*DEG))*pw;
         if(Math.abs(ex)>1e-4){_rq.setFromAxisAngle(ax,ex);const Wt=wqN(f.J['h'+s]),Ws=wqN(f.K['k'+s]);setW(f.J['h'+s],_rq.clone().multiply(Wt));setW(f.K['k'+s],_rq.clone().multiply(Ws));K=wpN(f.K['k'+s])}}}
     const th=K.clone().sub(H).normalize(),sn=A.clone().sub(K).normalize(),y=th.clone().negate();
     const zD=pz.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(py,y)).normalize();
     const toes=perpN(AZ.clone().applyQuaternion(Fw),y),bp=perpN(sn.clone().negate(),y),kb=Math.acos(clampN(th.dot(sn),-1,1));
     let at=toes.lengthSq()>1e-4?sAngN(zD,toes.normalize(),y):0;
     if(bp.lengthSq()>1e-6)at+=sstep(12*DEG,40*DEG,kb)*wrapA(sAngN(zD,bp.normalize(),y)-at);
-    const z=zD.clone().applyAxisAngle(y,clampN(at,-45*DEG,45*DEG));
+    // (in the air the kneecap always faces the way the knee bends: clamping the hip roll there would leave the shin
+    // bending off to the side of the knee, a twisted leg)
+    const lim=pw>0?45*DEG:Math.PI,z=zD.clone().applyAxisAngle(y,clampN(wrapA(at),-lim,lim));
     const Wt=wqN(f.J['h'+s]),Ws=wqN(f.K['k'+s]),zc=perpN(AZ.clone().applyQuaternion(Wt),th);
     if(zc.lengthSq()>1e-8){_rq.setFromAxisAngle(th,sAngN(zc.normalize(),perpN(z,th).normalize(),th));setW(f.J['h'+s],_rq.multiply(Wt))}
-    const zt=AZ.clone().applyQuaternion(wqN(f.J['h'+s])),zs=perpN(AZ.clone().applyQuaternion(Ws),sn),zw=perpN(zt,sn);
+    // the shin turns about its own line until its hinge axis matches the thigh's (the knee's axis, square to both bones;
+    // matching the fronts instead flips the shin over once the knee bends past 90°)
+    const zt=AX.clone().applyQuaternion(wqN(f.J['h'+s])),zs=perpN(AX.clone().applyQuaternion(Ws),sn),zw=perpN(zt,sn);
     if(zs.lengthSq()>1e-8&&zw.lengthSq()>1e-8)_rq.setFromAxisAngle(sn,sAngN(zs.normalize(),zw.normalize(),sn));else _rq.identity();
     setW(f.K['k'+s],_rq.multiply(Ws));
     // in the air the foot follows the shin, within the ankle's range; planted it keeps its place on the floor
-    if(lo<.05){// planted: the foot points within 30° of the knee (turned about the vertical, so the sole stays flat)
-      const kz=perpN(AZ.clone().applyQuaternion(wqN(f.J['h'+s])),AY),fz=perpN(AZ.clone().applyQuaternion(Fw),AY);
-      if(kz.lengthSq()>.01&&fz.lengthSq()>.01){const ps=sAngN(kz.normalize(),fz.normalize(),AY),ex=ps-clampN(ps,-30*DEG,30*DEG);if(ex)Fw.premultiply(_rq.setFromAxisAngle(AY,-ex))}
-      setW(f.F['f'+s],Fw)}else{const Qs=wqN(f.K['k'+s]),L=Qs.clone().invert().multiply(Fw);clampLocal(L,[-30*DEG,30*DEG],[-45*DEG,55*DEG],[-25*DEG,25*DEG]);setW(f.F['f'+s],Qs.multiply(L))}}}
+    {// planted: the foot points within 30° of the knee (turned about the vertical, so the sole stays flat);
+     // in the air it follows the shin within the ankle's range; in between, a blend of the two
+      const Qs=wqN(f.K['k'+s]),L=Qs.clone().invert().multiply(Fw);clampLocal(L,[-30*DEG,30*DEG],[-45*DEG,55*DEG],[-25*DEG,25*DEG]);const air=Qs.multiply(L);
+      if(pw>0){const kz=perpN(AZ.clone().applyQuaternion(wqN(f.J['h'+s])),AY),fz=perpN(AZ.clone().applyQuaternion(Fw),AY);
+        if(kz.lengthSq()>.01&&fz.lengthSq()>.01){const ps=sAngN(kz.normalize(),fz.normalize(),AY),ex=ps-clampN(ps,-30*DEG,30*DEG);if(ex)Fw.premultiply(_rq.setFromAxisAngle(AY,-ex))}
+        setW(f.F['f'+s],air.slerp(Fw,pw))}else setW(f.F['f'+s],air)}}}
 /* ---------- planted feet ----------
    A foot on the floor must not slide. Once per move, every frame is posed and each foot's contact stretches are
    found (sole within 5 cm of the floor, foot not swinging). During a stretch the ankle is pinned to one spot on the
@@ -449,11 +665,25 @@ function legIK(f,LK,t){
   const fi=LK?((t%LK.len)+LK.len)%LK.len*30:0,i=Math.min(LK?LK.n-1:0,fi|0);
   // if a planted foot is out of the leg's reach, lower the hips just enough to reach it (no hanging feet)
   // (worked out once per move in reachDowns and smoothed, so the hips never drop suddenly)
-  if(LK&&LK.down){const u=fi-i,d=LK.down[i]+(LK.down[(i+1)%LK.n]-LK.down[i])*u;if(d>0){f.root.position.y-=d;f.root.updateMatrixWorld(true)}}
+  const y0=f.root.position.y; // body height as posed (a kicking foot's target was taken there)
+  if(LK&&LK.down){const u=fi-i,d=LK.down[i]+(LK.down[(i+1)%LK.n]-LK.down[i])*u;if(d){f.root.position.y-=d;f.root.updateMatrixWorld(true)}}
   for(const s of [0,1]){
     const hp=s?f.J.hR:f.J.hL,kn=s?f.K.kR:f.K.kL,an=s?f.F.fR:f.F.fL;
     hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F);
-    _T.copy(_A);const lk=LK&&LK.a[s][i];if(lk&&lk[3]>0)_T.lerp(_P.set(lk[0],lk[1],lk[2]),lk[3]);
+    // the planted spot is stored per video frame; slide between this frame's and the next so a stepping foot moves smoothly
+    let lk=LK&&LK.a[s][i];const lk2=LK&&LK.a[s][(i+1)%LK.n],uu=fi-i;
+    if(lk&&lk2){lk=[0,1,2,3].map(c=>lk[c]+(lk2[c]-lk[c])*uu).concat([uu<.5?lk[4]:lk2[4]]);if(lk[4]===2){const A0=LK.a[s][i],M=(c,d)=>c&&d?[0,1,2].map(e=>c[e]+(d[e]-c[e])*uu):c||d;lk[5]=M(A0[5],lk2[5]);lk[6]=M(A0[6],lk2[6]);lk[7]=(A0[7]||0)*(1-uu)+(lk2[7]||0)*uu}}
+    else if(lk)lk=[lk[0],lk[1],lk[2],lk[3]*(1-uu),lk[4]];else if(lk2)lk=[lk2[0],lk2[1],lk2[2],lk2[3]*uu,lk2[4]];
+    _T.copy(_A);if(lk&&lk[3]>0)_T.lerp(_P.set(lk[0],lk[1],lk[2]),lk[3]);
+    if(lk&&lk[4]===2)_T.y+=f.root.position.y-y0; // (a kicking foot moves with the body as it lowers or rises onto the standing leg)
+    // a tracked kick (steps.arc): the foot goes where the fighter's thigh and shin directions put it from this hip
+    let KH=null;if(lk&&lk[7]>0&&lk[5]&&lk[6]){const a=_K.distanceTo(_H),b=_A.distanceTo(_K),uT=_d1.fromArray(lk[5]).normalize(),uB=_d2.fromArray(lk[6]).normalize();
+      KH=_H.clone().addScaledVector(uT,a);_T.lerp(KH.clone().addScaledVector(uB,b*.995),lk[7])}
+    // a kick's standing leg stays locked: where its sole would sit below the floor the whole body rises onto it, rather than
+    // the knee bending to lift the foot (weighted in and out with the kick)
+    if(LK&&LK.st){const w=LK.st[s][i]+((LK.st[s][(i+1)%LK.n]||0)-LK.st[s][i])*uu,len=_K.distanceTo(_H)+_A.distanceTo(_K),
+      hz=Math.hypot(_T.x-_H.x,_T.z-_H.z),need=_T.y+Math.sqrt(Math.max(0,(len*.9985)**2-hz*hz)),up=(need-_H.y)*w;
+      if(up>0){f.root.position.y+=up;f.root.updateMatrixWorld(true);hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F)}}
     for(let pass=0;pass<2;pass++){
     if(pass){// second pass: a sole below the floor is lifted out; a planted sole hovering above it is pressed down
       let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_d1);lo=Math.min(lo,_d1.y)});
@@ -461,8 +691,9 @@ function legIK(f,LK,t){
       hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F);_T.copy(_A);_T.y-=lo}
     const a=_K.distanceTo(_H),b=_A.distanceTo(_K),d=_N.subVectors(_T,_H),L=Math.max(Math.abs(a-b)+1e-3,Math.min(d.length(),a+b-1e-3));d.normalize();
     // knee direction: the tracked knee, with its forward part made to match the way the foot points
-    const pole=_P.subVectors(_K,_H);pole.addScaledVector(d,-pole.dot(d));
-    _F.sub(_A);_F.y=0;_F.addScaledVector(d,-_F.dot(d));if(_F.lengthSq()>1e-6){_F.normalize();const fw=pole.dot(_F);if(fw<0)pole.addScaledVector(_F,-2*fw)}
+    const pole=_P.subVectors(_K,_H);if(KH)pole.lerp(KH.sub(_H),lk[7]); // (a tracked kick: the knee points where the fighter's did)
+    pole.addScaledVector(d,-pole.dot(d));
+    _F.sub(_A);_F.y=0;_F.addScaledVector(d,-_F.dot(d));if((lk?lk[4]!==2:_A.y<.16)&&_F.lengthSq()>1e-6){_F.normalize();const fw=pole.dot(_F);if(fw<0)pole.addScaledVector(_F,-2*fw)} // (not for a kicking foot: a lifting foot points back)
     if(pole.lengthSq()<1e-8)pole.copy(_F);pole.normalize();
     const along=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-along*along));
     const nK=new THREE.Vector3().copy(_H).addScaledVector(d,along).addScaledVector(pole,h),nA=new THREE.Vector3().copy(_H).addScaledVector(d,L);
@@ -480,14 +711,14 @@ function legIK(f,LK,t){
 // how far the hips must lower in each frame for the planted feet to be reachable, smoothed over ~0.1 s
 function reachDowns(f,pose,LK){
   const D=[];for(let i=0;i<LK.n;i++){pose(i/30);f.root.updateMatrixWorld(true);let down=0;
-    for(const s of [0,1]){const lk=LK.a[s][i];if(!lk||lk[3]<=0)continue;
+    for(const s of [0,1]){const lk=LK.a[s][i];if(!lk||lk[3]<=0||lk[4]===2)continue; // (a kicking foot in the air never sets the hip height)
       const hp=s?f.J.hR:f.J.hL,kn=s?f.K.kR:f.K.kL,an=s?f.F.fR:f.F.fL;hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);
       let so=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);so=Math.min(so,_P.y)});so=_A.y-so; // ankle height above the sole, as the foot is angled now
-      const r=(_K.distanceTo(_H)+_A.distanceTo(_K))*.985,dx=lk[0]-_H.x,dz=lk[2]-_H.z,v=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz)),cur=_H.y-(lk[4]||LK.flat?lk[1]:so);
-      if(cur>v)down=Math.max(down,(cur-v)*lk[3])}
+      const r=(_K.distanceTo(_H)+_A.distanceTo(_K))*(LK.st&&LK.st[s][i]?.999:.985),dx=lk[0]-_H.x,dz=lk[2]-_H.z,v=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz)),cur=_H.y-(lk[4]||LK.flat?lk[1]:so);
+      if(cur>v)down=Math.max(down,(cur-v)*lk[3]);else if(LK.st&&LK.st[s][i])down=Math.min(down,(cur-v)*lk[3])} // a kick's standing leg: the hips rise onto it, locked straight
     D.push(down)}
   // smooth, but never by less than needed nearby: take a running max over +-3 frames first, then a Gaussian
-  const n=D.length,M=D.map((_,i)=>{let m=0;for(let k=-3;k<=3;k++)m=Math.max(m,D[(i+k+n)%n]);return m});
+  const n=D.length,M=D.map((_,i)=>{let m=-1e9;for(let k=-3;k<=3;k++)m=Math.max(m,D[(i+k+n)%n]);return m});
   const R=5,sg=2.5,w=[...Array(2*R+1)].map((_,k)=>Math.exp(-((k-R)**2)/(2*sg*sg)));
   LK.down=M.map((_,i)=>{let a=0,ws=0;for(let k=-R;k<=R;k++){a+=M[(i+k+n)%n]*w[k+R];ws+=w[k+R]}return a/ws});return LK;
 }
@@ -501,10 +732,60 @@ function planLocks(plan,len){
   return {len,n,a};
 }
 // contact stretches for each foot, from the move as posed without IK
-function footLocks(f,pose,len,always){
-  const n=Math.max(2,Math.round(len*30)),rec=[[],[]],v=new THREE.Vector3();
+// the body's centre of mass (segment masses as fractions of body weight, Dempster/Winter), for balance on one foot
+const COM_SEG=[['hd',null,.081],['pv','ch',.497],['sL','eL',.028],['sR','eR',.028],['eL','hL_',.022],['eR','hR_',.022],['hL','kL',.1],['hR','kR',.1],['kL','fL',.061],['kR','fR',.061]];
+function bodyCoM(f){const o=n=>n==='hL_'?f.tips[0]:n==='hR_'?f.tips[1]:f.J[n]||f.E[n]||f.K[n]||f.F[n];const c=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3();
+  for(const [x,y,w] of COM_SEG){o(x).getWorldPosition(a);if(y){o(y).getWorldPosition(b);a.add(b).multiplyScalar(.5)}c.addScaledVector(a,w)}return c}
+// steps.arc {s,t:[t0,t1,t2,t3],rot}: the kicking foot travels the way the fighter's did. Its direction from the hip comes
+// from the tracked video (turned by rot degrees into the coach's frame, smoothed over 5 frames), and so does the knee
+// bend (chamber, snap out, fold back), which sets how far the foot reaches with the coach's own thigh and shin lengths
+function arcTrk(D,A,s,t){// the tracked thigh and shin directions at time t (unit vectors, turned into the coach's frame, 3-frame smoothed)
+  const hi=s?10:9,ki=s?12:11,ai=s?14:13,c=t*D.fps,T=[0,0,0],B=[0,0,0],th=(A.rot||0)*DEG,cs=Math.cos(th),sn=Math.sin(th);
+  for(let k=-1;k<=1;k++){const q=D.j[Math.min(D.n-1,Math.max(0,Math.round(c)+k))];
+    const a=[0,1,2].map(e=>q[ki][e]-q[hi][e]),b=[0,1,2].map(e=>q[ai][e]-q[ki][e]),la=Math.hypot(...a),lb=Math.hypot(...b);
+    for(let e=0;e<3;e++){T[e]+=a[e]/la;B[e]+=b[e]/lb}}
+  const rot=v=>{const l=Math.hypot(...v)||1;return [(v[0]*cs-v[2]*sn)/l,v[1]/l,(v[2]*cs+v[0]*sn)/l]};return [rot(T),rot(B)]}
+function arcAt(D,S,s,i){const A=S.arc;if(!A||!D.j||(A.s=='R'?1:0)!==s)return null;const t=i/30,[t0,t1,t2,t3]=A.t,
+    w=sstepN(clampN((t-t0)/(t1-t0),0,1))*(1-sstepN(clampN((t-t2)/(t3-t2),0,1)));if(!w)return null;
+  // the leg is rebuilt joint by joint when it is solved: the thigh points where the fighter's did and the shin where his
+  // did, at the coach's own thigh and shin lengths (so the knee bend is his too, and the foot never jumps as it folds in)
+  let [uT,uB]=arcTrk(D,A,s,t);
+  // follow-through (A.ft [f0,f1]): after the hit the leg keeps going the way it kicked (A.sweep: [[t,deg]] further across). The video
+  // shows the thigh swinging back as the fighter turns away from the phone, which on the coach reads as the leg twisting
+  // round, so from here only the thigh's height and the knee bend are his, and after A.post.from not even those (the
+  // camera can't see a knee held up towards it): the knee stays up at chest height, then drops to land
+  if(A.ft&&t>A.ft[0]){const [f0,f1]=A.ft,[a0]=arcTrk(D,A,s,f0),az=Math.atan2(a0[0],a0[2])+(A.sweep?spinAt({spin:A.sweep.map(([k,v])=>[k,v*DEG])},t):0),
+      el=v=>Math.asin(clampN(v[1],-1,1)),bd=(a,b)=>Math.acos(clampN(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1)),P=A.post;
+    let e=el(uT),b=bd(uT,uB);
+    if(P&&t>P.from){const [p0,p1]=arcTrk(D,A,s,P.from);e=spinAt({spin:[[P.from,el(p0)]].concat(P.el.map(([k,v])=>[k,v*DEG]))},t);
+      b=spinAt({spin:[[P.from,bd(p0,p1)]].concat(P.bend.map(([k,v])=>[k,v*DEG]))},t)}
+    const C=a=>[Math.cos(a)*Math.sin(az),Math.sin(a),Math.cos(a)*Math.cos(az)],k=sstepN(clampN((t-f0)/(f1-f0),0,1)),
+      L=(u,v)=>{const r=u.map((x,e)=>x+(v[e]-x)*k),l=Math.hypot(...r)||1;return r.map(x=>x/l)};
+    uT=L(uT,C(e));uB=L(uB,C(e-b))}
+  return [uT,uB,w]}
+function footLocks(f,pose,len,always,D){
+  const n=Math.max(2,Math.round(len*30)),rec=[[],[]],v=new THREE.Vector3(),com=[];
   for(let i=0;i<n;i++){pose(i/30);f.root.updateMatrixWorld(true);
-    [0,1].forEach(s=>{const an=s?f.F.fR:f.F.fL;an.getWorldPosition(v);let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);lo=Math.min(lo,_P.y)});rec[s].push([v.x,v.y,v.z,lo])})}
+    [0,1].forEach(s=>{const an=s?f.F.fR:f.F.fL;an.getWorldPosition(v);let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);lo=Math.min(lo,_P.y)});rec[s].push([v.x,v.y,v.z,lo])})
+    if(D&&D.steps&&D.steps.over){const ov=overAt(D.steps,i/30),c=bodyCoM(f),fw=_P.set(0,0,1).applyQuaternion(f.F[(ov?ov.foot:'L')=='L'?'fL':'fR'].getWorldQuaternion(_q1));fw.y=0;fw.normalize();c.fx=.06*fw.x;c.fz=.06*fw.z;com.push(c)}}
+  if(D&&D.steps){const S=D.steps;// scripted footwork: home spot plus the step offset; heel height from the pose, a low slide between spots
+    // kick (steps.over): the hips shift so the straight standing leg's foot, as posed, lands on its spot on the floor (the
+    // body balances over the standing foot), instead of the leg bending to reach a spot it isn't over
+    if(S.over&&!D._over){D._over=1;
+      for(let i=0;i<n&&i<D.r.length;i++){const t=i/30,ov=overAt(S,t),w=ov?ov.w:0;if(!w)continue;const sd=ov.foot,h=S.home[sd];
+        const fp=footAt(S,sd,t),[x,z]=spinXZ(S,t,h[0]+fp.offx,h[1]+fp.off),c=com[i],
+          cx=(x+c.fx-c.x)*w,cz=(z+c.fz-c.z)*w; // balance point: the ball of the foot, a little in front of the ankle
+        D.r[i][0]+=100*cx;D.r[i][1]+=100*cz;for(const R of rec){R[i][0]+=cx;R[i][2]+=cz}}}
+    // (st: the standing leg of a kick may lock straight; elsewhere planted legs keep a little bend)
+    const st=[0,1].map(s=>rec[s].map((_,i)=>{const ov=overAt(S,i/30);return ov&&ov.foot==(s?'R':'L')?ov.w:0}));
+    return {len,n,st,a:[0,1].map(s=>{const sd=s?'R':'L',h=S.home[sd];return rec[s].map((r,i)=>{const p=footAt(S,sd,i/30);
+      // kick: the foot's target slides from its spot on the floor to where the pose puts it as it lifts (and back as it
+      // lands), so the leg is never pulled back towards the floor spot while the knee comes up
+      if(p.air){const w=p.w,[x,z]=spinXZ(S,i/30,h[0]+p.tgtx,h[1]+p.tgt);const ar=arcAt(D,S,s,i);return [x*w+r[0]*(1-w),(r[1]-r[3])*w+r[1]*(1-w),z*w+r[2]*(1-w),1,2,ar&&ar[0],ar&&ar[1],ar?ar[2]*(1-w):0]} // flag 2: kicking foot
+      const t=i/30,[x,z]=spinXZ(S,t,h[0]+p.offx,h[1]+p.off);
+      // turning through: the foot that isn't the pivot travels round it on the ball of the foot, barely off the floor
+      const sw=sd!==(S.overFoot||'L')?Math.min(1,Math.abs(spinAt(S,t+.02)-spinAt(S,t-.02))/.04/8):0;
+      return [x,r[1]-r[3]+(p.u?Math.sin(Math.PI*p.u)*(S.lift||.03):0)+.015*sw,z,1,p.u||sw>.05?1:0]})})}}
   const a=[0,1].map(s=>{const R=rec[s],out=Array(n).fill(null);
     const on=R.map((r,i)=>{const p=R[(i-1+n)%n],q=R[(i+1)%n],sp=Math.hypot(q[0]-p[0],q[2]-p[2])/2;return always||(r[3]<.06&&sp<.25)});
     const seg=[];let i=0;while(i<n){if(!on[i]){i++;continue}let j=i;while(j<n&&on[j])j++;const L=j-i;
@@ -518,7 +799,9 @@ function footLocks(f,pose,len,always){
       let up=0;for(let g=0;g<gap;g++)up=Math.max(up,R[(A.j+g)%n][3]);if(up>.15)return;
       A.out=0;B.in=0;for(let g=0;g<gap;g++){const u=(g+1)/(gap+1),sm=u*u*(3-2*u),fi=(A.j+g)%n,r=R[fi];
         out[fi]=[A.T[0]+(B.T[0]-A.T[0])*sm,A.T[1]+(B.T[1]-A.T[1])*sm+Math.sin(Math.PI*u)*Math.min(.08,Math.max(.02,Math.hypot(B.T[0]-A.T[0],B.T[2]-A.T[2])*.3)),A.T[2]+(B.T[2]-A.T[2])*sm,1,1]}});
-    seg.forEach(A=>{const L=A.j-A.i;if(L===n){A.in=A.out=0}for(let k=0;k<L;k++){const e=Math.min(A.in?(k+1)/A.in:1,A.out?(L-k)/A.out:1),w=Math.min(1,e);out[A.i+k]=[...A.T,w*w*(3-2*w)]}});
+    // always===2: the foot stays on its spot but keeps its own height each frame, so a heel can still lift onto the ball of the foot
+    seg.forEach(A=>{const L=A.j-A.i;if(L===n){A.in=A.out=0}for(let k=0;k<L;k++){const e=Math.min(A.in?(k+1)/A.in:1,A.out?(L-k)/A.out:1),w=Math.min(1,e),r=R[A.i+k];
+      out[A.i+k]=[A.T[0],always===2?r[1]-r[3]:A.T[1],A.T[2],w*w*(3-2*w)]}});
     return out});
   return {len,n,a};
 }
@@ -608,7 +891,7 @@ function mount(el,id){
     const R=4,sg=2.2,w=[...Array(2*R+1)].map((_,k)=>Math.exp(-((k-R)**2)/(2*sg*sg)));
     KG=g.map((_,i)=>{let a=0,ws=0;for(let k=-R;k<=R;k++){a+=g[(i+k+n)%n]*w[k+R];ws+=w[k+R]}return a/ws})}
   if(mv.prop!=='mount'){const lk=mv.feet?planLocks(mv.feet,mv.len):footLocks(f,pose,mv.len,mv.plant);lk.flat=1;LK=reachDowns(f,pose,lk)}
-  if(mv.pose)loadPose(mv.pose).then(d=>{if(!d)return;if(d.doc&&!d.mix)d.mix=docMix(d,mv.yaw);if(!d.g)d.g=groundFor(f,d);PD=d;LK=reachDowns(f,pose,footLocks(f,pose,d.dur,0))});
+  if(mv.pose)loadPose(mv.pose).then(d=>{if(!d)return;if(d.doc&&!d.mix)d.mix=docMix(d,mv.yaw);if(!d.g)d.g=groundFor(f,d);PD=d;LK=reachDowns(f,pose,footLocks(f,pose,d.dur,d.plant||0,d))}); // plant 1: feet pinned all clip; 2: pinned but heel height kept // plant: both feet stay down the whole clip (moves thrown in place)
 
   const cam=new THREE.PerspectiveCamera(34,1,.05,40);cam.layers.enable(1);
   const ctl=new OrbitControls(cam,cv);ctl.target.set(0,.9,1.25);ctl.enablePan=false;ctl.enableZoom=false;ctl.enableDamping=true;
@@ -643,7 +926,7 @@ function mount(el,id){
   const probe=t=>{if(mv.prop==='mount')pose(t);else plant(t);f.root.updateMatrixWorld(true);
     const P=o=>o.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(4));
     return {len:PD?PD.dur:mv.len,data:!!PD,hips:P(f.J.pv),chest:P(f.J.ch),head:P(f.J.hd),sh:[P(f.J.sL),P(f.J.sR)],hipJ:[P(f.J.hL),P(f.J.hR)],
-      knee:[P(f.K.kL),P(f.K.kR)],ankle:[P(f.F.fL),P(f.F.fR)],hands:[P(f.tips[0]),P(f.tips[1])],toes:[P(f.tips[2]),P(f.tips[3])],mk:f.mk.map(P),
+      knee:[P(f.K.kL),P(f.K.kR)],ankle:[P(f.F.fL),P(f.F.fR)],hands:[P(f.tips[0]),P(f.tips[1])],elbow:[P(f.E.eL),P(f.E.eR)],toes:[P(f.tips[2]),P(f.tips[3])],mk:f.mk.map(P),
       rot:Object.fromEntries([['pv',f.J.pv],['sp',f.J.sp],['ch',f.J.ch],['hd',f.J.hd],['sL',f.J.sL],['sR',f.J.sR],['eL',f.E.eL],['eR',f.E.eR],['hL',f.J.hL],['hR',f.J.hR],['kL',f.K.kL],['kR',f.K.kR],['fL',f.F.fL],['fR',f.F.fR]].map(([k,o])=>[k,o.getWorldQuaternion(new THREE.Quaternion()).toArray().map(v=>+v.toFixed(5))]))}};
   cur={el,probe,dispose(){dead=true;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();el.removeEventListener('click',onClick);ctl.dispose();
     S.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){[].concat(o.material).forEach(q=>{q.map&&q.map!==rt.texture&&q.map.dispose();q.dispose()})}});

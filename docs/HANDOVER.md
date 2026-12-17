@@ -8,7 +8,7 @@ FightStar Championship (FSC) × Minds by Animoca Brands, with delivery support f
 
 ## 1. Read this first
 
-FSC MMA Mind is a free, mobile-first web app. Fans film themselves doing one of **10 signature techniques** from 10 Fightstar fighters. An AI scores each clip out of 10. The **FSC MMA Mind**, an AI coach, then explains how to improve. The user's best score on each technique adds up to a total **out of 100**, which ranks them on a season leaderboard. Whoever is **top of the leaderboard when the season closes** wins two backstage passes to Fightstar's next event at The O2 in 2027.
+FSC MMA Mind is a free, mobile-first web app. Fans film themselves doing one of **9 signature techniques** from 9 Fightstar fighters. An AI scores each clip out of 10. The **FSC MMA Mind**, an AI coach, then explains how to improve. The user's best score on each technique adds up to a total **out of 100**, which ranks them on a season leaderboard. Whoever is **top of the leaderboard when the season closes** wins two backstage passes to Fightstar's next event at The O2 in 2027.
 
 **What's in this repo is a clickable prototype.** It's a single-file HTML mockup with sample data, made to agree the product and the screens. **It is not production code.** Use it as the reference for layout, copy and behaviour, and build the real app properly behind it.
 
@@ -31,7 +31,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | The Mind | One combined **FSC MMA Mind** built from all 10 fighters. No per-fighter Minds in Season One |
 | Uploads | **5 per technique, 50 per user** in total |
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
-| Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
+| Best score | A user's best score per technique never goes down. Overall score = sum of the 9 best scores (out of 90) |
 | Sign-up cap | **10,000** sign-ups, then waitlist (confirmed by Martin, Dec 2026). At 50 uploads each, plan storage and scoring for up to **500,000 clips** |
 | Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads and scores after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
 | Prize | Two backstage passes (winner + guest) to Fightstar's next O2 event in 2027: meet the fighters before the show, backstage during it. Travel not included |
@@ -51,7 +51,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 - **Login method is still open (D02).** The working assumption is **AIR Kit** (Animoca's existing login); email code and Google are the alternatives.
 
 ### Upload and session
-- The **My 10 moves** grid shows each technique with best score and uploads used (`x/5`).
+- The **My 9 moves** grid shows each technique with best score and uploads used (`x/5`).
 - The uploader checks size and length in the browser, and **again on the server**. Limits are still open (D03): build to **60s / 100MB, MP4 or MOV** until confirmed.
 - Upload goes **directly from the browser to storage** (signed URL), never through the API. Show progress and retry, because arena Wi-Fi will be bad.
 - A failed or interrupted upload **never uses an attempt**. Only one upload can be in progress per technique per user.
@@ -69,7 +69,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 - Guardrails: no medical advice, safety reminders, no betting, stay on topic.
 
 ### Leaderboard
-- An overall table (out of 100) and one table per technique. The user's own row is always shown and highlighted.
+- An overall table (out of 90) and one table per technique. The user's own row is always shown and highlighted.
 - It must stay fast when about 2,000 people open it at once at The O2. Update ranks when a best score changes; don't recalculate them on every read.
 
 ### Share with friends (replaces Challenge a mate, decided 11 Dec)
@@ -206,7 +206,7 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | Name in the code | What it holds |
 | --- | --- |
 | `F` | the 10 fighters (sample data; 7 are placeholders) |
-| `M` | the 10 moves |
+| `M` | the 9 moves |
 | `S.att` | each move's uploads (up to 5, each with its own score, metrics and chat; `del` marks a deleted clip) |
 | `LIM` | `{mb:100, sec:60, tries:5}` |
 | `window.FSC` | caps, counters and close date |
@@ -219,7 +219,7 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 
 ### Plan B: pre-registration page (`/register`)
 If uploads can't open on the launch date, `site/public/register/index.html` is a standalone page that can go live on its own:
-- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), the fighters, how it works, the Mind, the 10 moves, bringing mates, the prize, an FAQ and a Load more Minds strip.
+- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), the fighters, how it works, the Mind, the 9 moves, bringing mates, the prize, an FAQ and a Load more Minds strip.
 - **Sign-up:** AIR Kit, then first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over. In the prototype AIR Kit is mocked, saved only in the browser and labelled Demo. The mock copies AIR's own screens (from AIR's SSO demo at demo.air3.com): "Log in or sign up" (email or Google), a 6-digit email code, then "Continue to FSC MMA Mind" showing what we receive (email address and AIR account ID). In production all of that is AIR's window, opened by `air.login()`; we then read `user.email` and `user.id` from `getUserInfo()` and show our own form (first name, 18+, Terms). Nothing is checked in the demo: any 6 digits work.
 - **Email:** take it from the AIR Kit account and show it back ("We'll email you at …"). Only ask for one if the AIR Kit sign-in has no email (for example a wallet login). Collect nothing beyond email, first name, the 18+ confirmation, Terms acceptance, the reminders choice and the time.
 - **Places:** pre-registering takes one of the 10,000 places, so the counter is the real sign-up count. When it's full, the page switches to "Join the waitlist" (demo: add `?full=1` to the URL).
@@ -281,8 +281,8 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
 ---
 
 ## 9. What's still placeholder
-- Fighter photos and benchmark clips. Moves 1–7, 9 and 10 now match *FSC x HelloMinds.ai Fighter Videos – Technical Breakdown*: Nathan Jones (1-2 roll), Sabir Hussein (step-back combo), Billy Broster (jab to body hook), Karson (jab-cross head kick), Liam Harrison (uppercut combo), Jamie Aryes (switch kick), and Tom Mullen (body hook combo, spinning elbow combo, flying knee). Their real clips (`a/v_<name>.mp4`), thumbnails and photos (`a/fd_<name>.jpg`) are now in the site, made from the WeTransfer videos. The phone footage is portrait, so each clip shows the full portrait frame over a blurred copy of itself to fit the site's landscape players. Photos are crops from the videos: swap in proper headshots when Fightstar has them.
-- Move 8, the double-leg takedown (Jamal Okafor), is still made up. The breakdown has no wrestling clip.
+- Fighter photos and benchmark clips. All 9 moves now match *FSC x HelloMinds.ai Fighter Videos – Technical Breakdown*: Nathan Jones (1-2 roll), Sabir Hussein (step-back combo), Billy Broster (jab to body hook), Karson (jab-cross head kick), Liam Harrison (uppercut combo), Jamie Aryes (switch kick), and Tom Mullen (body hook combo, spinning elbow combo, flying knee). Their real clips (`a/v_<name>.mp4`), thumbnails and photos (`a/fd_<name>.jpg`) are now in the site, made from the WeTransfer videos. The phone footage is portrait, so each clip shows the full portrait frame over a blurred copy of itself to fit the site's landscape players. Photos are crops from the videos: swap in proper headshots when Fightstar has them.
+- The double-leg takedown (Jamal Okafor) was removed in Dec 2026: the breakdown had no wrestling clip. Season one is 9 moves, total out of 90.
 - Scores, leaderboards, mates and the Mind's answers. All of it is sample data.
 - The Terms and Privacy text, which are drafts for legal review (Fightstar is supplying templates).
 - The 2027 O2 event date.

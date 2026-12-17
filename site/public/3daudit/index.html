@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>3D coach audit · FSC MMA Mind</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b0f16;color:#e8eef7;font:14px/1.35 system-ui,-apple-system,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #1f2a3a}
+header b{font-size:15px;margin-right:8px}
+button,select{background:#172233;color:#e8eef7;border:1px solid #2a3a52;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+button.on{background:#2b6fff;border-color:#2b6fff}
+main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:10px 14px;height:calc(100vh - 170px);min-height:420px}
+.pane{position:relative;background:#000;border-radius:12px;overflow:hidden}
+.pane h3{position:absolute;left:10px;top:8px;margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#0009;padding:3px 8px;border-radius:6px;z-index:3}
+video{width:100%;height:100%;object-fit:contain;display:block}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{padding:0 14px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#scrub{flex:1;min-width:200px}
+#t{font-variant-numeric:tabular-nums;min-width:96px}
+#keys button{font-size:12px;padding:4px 8px}
+#why{color:#9fb0c8;font-size:13px;margin-top:6px}
+@media (max-width:900px){main{grid-template-columns:1fr 1fr;height:auto}.pane{height:44vh}.pane:first-child{grid-column:1/-1;height:30vh}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<header><b>Pro clip vs 3D coach</b><span id="moves"></span></header>
+<main>
+  <div class="pane"><h3 id="vlab">Pro clip</h3><video id="v" muted playsinline loop preload="auto"></video></div>
+  <div class="pane"><h3>3D · phone front view</h3><iframe id="f1"></iframe></div>
+  <div class="pane"><h3 id="alab">3D · angled view</h3><iframe id="f2"></iframe></div>
+</main>
+<footer>
+  <div class="row">
+    <button id="play">Pause</button>
+    <button id="back" title="Back one frame (left arrow)">&#8592; frame</button>
+    <button id="fwd" title="Forward one frame (right arrow)">frame &#8594;</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <span id="t">0.00 s</span>
+    <select id="speed"><option value="1">1x</option><option value=".5">0.5x</option><option value=".25" selected>0.25x</option><option value=".1">0.1x</option></select>
+    <label>Angled view <input id="yaw" type="range" min="-180" max="180" value="60" style="width:140px"> <span id="yawv">60°</span></label>
+  </div>
+  <div class="row" id="keys"></div>
+  <div id="why"></div>
+</footer>
+<script type="module">
+// the 9 moves: id in coach3d.js, clip name, title
+const MV=[['jab','nathan','1-2 roll'],['hook','sabir','Step-back combo'],['body','broster','Jab to body hook'],['round','karson','Jab-cross head kick'],['switch','jamie','Switch kick montage'],['teep','harrison','Uppercut combo'],['shadow','mullen','Body hook combo'],['gnp','elbow','Spinning elbow combo'],['knee','fknee','Flying knee']];
+const NM={jabC:'Jab',crossSq:'Cross',rollL:'Roll left',rollR:'Roll right',hookLoad:'Hook load',hookSq:'Hook',elbowSq:'Left elbow',jab:'Jab',cross:'Cross',rhSet:'Rear foot up',rhChamber:'Chamber',rhHigh:'Head kick',loadR:'Load right',bodySq:'Right body hook',loadL:'Load left',bodyLSq:'Left body hook',dipSq:'Dip',rhBodySq:'Right body kick',rhBody4:'Right body kick',rhBody10:'Right body kick',jReach:'Lead hand reach',jReachC:'Lead hand reach',jHop:'Switch hop',lkBodySq:'Switch kick',checkJ:'Check',catchJ:'Catch',catchRel:'Release',crossLean:'Cross',gCrossDeep:'Deep cross',gBodyR:'Right body',gSlip:'Slip',gMeasure:'Measure',gTurn1:'Turn',gTurn2:'Turn',gElbow:'Spinning elbow',gFollow:'Follow through',gUnwind1:'Unwind',gUnwind2:'Unwind',hipLoad:'Hip load',fkLoadJ:'Load',fkSwing:'Arm swing',fkUp:'Arms up',fkKnee1:'Knee',fkKnee2:'Knee',fkDrop:'Drop',fkLandJ:'Land',fkAbsorb:'Absorb'};
+const v=document.getElementById('v'),F=[document.getElementById('f1'),document.getElementById('f2')],scrub=document.getElementById('scrub'),tl=document.getElementById('t');
+const q=new URLSearchParams(location.search);let cur=q.get('m')||'body',dur=1,playing=true;
+document.getElementById('moves').innerHTML=MV.map(([id,,n])=>`<button data-m="${id}">${n}</button>`).join(' ');
+document.getElementById('moves').onclick=e=>{const b=e.target.closest('[data-m]');if(b)load(b.dataset.m)};
+async function load(id){cur=id;history.replaceState(null,'','?m='+id);
+  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===id));
+  const [,clip,name]=MV.find(m=>m[0]===id);document.getElementById('vlab').textContent='Pro clip · '+name;
+  v.src='../a/v_'+clip+'.mp4';v.playbackRate=+document.getElementById('speed').value;
+  F.forEach(f=>f.src='view.html?phone=1&m='+id);F[1].onload=()=>setYaw();
+  const d=await fetch('../a/pose/'+clip+'.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!d){await new Promise(r=>v.readyState>0?r():v.addEventListener('loadedmetadata',r,{once:true}));dur=v.duration;document.getElementById('keys').innerHTML='';if(playing)v.play().catch(()=>{});return}
+  dur=d.dur;
+  const ks=d.doc.filter(([,n])=>n!=='g');let last='';
+  document.getElementById('keys').innerHTML='Jump to: '+ks.filter(([,n])=>{const s=n!==last;last=n;return s}).map(([t,n])=>`<button data-t="${t}">${(NM[n]||n)} ${t.toFixed(2)}</button>`).join(' ');
+  if(playing)v.play().catch(()=>{})}
+document.getElementById('keys').onclick=e=>{const b=e.target.closest('[data-t]');if(b){pause();v.currentTime=+b.dataset.t}};
+const pause=()=>{playing=false;v.pause();document.getElementById('play').textContent='Play'};
+document.getElementById('play').onclick=()=>{playing=!playing;if(playing){v.play();document.getElementById('play').textContent='Pause'}else pause()};
+const step=k=>{pause();v.currentTime=Math.max(0,Math.min(dur-.001,v.currentTime+k/30))};
+document.getElementById('back').onclick=()=>step(-1);document.getElementById('fwd').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key===' '){e.preventDefault();document.getElementById('play').click()}});
+document.getElementById('speed').onchange=e=>v.playbackRate=+e.target.value;
+scrub.oninput=()=>{pause();v.currentTime=scrub.value/1000*dur};
+const yaw=document.getElementById('yaw'),setYaw=()=>{const a=+yaw.value;try{F[1].contentWindow.__c3yaw=a*Math.PI/180}catch(e){}document.getElementById('yawv').textContent=a+'°'};yaw.oninput=setYaw;
+// the 3D follows the video's clock, frame for frame
+(function sync(){const tt=Math.min(v.currentTime,dur-.001);F.forEach(f=>{try{f.contentWindow.__c3t=tt}catch(e){}});scrub.value=Math.round(v.currentTime/dur*1000);tl.textContent=v.currentTime.toFixed(2)+' s';requestAnimationFrame(sync)})();
+load(cur);
+</script>

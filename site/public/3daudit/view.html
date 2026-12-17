@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>3D coach view</title><meta name="robots" content="noindex,nofollow">
+<style>html,body{margin:0;background:#000}#c3{position:relative;width:100vw;height:100vh}#c3 canvas{width:100%;height:100%;display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<div id="c3" data-c3a="" data-c3b=""></div>
+<script type="module">await import('../a/coach3d.js');const q=new URLSearchParams(location.search);const el=document.getElementById('c3');if(q.get('phone'))el.innerHTML='<button data-c3="phone" hidden></button>';Coach3D.mount(el,q.get('m')||'jab');if(q.get('phone'))el.querySelector('[data-c3="phone"]').click();</script>
