@@ -1370,6 +1370,7 @@ body:has(#dmCam) .rv-bar,body:has(#dmCam) #demo .dr-fab{display:none!important}
 #demo .slot.next{border:1px dashed var(--cyan);color:var(--cyan);font:700 16px/1.1 var(--disp);text-align:center}
 #demo .slot.next b{font-size:26px;font-weight:700}
 #demo .slot.empty{border-style:dashed}
+@media(max-width:359px){#demo .slot .n{font-size:12px;left:4px;top:3px}#demo .slot .s{font-size:21px}#demo .slot:has(.bt) .s{transform:translateY(-6px)}#demo .slot .bt{font-size:11px;bottom:3px;padding:1px 4px 0}#demo .slot.next{font-size:13px}#demo .slot.next b{font-size:20px}} /* small phones: the 5 slots are ~47px wide */
 #demo .chat{border:1px solid var(--line);background:var(--bg2)}
 #demo .chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 #demo .chat .hd b{display:block;font:700 21px/1 var(--disp);text-transform:uppercase}
@@ -4171,6 +4172,8 @@ body.rv-edit .rv-help,body.rv-comment .rv-help{display:block}
  .rv-help{bottom:auto;top:10px}
  #fighter-mind .sub .wrap{flex-wrap:wrap;padding-block:8px;gap:6px;min-height:0}
  #fighter-mind .sub .tabs{order:3;flex:1 1 100%}
+ #legal .sub .wrap{flex-wrap:wrap;padding-block:8px;gap:6px;min-height:0;justify-content:flex-end}
+ #legal .sub .tabs{order:3;flex:1 1 100%;display:flex;mask-image:none;-webkit-mask-image:none}
  #fighter-mind .sub .acct{flex:1 1 100%;display:flex;gap:8px;margin:0}
  #fighter-mind .sub .acct>*:not(:empty){flex:1}
  #fighter-mind .sub .acct .btn{width:100%;justify-content:center}
