@@ -712,11 +712,13 @@ function legIK(f,LK,t){
     // a tracked kick (steps.arc): the foot goes where the fighter's thigh and shin directions put it from this hip
     let KH=null;if(lk&&lk[7]>0&&lk[5]&&lk[6]){const a=_K.distanceTo(_H),b=_A.distanceTo(_K),uT=_d1.fromArray(lk[5]).normalize(),uB=_d2.fromArray(lk[6]).normalize();
       KH=_H.clone().addScaledVector(uT,a);_T.lerp(KH.clone().addScaledVector(uB,b*.995),lk[7])}
-    // a kick's standing leg stays locked: where its sole would sit below the floor the whole body rises onto it, rather than
-    // the knee bending to lift the foot (weighted in and out with the kick)
-    if(LK&&LK.st){const w=LK.st[s][i]+((LK.st[s][(i+1)%LK.n]||0)-LK.st[s][i])*uu,len=_K.distanceTo(_H)+_A.distanceTo(_K),
-      hz=Math.hypot(_T.x-_H.x,_T.z-_H.z),need=_T.y+Math.sqrt(Math.max(0,(len*.9985)**2-hz*hz)),up=(need-_H.y)*w;
-      if(up>0){f.root.position.y+=up;f.root.updateMatrixWorld(true);hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F)}}
+    // a kick's standing leg stays soft, never locked: the whole body sits at the height where that knee bends about 18°, the
+    // way a fighter balances on a kick (rising onto it rather than the knee bending further to lift the foot, and sinking
+    // a centimetre or so rather than straightening it). Weighted in and out with the kick
+    if(LK&&LK.st){const w=LK.st[s][i]+((LK.st[s][(i+1)%LK.n]||0)-LK.st[s][i])*uu,a0=_K.distanceTo(_H),b0=_A.distanceTo(_K),
+      reach=Math.sqrt(a0*a0+b0*b0+2*a0*b0*Math.cos(18*DEG)),
+      hz=Math.hypot(_T.x-_H.x,_T.z-_H.z),need=_T.y+Math.sqrt(Math.max(0,reach*reach-hz*hz)),up=(need-_H.y)*w;
+      if(Math.abs(up)>1e-5){f.root.position.y+=up;f.root.updateMatrixWorld(true);hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);f.tips[2+s].getWorldPosition(_F)}}
     for(let pass=0;pass<2;pass++){
     if(pass){// second pass: a sole below the floor is lifted out; a planted sole hovering above it is pressed down
       let lo=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_d1);lo=Math.min(lo,_d1.y)});
@@ -763,8 +765,8 @@ function reachDowns(f,pose,LK){
     for(const s of [0,1]){const lk=LK.a[s][i];if(!lk||lk[3]<=0||lk[4]===2)continue; // (a kicking foot in the air never sets the hip height)
       const hp=s?f.J.hR:f.J.hL,kn=s?f.K.kR:f.K.kL,an=s?f.F.fR:f.F.fL;hp.getWorldPosition(_H);kn.getWorldPosition(_K);an.getWorldPosition(_A);
       let so=1e9;f.mk.slice(s*3,s*3+2).forEach(o=>{o.getWorldPosition(_P);so=Math.min(so,_P.y)});so=_A.y-so; // ankle height above the sole, as the foot is angled now
-      const r=(_K.distanceTo(_H)+_A.distanceTo(_K))*(LK.st&&LK.st[s][i]?.999:.985),dx=lk[0]-_H.x,dz=lk[2]-_H.z,v=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz)),cur=_H.y-(lk[4]||LK.flat?lk[1]:so);
-      if(cur>v)down=Math.max(down,(cur-v)*lk[3]);else if(LK.st&&LK.st[s][i])down=Math.min(down,(cur-v)*lk[3])} // a kick's standing leg: the hips rise onto it, locked straight
+      const r=(_K.distanceTo(_H)+_A.distanceTo(_K))*(LK.st&&LK.st[s][i]?.988:.985),dx=lk[0]-_H.x,dz=lk[2]-_H.z,v=Math.sqrt(Math.max(0,r*r-dx*dx-dz*dz)),cur=_H.y-(lk[4]||LK.flat?lk[1]:so);
+      if(cur>v)down=Math.max(down,(cur-v)*lk[3]);else if(LK.st&&LK.st[s][i])down=Math.min(down,(cur-v)*lk[3])} // a kick's standing leg: the hips rise onto it, knee soft (about 18°)
     D.push(down)}
   // smooth, but never by less than needed nearby: take a running max over +-3 frames first, then a Gaussian
   const n=D.length,M=D.map((_,i)=>{let m=-1e9;for(let k=-3;k<=3;k++)m=Math.max(m,D[(i+k+n)%n]);return m});
@@ -825,7 +827,7 @@ function footLocks(f,pose,len,always,D){
         const fp=footAt(S,sd,t),[x,z]=spinXZ(S,t,h[0]+fp.offx,h[1]+fp.off),c=com[i],
           cx=(x+c.fx-c.x)*w,cz=(z+c.fz-c.z)*w; // balance point: the ball of the foot, a little in front of the ankle
         D.r[i][0]+=100*cx;D.r[i][1]+=100*cz;for(const R of rec){R[i][0]+=cx;R[i][2]+=cz}}}
-    // (st: the standing leg of a kick may lock straight; elsewhere planted legs keep a little bend)
+    // (st: the standing leg of a kick, kept soft at about 18°; elsewhere planted legs keep a little more bend)
     const st=[0,1].map(s=>rec[s].map((_,i)=>{const ov=overAt(S,i/30);return ov&&ov.foot==(s?'R':'L')?ov.w:0}));
     return {len,n,st,a:[0,1].map(s=>{const sd=s?'R':'L',h=S.home[sd];return rec[s].map((r,i)=>{const p=footAt(S,sd,i/30);
       // kick: the foot's target slides from its spot on the floor to where the pose puts it as it lifts (and back as it
