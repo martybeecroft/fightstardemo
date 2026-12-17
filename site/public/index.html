@@ -886,7 +886,7 @@ summary{padding:12px 0;min-height:48px;align-items:center}
    Manrope, sentence case, Minds blue panel, orange gradient pill. */
 :root{--mf:'Manrope',system-ui,sans-serif;--mblue:#0D3E93;--mblue2:#4B63C9;--morange:#FD8D1D}
 #fighter-mind .mstudio{background:linear-gradient(160deg,#5a70d6 0%,var(--mblue2) 45%,#2c47a8 100%);border:0;border-radius:20px;padding:32px 34px;color:#fff;box-shadow:0 30px 60px -30px rgba(13,62,147,.8)}
-#fighter-mind .mstudio .mav img{border-color:#4b63c9;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+#fighter-mind .mstudio .mav img{width:84px;height:84px;object-fit:cover;background:#EEF0FB;border:3px solid #F7A84A;box-shadow:0 0 0 3px #4b63c9,0 8px 20px -6px rgba(0,0,0,.45)}
 .mstudio .mlogo{height:30px;width:auto;margin-bottom:12px}
 .mstudio .mtx h3{font:800 26px/1.15 var(--mf);letter-spacing:-.01em;margin:0;color:#fff}
 .mstudio .mtx p{font:500 15.5px/1.55 var(--mf);color:rgba(255,255,255,.86);margin-top:10px}
@@ -1727,6 +1727,36 @@ body.has-bn #demo .bn{display:grid}
 /* ===== Inside the demo: wherever the Mind speaks, it looks like Minds (hellominds.ai) =====
    Manrope, sentence case, rounded bubbles in Minds blue, white pill chips, orange pill send. */
 #demo .chat{border:1px solid #2a3b78;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#121a3a,#0b1024 70%)}
+/* phones: the chat is minimised to a round Mind button and opens as a sheet from the bottom */
+#demo .mc-fab,#demo .mc-scrim,#demo .mc-grip,#demo .mc-min{display:none}
+@media (max-width:899px){
+  #demo .mchat{position:fixed;left:0;right:0;bottom:0;z-index:62;height:min(88dvh,calc(100dvh - 12px));display:flex;flex-direction:column;margin:0;
+    transform:translateY(102%);visibility:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
+  body.mc-open #demo .mchat{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s}
+  #demo .mchat>.sub{display:none}
+  #demo .mchat .chat{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+  #demo .mchat .msgs{flex:1;max-height:none;min-height:0}
+  #demo .mchat .chat .hd{padding-top:20px}
+  #demo .mc-grip{display:block;position:absolute;top:7px;left:50%;z-index:2;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.28)}
+  #demo .mc-min{display:grid;place-items:center;flex:none;width:40px;height:40px;margin-left:4px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+  #demo .mc-scrim{display:block;position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;-webkit-tap-highlight-color:transparent}
+  body.mc-open #demo .mc-scrim{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
+  body.mc-open{overflow:hidden}
+  #demo .mc-fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(var(--bnh,0px) + 16px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;padding:3px;border:0;border-radius:999px;cursor:pointer;
+    background:linear-gradient(#fca044,#fd8d1d 55%,#e87c0c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(216,120,20,.45);-webkit-tap-highlight-color:transparent;
+    transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s ease;animation:mcin .35s cubic-bezier(.22,1,.36,1) both}
+  body:has(.rv-bar) #demo .mc-fab{bottom:calc(var(--bnh,0px) + 80px + env(safe-area-inset-bottom,0px))} /* sits above the prototype's Review button */
+  #demo .mc-fab:active{transform:scale(.94)}
+  body.mc-open #demo .mc-fab{opacity:0;pointer-events:none;transform:scale(.8)}
+  #demo .mc-face{width:54px;height:54px;border-radius:999px;overflow:hidden;background:#EEF0FB}
+  #demo .mc-face img{width:100%;height:100%;object-fit:cover;display:block}
+  #demo .mc-tag{position:absolute;right:-2px;bottom:-12px;display:none;white-space:nowrap;padding:3px 9px;border-radius:999px;background:#fff;color:#11131a;font:700 12px/1.3 var(--mf);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  #demo .mc-fab.new .mc-tag{display:block}
+  #demo .mc-badge{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#e5484d;color:#fff;font:800 12px/22px var(--mf);text-align:center;box-shadow:0 0 0 2px #000}
+  #demo .mc-badge[hidden]{display:none}
+}
+@keyframes mcin{from{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){#demo .mchat,#demo .mc-fab,#demo .mc-scrim{transition:none!important;animation:none!important}}
 #demo .chat .hd{border-bottom:1px solid rgba(255,255,255,.08);padding:14px 16px}
 #demo .chat .hd .mind{width:44px;height:44px}
 #demo .chat .hdt b{font:800 18px/1.1 var(--mf);text-transform:none;letter-spacing:-.01em}
@@ -2017,7 +2047,7 @@ footer .f-by img{height:22px;width:auto}
 
       <div class="psteps">
         <h3 class="h h3">Shoot it. Upload it. <span class="blue">Get scored.</span></h3>
-        <ol><li><b>1</b><span><strong>Shoot it</strong>Pick a move. Film it with your whole body in shot.</span></li><li><b>2</b><span><strong>Upload</strong>Send it to the FSC MMA Mind.</span></li><li><b>3</b><span><strong>Get scored</strong>Every move out of 10, with the fix.</span></li><li><b>4</b><span><strong>Top the table</strong>Highest total out of 100 at the close wins backstage.</span></li></ol>
+        <ol><li><b>1</b><span><strong>Shoot it</strong>Pick a move. Film it with your whole body in shot.</span></li><li><b>2</b><span><strong>Upload</strong>Send it to the FSC MMA Mind.</span></li><li><b>3</b><span><strong>Get scored</strong>Every move out of 10, with the fix.</span></li><li><b>4</b><span><strong>Top the table</strong>Highest total out of 90 at the close wins backstage.</span></li></ol>
       </div>
       <div class="p-row"><h3 class="h h3">The fighters behind the Mind</h3><span class="mock" style="margin-right:96px">The FightStar MMA Mind is made from the techniques of nine FightStar fighters.</span></div>
       <div class="car"><div class="track" id="pf" tabindex="0" aria-label="Fighters"></div><button class="cprev" type="button" aria-label="Previous fighters">‹</button><button class="cnext" type="button" aria-label="Next fighters">›</button></div>
@@ -2240,7 +2270,7 @@ footer .f-by img{height:22px;width:auto}
       <p class="eye">Build your corner</p>
       <h2 class="h h2">Load more <span class="blue">Minds</span></h2>
       <div class="mstudio">
-        <div class="mav" aria-hidden="true"><img src="a/roundel_nu.png" alt=""><img src="a/roundel_pt.png" alt=""><img src="a/roundel_mk.png" alt=""></div>
+        <div class="mav" aria-hidden="true"><img src="a/mind_fitness.webp" alt=""><img src="a/mind_chef.webp" alt=""><img src="a/mind_learning.webp" alt=""></div>
         <div class="mtx">
           <img class="mlogo" src="a/minds_logo_white.png" alt="Minds by Animoca Brands">
           <h3>Your whole corner, one Mind at a time</h3>
@@ -2621,7 +2651,7 @@ $('#chal-b')&&$('#chal-b').addEventListener('click',()=>{if(!S.user){openM('up')
   shareChallenge(MOVES[S.move],MY[S.move],()=>{MATES.push({n:null,mv:S.move,t:null});drawM()})});
 
 /* how + more minds */
-$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 9 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 9 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Climb the table','Your best on all 9 moves makes a total out of 90. Top the table on 28 Feb to win backstage at The O2.'],[IMG.s4,'Top the table','Highest total out of 100 when season one closes wins backstage.']]
+$('#how').innerHTML=[[IMG.s1,'Shoot it','Pick one of the 9 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.'],[IMG.s2,'Get scored','Every move scored out of 10 against the Top 9 benchmark. Ask the FSC MMA Mind how to fix it.'],[IMG.s3,'Climb the table','Your best on all 9 moves makes a total out of 90. Top the table on 28 Feb to win backstage at The O2.'],[IMG.s4,'Top the table','Highest total out of 90 when season one closes wins backstage.']]
  .map((s,i)=>`<div><img src="${s[0]}" alt="${s[1]} screen"><span style="color:var(--cyan);font:700 17px/1 var(--fd)">Step ${i+1}</span><h3 class="h h3">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 const drawX=()=>{};
 
@@ -2780,7 +2810,7 @@ const linksLeft=()=>SEASON.links-SEASON.linksUsed-S.linksUsed;
 /* rank model: ~3,847 players on the season table */
 const N=SEASON.players;
 const rankFor=t=>t<=0?null:Math.max(1,Math.min(N,Math.round(N*Math.pow(Math.max(0,1-t/85.5),1.6))+1));
-const totalAt=r=>95*(1-Math.pow(Math.max(0,(r-1)/N),1/1.6));
+const totalAt=r=>85.5*(1-Math.pow(Math.max(0,(r-1)/N),1/1.6));
 const NMV=Math.round(N*.55);
 const rankMove=s=>s==null?null:Math.max(1,Math.min(NMV,Math.round(NMV*Math.pow(Math.max(0,1-s/10.15),1.25))+1));
 const scoreAtMove=r=>10.15*(1-Math.pow(Math.max(0,(r-1)/NMV),1/1.25));
@@ -3029,8 +3059,8 @@ V.move=(id)=>{
       ${S.user&&t.length?`<div class="mine"><div class="row2"><span><span class="eye" style="margin:0">Your best</span><br><b class="big">${f1(b)}</b></span><span class="muted sm">${t.length} of 5 tries used</span></div>${slotsHTML(id,-1)}</div>`:''}
       <h3 class="sub">Get these right</h3><ol class="steps">${m.stp.map(s=>`<li>${s}</li>`).join('')}</ol>
       <div class="miss"><b>Watch out</b>${m.mis}</div>
-      <h3 class="sub">Ask the Mind</h3>
-      ${chatHTML('t-'+id,m,null)}
+      <div class="mchat"><h3 class="sub">Ask the Mind</h3>
+      ${chatHTML('t-'+id,m,null)}</div>
       <div class="pn"><button data-to="move/${pv.id}">‹ ${pv.n}</button><button data-to="move/${nx.id}">${nx.n} ›</button></div>
       <div class="dock m-only">${moveCTA(m)}</div>
     </div>
@@ -3134,7 +3164,7 @@ V.clip=(id,n)=>{
       <div class="tl">${MK.map(x=>[x[0],x[1],okM(x)]).map(([tm,txt,ok],i)=>`<button class="${ok?'':'bad'}" style="left:${Math.min(96,tm/MD*100)}%" data-act="km" data-i="${i}" data-t="${tm}" title="${esc(txt)}: ${esc(kmSum(txt,ok))}" aria-label="${esc(txt)} at ${tm} seconds"></button>`).join('')}</div>
       <ul class="kml">${MK.map(x=>[x[0],x[1],okM(x)]).map(([tm,txt,ok],i)=>`<li class="${ok?'':'bad'}"><button data-act="km" data-i="${i}" data-t="${tm}" aria-expanded="false" title="${esc(kmSum(txt,ok))}"><span>${ok?'✓':'✕'} ${esc(txt)}</span><small>${f1(tm)}s</small></button><p hidden>${esc(kmSum(txt,ok))}</p></li>`).join('')}</ul>
     </div>
-    <div class="a-chat">
+    <div class="a-chat mchat">
       <h3 class="sub" id="chatH" style="margin-top:0">Ask the Mind about this try</h3>
       ${chatHTML('a-'+id+'-'+n,m,n)}
     </div>
@@ -3383,6 +3413,7 @@ function render(){
   if(key!==curRoute)scrollTo({top:0,behavior:'instant'});
   curRoute=key;
   if(view.after) view.after();
+  mchatInit();
   $$('.msgs').forEach(el=>el.scrollTop=el.scrollHeight);
 }
 const tabOf=r=>r==='home'?'home':['moves','move','film','clip'].includes(r)?'moves':r==='ranks'?'ranks':r==='mates'?'mates':'';
@@ -3908,7 +3939,9 @@ document.addEventListener('click',e=>{
       case 'km':{const i=el.dataset.i;document.querySelectorAll('.kml li').forEach((li,k)=>{const q=li.querySelector('p'),o=String(k)===i&&q.hidden;q.hidden=!o;li.classList.toggle('open',o);li.querySelector('button').setAttribute('aria-expanded',String(o))})}
       // falls through: jump the clip to that moment
       case 'seek':{const v=$('#cv');if(v){v.currentTime=+el.dataset.t;v.play().catch(()=>{});const r=v.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)v.scrollIntoView({block:'center',behavior:'smooth'})}return}
-      case 'toChat':$('#chatH').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=$('.chat input');if(i)i.focus({preventScroll:true})},600);return;
+      case 'mcOpen':mchatOpen(true);return;
+      case 'mcMin':mchatOpen(false);return;
+      case 'toChat':if(phoneChat()&&$('.mchat')){mchatOpen(true);return}$('#chatH').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const i=$('.chat input');if(i)i.focus({preventScroll:true})},600);return;
       case 'ask':ask(el.closest('.chat'),el.dataset.q);return;
       case 'challenge':openShare(id);return;
       case 'acceptInv':{const code=el.dataset.code,c=INV[code];if(!c)return;
@@ -3964,8 +3997,37 @@ function ask(box,q){
     list.push({r:'u',t:q},{r:'m',t:`That's your two free questions. <button class="lnk" data-act="signup" style="color:var(--cyan)">Sign up free</button> to keep asking and get your clips scored.`});paint();return}
   list.push({r:'u',t:q});if(!S.user)S.asks++;
   list.push({r:'m',t:'•••',typing:true});paint();
-  setTimeout(()=>{list.pop();list.push({r:'m',t:mindAnswer(q,m,a)});save();paint()},750);
+  setTimeout(()=>{list.pop();list.push({r:'m',t:mindAnswer(q,m,a)});save();paint();mchatReply()},750);mcTag();
 }
+
+/* ---------- phones: Ask the Mind sits behind a round Mind button and opens as a sheet from the bottom ---------- */
+const phoneChat=()=>matchMedia('(max-width:899px)').matches;
+let MCU=0; // Mind replies that landed while the sheet was minimised
+const mcOpen=()=>document.body.classList.contains('mc-open');
+function mchatInit(){
+  MCU=0;document.body.classList.remove('mc-open');
+  const w=$('.mchat');if(!w)return;
+  if(phoneChat())$('#dmScr').append(w); // out of the animated column: a transformed parent would pin the fixed sheet to the column
+  w.id='mchat';w.setAttribute('aria-label','Ask the Mind');
+  w.insertAdjacentHTML('afterbegin','<span class="mc-grip" aria-hidden="true"></span>');
+  const hd=$('.chat .hd',w);
+  if(hd)hd.insertAdjacentHTML('beforeend','<button class="mc-min" type="button" data-act="mcMin" aria-label="Minimise chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>');
+  $('#dmScr').insertAdjacentHTML('beforeend',`<div class="mc-scrim" data-act="mcMin" aria-hidden="true"></div><button class="mc-fab" type="button" data-act="mcOpen" aria-controls="mchat" aria-expanded="false" aria-label="Ask the Mind"><span class="mc-face"><img src="a/mind_coach.png" alt=""></span><span class="mc-tag">Ask the Mind</span><span class="mc-badge" hidden></span></button>`);
+  mcTag();
+}
+function mchatOpen(o){
+  const w=$('.mchat'),f=$('.mc-fab');if(!w||!f)return;
+  document.body.classList.toggle('mc-open',o);f.setAttribute('aria-expanded',String(o));
+  if(o){MCU=0;mcBadge();const l=$('.msgs',w);if(l)l.scrollTop=l.scrollHeight}  // no auto-focus on phones: the keyboard would cover the sheet
+  else f.focus({preventScroll:true});
+}
+function mcBadge(){const b=$('.mc-badge'),f=$('.mc-fab');if(!b)return;b.hidden=!MCU;b.textContent=MCU>9?'9+':String(MCU);
+  f.setAttribute('aria-label',MCU?`Ask the Mind, ${MCU} new ${MCU===1?'reply':'replies'}`:'Ask the Mind')}
+function mchatReply(){if(phoneChat()&&$('.mc-fab')&&!mcOpen()){MCU++;mcBadge()}}
+// the "Ask the Mind" tag shows only until this visitor has asked something
+function mcTag(){const f=$('.mc-fab');if(f)f.classList.toggle('new',!Object.values(S.chat||{}).some(l=>l.some(x=>x.r==='u')))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mcOpen())mchatOpen(false)});
+let mcWasPhone=phoneChat();addEventListener('resize',()=>{const p=phoneChat();if(p!==mcWasPhone){mcWasPhone=p;if($('.mchat'))render()}});
 
 /* ---------- review panel (prototype only) ---------- */
 function syncFlags(){$$('[data-flag]').forEach(c=>c.checked=!!S.flags[c.dataset.flag])}

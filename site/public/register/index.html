@@ -122,11 +122,11 @@ header.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}h
 .phone .scr>img{position:absolute;top:var(--sb);left:0;width:100%;height:calc(100% - var(--sb));object-fit:cover;object-position:top;transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .phone .scr>.shot{top:var(--sb);transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .phone .scr>img:not(.on),.phone .scr>.shot:not(.on){opacity:0;transform:scale(1.04)}
-/* hero phone: real clip plays in the screenshot's transparent camera area (rows 231-554 of 1688) */
+/* hero phone: real clip plays in the screenshot's transparent camera area (rows 120-555 of 1688) */
 .shot{position:absolute;inset:0 0 auto;aspect-ratio:780/1688}
 .shot img{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-.shot .cam{position:absolute;left:0;right:0;top:13.7%;height:19.1%;width:100%;object-fit:cover;object-position:50% 40%;z-index:1;filter:saturate(.8) brightness(.9)}
-.shot .scan{position:absolute;left:0;right:0;top:13.7%;height:19.1%;z-index:1;overflow:hidden;pointer-events:none}
+.shot .cam{position:absolute;left:0;right:0;top:7.11%;height:25.77%;width:100%;object-fit:cover;object-position:50% 40%;z-index:1;filter:saturate(.8) brightness(.9)}
+.shot .scan{position:absolute;left:0;right:0;top:7.11%;height:25.77%;z-index:1;overflow:hidden;pointer-events:none}
 .shot .scan::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cyan);box-shadow:0 0 14px 3px rgba(87,233,246,.6);opacity:0}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(16,20,29,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--fl);box-shadow:0 20px 40px -18px #000;white-space:nowrap}
 .chip b{font:700 32px/1 var(--fd);color:var(--cyan);font-variant-numeric:tabular-nums}.chip small{display:block;font-size:13px;color:var(--fs);line-height:1.15}
@@ -507,7 +507,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
         <div class="phone"><div class="scr"><div class="shot on"><video class="cam" src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span class="scan" aria-hidden="true"></span><img class="on" src="/a/app_score_live.png" alt="The FSC MMA Mind scoring a roundhouse kick 8.7 out of 10"></div></div></div>
         <div class="chip c1" aria-hidden="true"><b id="chipScore">8.7</b><small>Your head kick<br>out of 10</small></div>
         <div class="chip c2" aria-hidden="true"><b>9.9</b><small>Karson to beat</small></div>
-        <div class="chip c3" aria-hidden="true"><img class="mk" src="/a/roundel_mk.png" alt=""><small><b style="font-size:17px;color:var(--ink);display:block">The fix</b>Keep your guard up</small></div>
+        <div class="chip c3" aria-hidden="true"><img class="mk" src="/a/mind_coach.png" alt=""><small><b style="font-size:17px;color:var(--ink);display:block">The fix</b>Keep your guard up</small></div>
       </div></div>
     </div>
   </section>
@@ -568,7 +568,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
         </ul>
       </div>
       <div class="chat rvl" id="chat">
-        <div class="hd"><img src="/a/roundel_mk.png" alt=""><div><b>FSC MMA Mind</b><small>Talking about your head kick · 8.7</small></div></div>
+        <div class="hd"><img src="/a/mind_coach.png" alt=""><div><b>FSC MMA Mind</b><small>Talking about your head kick · 8.7</small></div></div>
         <div class="msgs">
           <p class="msg m">Solid head kick. <b>8.7 out of 10.</b> Your hip turns over well, but your guard drops as the kick comes back.</p>
           <p class="msg u">How do I fix it?</p>
