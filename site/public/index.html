@@ -1134,6 +1134,8 @@ summary{padding:12px 0;min-height:48px;align-items:center}
 #fighter-mind .mvc{font-size:11px}}
 
 #fighter-mind .mvs{list-style:none;padding:0;margin:0}
+/* the swipe row bleeds to the screen edge; the main site's side padding is a little narrower than /register's, so clip the extra */
+#fighter-mind #hw{overflow-x:clip}
 /* undo the main site's own .mv tile (used elsewhere) on these cards */
 #fighter-mind .mvs .mv{position:static;border-radius:0;aspect-ratio:auto;cursor:default;padding:0;text-align:left}
 #fighter-mind .mvs .mv::after{display:none}
