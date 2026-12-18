@@ -218,23 +218,23 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | `finish()` | handles a completed upload |
 
 ### Plan B: pre-registration page (`/register`)
-If uploads can't open on the launch date, `site/public/register/index.html` is a standalone page that can go live on its own:
-- **What it says:** what the FSC MMA Mind is, why to pre-register (place saved, launch email, ready on day one), the fighters, how it works, the Mind, the 10 moves, bringing mates, the prize, an FAQ and a Load more Minds strip.
-- **Sign-up:** AIR Kit, then first name, 18+ and Terms, plus optional season reminders. The account is the same one people use on launch day, so there's no second sign-up and no list to move over. In the prototype AIR Kit is mocked, saved only in the browser and labelled Demo. The mock copies AIR's own screens (from AIR's SSO demo at demo.air3.com): "Log in or sign up" (email or Google), a 6-digit email code, then "Continue to FSC MMA Mind" showing what we receive (email address and AIR account ID). In production all of that is AIR's window, opened by `air.login()`; we then read `user.email` and `user.id` from `getUserInfo()` and show our own form (first name, 18+, Terms). Nothing is checked in the demo: any 6 digits work.
-- **Email:** take it from the AIR Kit account and show it back ("We'll email you at …"). Only ask for one if the AIR Kit sign-in has no email (for example a wallet login). Collect nothing beyond email, first name, the 18+ confirmation, Terms acceptance, the reminders choice and the time.
-- **Places:** pre-registering takes one of the 10,000 places, so the counter is the real sign-up count. When it's full, the page switches to "Join the waitlist" (demo: add `?full=1` to the URL).
-- **After sign-up:** their place number and a share link to `/register` for mates (a plain link, no challenge backend).
-- **Backend needed:** sign-up, the places counter, one launch email, and a way to cancel (the FAQ promises people can change their mind and release their place). Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Pre-registration now open".
-- **Privacy:** the draft Privacy notice has a new section 12 covering pre-registration (linked from the sign-up as `/#privacy/p12`).
+If uploads can't open on the launch date, `site/public/register/index.html` is a standalone page that can go live on its own. **Decided 18 Dec 2026: it's a launch-email list.**
+- **What it says, in order:** hero (kick photo with scan overlay), a strip of the 7 fighter names, How it works (4 live cards: 3D guide, score, total, table), the prize, Meet the Mind (a Minds-style chat), the 10 moves with each fighter's name, an FAQ, the final sign-up, then the Minds "Create a Mind" card above the footer.
+- **After sign-up:** the sheet turns into "You're in" with share buttons and Done. Returning visitors see "✓ You're in" and a Bring your mates button in the hero and final section.
+- **Link previews:** og:/twitter: tags on both pages point at `a/share_og_prereg.jpg` / `a/share_og.jpg` with `?v=2` (bump it when a card is redrawn so WhatsApp, Facebook and X refetch). Instagram has no web share link: phones get the story image through the share menu.
+- **Sign-up:** one sheet with an email field and a required "I'm 18 or over" tick, then "You're in" and share buttons. No account, no AIR Kit, no first name, no Terms tick (Terms are accepted at the real sign-up on launch day).
+- **No limit:** there's no cap on pre-registration and no place number, counter or waitlist on the page. People sign up properly once season one goes live.
+- **Backend:** `site/netlify/functions/prereg.mts` saves `{ email, age, at }` to Netlify Blobs (one record per email). Export: `/api/prereg?export=csv` with the `PREREG_EXPORT_KEY` password (set it in Netlify). Earlier sign-ups from the saved-place flow are in the same store and export with the rest.
+- **Still to do:** send the one launch email from the export (with an unsubscribe link), and delete the list afterwards. Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Pre-registration now open".
+- **Privacy:** section 12 of the draft Privacy notice covers pre-registration (linked from the sign-up as `/#privacy/p12`).
 
 **Open legal points for pre-registration (Martin + legal):**
 | # | Question | Working assumption in the draft |
 |---|---|---|
-| L1 | Is the one "season one is open" email a service message, so no marketing opt-in is needed? | Yes. Season reminders stay a separate, unticked opt-in |
-| L2 | How long do we keep a pre-registration if the person never signs in after launch? | Delete after 60 days and release the place |
-| L3 | What happens to waitlist entries? | Deleted when season one ends |
-| L4 | How do people cancel before launch? | Contact the data protection contact; a cancel link is to be confirmed |
-| L5 | Does section 12 need to be in the published Privacy notice before `/register` goes public? | Yes |
+| L1 | Is the one "season one is live" email a service message, so no marketing opt-in is needed? | Yes |
+| L2 | How long do we keep the list? | Delete once the launch email is sent, at most 60 days after season one opens |
+| L3 | How do people come off the list before launch? | Unsubscribe link in the email, or the data protection contact |
+| L4 | Does section 12 need to be in the published Privacy notice before `/register` goes public? | Yes |
 
 **Throw away for production:**
 - The review editor: the toolbar at the bottom, the `rv-` classes and the second `<script>`.

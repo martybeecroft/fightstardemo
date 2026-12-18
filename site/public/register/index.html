@@ -1,25 +1,29 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-story="/a/share_story_prereg.jpg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0C12">
 <title>Pre-register · FSC MMA Mind · Fightstar Championship</title>
-<meta name="description" content="Train against Fightstar's best. Pre-register for season one of the FSC MMA Mind: film 10 moves, get scored out of 10, and top the table to win backstage at The O2.">
+<meta name="description" content="Train against Fightstar's best. Pre-register for season one of the FSC MMA Mind and get an email when it goes live: film 10 moves, get scored out of 10, and top the table to win backstage at The O2.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FSC MMA Mind">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Pre-register for the FSC MMA Mind">
-<meta property="og:description" content="Train against Fightstar's best. Season one is capped at 10,000 fighters. Save your place now.">
+<meta property="og:description" content="Train against Fightstar's best. Pre-register free and get an email the moment season one goes live.">
 <meta property="og:url" content="https://fsc-fighter-mind.netlify.app/register/">
-<meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
+<meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og_prereg.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FSC MMA Mind: train against Fightstar's best">
+<meta property="og:image:alt" content="FSC MMA Mind pre-registration: train against Fightstar's best">
+<meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pre-register for the FSC MMA Mind">
-<meta name="twitter:description" content="Train against Fightstar's best. Season one is capped at 10,000 fighters. Save your place now.">
-<meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg">
+<meta name="twitter:description" content="Train against Fightstar's best. Pre-register free and get an email the moment season one goes live.">
+<meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og_prereg.jpg?v=2">
+<meta name="twitter:image:alt" content="FSC MMA Mind pre-registration: train against Fightstar's best">
 <script src="/a/share.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://cdn.prod.website-files.com/68da55573efdcd28f24903f6/68da5be7944e7400e0678e9b_bebasneuepro-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>
@@ -102,13 +106,9 @@ header.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}h
 .live i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #35e08a;opacity:0}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
 @media(max-width:480px){.hero .ctas{display:grid;grid-template-columns:1fr}.hero .ctas .btn{width:100%}}
-.cap{margin-top:30px;max-width:540px}
-.cap .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;color:var(--fs)}
-.cap .t b{font:700 26px/1 var(--fd);color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
-.cap .hot{font:700 16px/1 var(--fd);text-transform:uppercase;color:#ff8a95;letter-spacing:.03em;white-space:nowrap}
-.cap .bar{position:relative;height:8px;background:#1b2231;margin-top:10px;overflow:hidden}
-.cap .bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.8s var(--ease);overflow:hidden}
-.cap .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%)}
+.capn .regd-k{color:#3ddc84}
+body.reg .capn .me-on{display:block!important}
+.capn{margin-top:28px;max-width:540px;font-size:16px;line-height:1.45;color:var(--fs)}.capn b{display:block;font:700 15px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
 .by{display:flex;align-items:center;gap:10px;margin-top:24px;color:var(--soft);font-size:14px}.by img{height:22px;width:auto}
 /* phone */
 .ph-wrap{position:relative;justify-self:center;width:min(310px,72vw)}
@@ -141,6 +141,7 @@ header.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}h
 .tick .tr{display:flex;width:max-content}
 .tick .row{display:flex;align-items:center;gap:28px;padding-right:28px;font:700 clamp(22px,2.4vw,30px)/1 var(--fd);text-transform:uppercase;white-space:nowrap;color:#d4d9e4}
 .tick .row i{font-style:normal;color:var(--cyan);font-size:.6em}
+
 .tick::before,.tick::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:1;pointer-events:none}
 .tick::before{left:0;background:linear-gradient(90deg,#06080d,transparent)}.tick::after{right:0;background:linear-gradient(-90deg,#06080d,transparent)}
 /* sections */
@@ -150,73 +151,82 @@ section.band.alt{background:var(--bg2)}
 .head .lead{margin-top:0}
 @media(min-width:900px){.head.split{grid-template-columns:1fr 1fr;align-items:end}.head.split .lead{justify-self:end}}
 /* why */
-.gets{display:grid;gap:14px}
-@media(min-width:820px){.gets{grid-template-columns:repeat(3,1fr)}}
-.gets li{position:relative;padding:28px 24px 26px;border:1px solid var(--fl);background:linear-gradient(180deg,var(--card),rgba(21,26,37,.4));overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
-.gets li::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease) calc(var(--d,0ms) + 300ms)}
-.gets li.in::before{transform:scaleX(1)}
-@media(hover:hover){.gets li:hover{border-color:rgba(87,233,246,.5);transform:translateY(-4px)}}
-.gets .ic{display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(87,233,246,.4);background:rgba(87,233,246,.08);color:var(--cyan)}
-.gets .ic svg{width:26px;height:26px}
-.gets strong{display:block;font:700 30px/1 var(--fd);text-transform:uppercase;margin:20px 0 8px}
-.gets span{color:var(--fs);font-size:17px}
 /* fighters */
-.fcs{display:grid;gap:14px}
-@media(min-width:760px){.fcs{grid-template-columns:repeat(3,1fr)}}
-.fc{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--fl);background:#000;transition:transform .5s var(--ease),border-color .3s}
-.fci{position:absolute;inset:0}
-.fci img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
-.fc.in .fci img{transform:scale(1)}
-@media(hover:hover){.fc:hover{border-color:rgba(87,233,246,.6)}.fc:hover .fci img{transform:scale(1.05)}}
-.fc::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px),linear-gradient(0deg,rgba(5,7,11,.97) 8%,rgba(5,7,11,.15) 58%,transparent);pointer-events:none}
-.fcd{position:absolute;top:14px;right:14px;z-index:2;font:700 15px/1 var(--fd);text-transform:uppercase;padding:6px 8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18)}
-.fct{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px}
-.fct small{display:block;font:700 16px/1 var(--fd);text-transform:uppercase;color:var(--cyan)}
-.fct strong{display:block;font:700 clamp(34px,3.4vw,46px)/.92 var(--fd);text-transform:uppercase;margin:6px 70px 10px 0}
-.fct span{display:block;padding-right:84px;color:var(--fs);font-size:16px} /* leaves room for the benchmark number in the corner */.fct span b{color:var(--ink)}
-.fct em{position:absolute;right:20px;bottom:20px;font-style:normal;text-align:right;font:700 13px/1 var(--fd);text-transform:uppercase;color:var(--fs)}
-.fct em b{display:block;font-size:44px;color:var(--ink);margin-bottom:2px}
-.more7{margin-top:18px;display:flex;align-items:center;gap:12px;color:var(--fs);font-size:16px}
-.more7 i{display:flex;flex:none}.more7 i span{width:30px;height:30px;border-radius:50%;margin-left:-8px;border:2px solid var(--bg2);background:linear-gradient(135deg,#1c2433,#2a3550)}
-.more7 i span:first-child{margin-left:0}
-@media(max-width:759px){.fcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(4vw,18px));padding-inline:max(4vw,18px);scrollbar-width:none;overscroll-behavior-x:contain}.fcs::-webkit-scrollbar{display:none}.fc{flex:0 0 80%;scroll-snap-align:center}}
 .dots{display:none;justify-content:center;gap:8px;margin-top:14px}
 .dots i{width:8px;height:8px;border-radius:50%;background:#2a3346;transition:background-color .3s,width .3s}
 .dots i.on{background:var(--cyan);width:22px;border-radius:4px}
 @media(max-width:759px){.dots{display:flex}}
-/* how: sticky phone on desktop */
-.how{display:grid;gap:18px}
-@media(min-width:960px){.how{grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start}.how-ph{position:sticky;top:calc(var(--hdr) + 100px)}}
-.steps{display:grid;gap:14px}
-.step{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:24px;border:1px solid var(--fl);background:var(--card);transition:border-color .4s,background-color .4s,opacity .4s}
-@media(min-width:960px){.step{min-height:clamp(200px,30vh,300px);align-content:center;opacity:.42}.step.cur{opacity:1;border-color:rgba(87,233,246,.55);background:linear-gradient(90deg,rgba(87,233,246,.08),var(--card))}}
-.step .n{font:700 64px/.8 var(--fd);color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
-.step strong{display:block;font:700 34px/1 var(--fd);text-transform:uppercase;margin-bottom:8px}
-.step span{color:var(--fs);font-size:17px}
-.step .si{grid-column:1/-1;display:none}
-@media(max-width:959px){.how-ph{display:none}.step{gap:14px;padding:20px}.step .n{font-size:52px}.step strong{font-size:30px}
-  .step .si{display:block;margin-top:6px;border:1px solid var(--fl);aspect-ratio:4/3;overflow:hidden}.step .si{position:relative}.step .si>img{width:100%;height:100%;object-fit:cover;object-position:top}}
+/* how: four cards, same as the main site's How it works (app screen, Step label, title, line); swipe on phones */
+.how4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.h4{background:var(--card);border:1px solid var(--fl);border-radius:6px;padding:12px;display:grid;gap:10px;align-content:start;transition:transform .35s var(--ease),border-color .35s}
+.h4 img{width:100%;aspect-ratio:430/420;object-fit:cover;object-position:top;border:5px solid #1c1c21;border-bottom:0;border-radius:6px 6px 0 0;background:#000}
+.h4-n{color:var(--cyan);font:700 17px/1 var(--fd);text-transform:uppercase}
+.h4 strong{display:block;font:700 30px/1 var(--fd);text-transform:uppercase}
+.h4 p{margin:0;color:var(--fs);font-size:15px;line-height:1.5}
+@media(hover:hover){.h4:hover{transform:translateY(-4px);border-color:rgba(87,233,246,.5)}}
+@media(max-width:1000px){.how4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:759px){.how4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(4vw,18px));padding-inline:max(4vw,18px);scrollbar-width:none;overscroll-behavior-x:contain}
+  .how4::-webkit-scrollbar{display:none}.h4{flex:0 0 72%;scroll-snap-align:center}}
+
+/* how: live visuals (3D guide, scoring, total, leaderboard) */
+.h4-v{position:relative;aspect-ratio:430/420;overflow:hidden;border:5px solid #1c1c21;border-bottom:0;border-radius:6px 6px 0 0;background:#05070b;color:var(--ink)}
+.v-tag{position:absolute;left:8px;bottom:8px;z-index:3;font:700 12px/1 var(--fd);text-transform:uppercase;letter-spacing:.04em;padding:5px 7px 4px;background:rgba(0,0,0,.7);color:var(--cyan);pointer-events:none;transition:opacity .4s}
+.v-k{display:block;font:700 13px/1 var(--fd);text-transform:uppercase;letter-spacing:.05em;color:var(--cyan)}
+/* 1: 3D guide (poster until the 3D loads) */
+.v1 .v1-po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .5s}
+.v1.c3d .v1-po{opacity:0}
+.v1 .c3cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}.v1 .c3cv:active{cursor:grabbing}
+.v1 .c3load{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .4s}.v1 .c3load.done{opacity:0}
+.v1 .c3load i{position:absolute;left:50%;top:50%;margin:-18px 0 0 -18px;width:36px;height:36px;border-radius:50%;border:2px solid rgba(87,233,246,.25);border-top-color:var(--cyan);animation:c3spin .9s linear infinite}
+@keyframes c3spin{to{transform:rotate(360deg)}}
+.v1.c3used .v-tag{opacity:0}
+@media(pointer:coarse){.v1 .v-tag{font-size:0}.v1 .v-tag::before{content:"3D guide";font-size:12px}}
+/* 2: scan, score, fix */
+.v2-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.3) brightness(.75)}
+.v2-scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--cyan);box-shadow:0 0 14px 3px rgba(87,233,246,.6);opacity:0}
+.v2-br{position:absolute;inset:14px;--c:var(--cyan);background:linear-gradient(var(--c),var(--c)) 0 0/22px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 22px,linear-gradient(var(--c),var(--c)) 100% 0/22px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 22px,linear-gradient(var(--c),var(--c)) 0 100%/22px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 22px,linear-gradient(var(--c),var(--c)) 100% 100%/22px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 22px;background-repeat:no-repeat;opacity:.8}
+.v2-sc{position:absolute;right:12px;top:12px;padding:8px 10px 6px;background:rgba(5,7,11,.82);border:1px solid rgba(87,233,246,.45);text-align:right;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.v2-sc small{display:block;font:700 11px/1 var(--fd);text-transform:uppercase;color:var(--fs);letter-spacing:.04em}
+.v2-sc b{font:700 40px/1 var(--fd);color:var(--cyan)}.v2-sc b i{font-style:normal;font-size:16px;color:var(--fs);margin-left:2px}
+.v2-b{position:absolute;left:10px;right:10px;bottom:10px;margin:0;display:flex;gap:8px;align-items:flex-end;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s var(--ease)}
+.v2-b img{width:30px;height:30px;border-radius:50%;background:#EEF0FB;box-shadow:0 0 0 2px #F7A84A;flex:none}
+.v2-b span{font:500 13px/1.4 'Manrope',system-ui,sans-serif;color:#fff;padding:9px 12px;border-radius:14px;border-bottom-left-radius:5px;background:linear-gradient(160deg,#5a70d6,#3d55bd)}
+.v2.p1 .v2-scan{animation:v2s 1.4s ease-in-out 2}
+@keyframes v2s{0%{top:8%;opacity:1}50%{top:88%;opacity:1}100%{top:8%;opacity:1}}
+.v2.p2 .v2-sc{opacity:1;transform:none}.v2.p3 .v2-b{opacity:1;transform:none}
+/* 3: total */
+.v3{padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(120% 80% at 100% 0,rgba(43,123,255,.16),transparent 60%),#05070b}
+.v3-t{font:700 64px/.9 var(--fd)}.v3-t i{font-style:normal;font-size:22px;color:var(--fs);margin-left:3px}
+.v3-seg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.v3-seg i{height:14px;background:#1b2231;transition:background-color .3s,box-shadow .3s}
+.v3-seg i.on{background:var(--cyan);box-shadow:0 0 10px rgba(87,233,246,.5)}
+.v3-m{font:13px var(--ui);color:var(--fs)}
+.v3-rk{margin-top:auto;display:flex;align-items:baseline;gap:10px;padding-top:10px;border-top:1px solid var(--fl)}
+.v3-rk>span{font:700 13px/1 var(--fd);text-transform:uppercase;color:var(--fs)}
+.v3-rk b{font:700 34px/1 var(--fd);color:var(--ink)}
+.v3-rk em{margin-left:auto;font:700 13px/1 var(--fd);text-transform:uppercase;font-style:normal;color:#3ddc84;opacity:0;transition:opacity .4s}
+.v3.p2 .v3-rk em{opacity:1}
+/* 4: leaderboard */
+.v4{padding:16px 14px}
+.v4-l{list-style:none;margin:12px 0 0;padding:0;position:relative;height:200px}
+.v4-l li{position:absolute;left:0;right:0;top:calc(var(--r)*50px);height:44px;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:0 12px;background:#0d121c;border:1px solid var(--fl);font:15px var(--ui);transition:top .8s var(--ease),background-color .4s,border-color .4s}
+.v4-l li b{font:700 18px/1 var(--fd);color:var(--fs)}.v4-l li em{font:700 20px/1 var(--fd);font-style:normal;color:var(--ink)}
+.v4-l li.me{background:rgba(87,233,246,.1);border-color:var(--cyan);z-index:1}.v4-l li.me span,.v4-l li.me b{color:var(--cyan)}
+.v4-win{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;font:700 15px/1 var(--fd);text-transform:uppercase;letter-spacing:.05em;padding:10px;background:var(--cyan);color:#05070b;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s var(--ease)}
+.v4.p3 .v4-win{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.v2-sc,.v2-b,.v4-l li,.v4-win,.v3-seg i{transition:none}.v2.p1 .v2-scan{animation:none}}
+
+/* Minds card: its own strip at the bottom, after the final sign-up */
+.mmore-s{padding:clamp(48px,6vw,72px) 0;border-bottom:1px solid var(--fl);background:var(--bg2)}
+.mmore-h{font:700 15px/1 var(--fd);text-transform:uppercase;letter-spacing:.06em;color:var(--fs);margin:0}
+.mmore .mstudio{margin-top:14px}
 /* the Mind */
 .mind{display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.mind{grid-template-columns:.9fr 1.1fr;gap:64px}}
-.chat{border:1px solid rgba(87,233,246,.35);background:linear-gradient(180deg,#121a2b,#0c111b);padding:20px;box-shadow:0 30px 70px -40px rgba(87,233,246,.6)}
-.chat .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--fl)}
-.chat .hd img{width:46px;height:46px;border-radius:50%}
-.chat .hd b{display:block;font:700 22px/1 var(--fd);text-transform:uppercase}.chat .hd small{color:var(--fs);font:13px var(--ui)}
-.msgs{display:grid;gap:12px;padding-top:16px;min-height:290px;align-content:start}
-.msg{max-width:88%;padding:12px 14px;font:15px/1.45 var(--ui);opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.msg.show{opacity:1;transform:none}
-.msg.u{justify-self:end;background:#1d2738;border:1px solid var(--fl)}
-.msg.m{background:linear-gradient(135deg,#2a5bd6,#3b72f0);color:#fff}
-.typing{display:none;gap:5px;padding:14px;background:#22314f;width:max-content}
 .typing.show{display:flex}
 .typing i{width:7px;height:7px;border-radius:50%;background:#9fb8ff;animation:ty 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes ty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.mpts{display:grid;gap:12px;margin-top:24px}
-.mpts li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;color:var(--fs);font-size:17px}
-.mpts li::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(87,233,246,.4);color:var(--cyan);font:700 14px var(--ui)}
-.mpts b{color:var(--ink)}
 /* moves */
 .mvs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:759px){.mvs>li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:760px){.mvs{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -254,42 +264,9 @@ section.band.alt{background:var(--bg2)}
 .win b{display:block;font:700 22px/1 var(--fd);text-transform:uppercase;margin-bottom:6px}
 .win p{color:var(--fs);font-size:16px}.win small{display:block;margin-top:8px;color:var(--soft);font-size:13px}
 /* mates */
-.mates{display:grid;gap:36px;align-items:center}
-@media(min-width:900px){.mates{grid-template-columns:1fr 1fr;gap:64px}}
-.chl{border:1px solid var(--fl);background:var(--card);padding:18px;box-shadow:0 30px 70px -40px rgba(87,233,246,.5)}
-.chl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--fl);font:700 22px/1 var(--fd);text-transform:uppercase}
-.shp{border:1px solid var(--fl);background:var(--card);padding:18px;box-shadow:0 30px 70px -40px rgba(87,233,246,.45)}
-.shp-card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:14px 0;background:#0b0f17;border:1px solid var(--fl);padding:10px}
-.shp-card img{width:96px;height:72px;object-fit:cover}
-.shp-card small{display:block;font:600 12px var(--ui);color:var(--soft)}
-.shp-card b{display:block;font:700 40px/1 var(--fd);color:var(--cyan)}
-.shp-card em{font:600 14px var(--ui);font-style:normal;color:var(--ink)}
-.shp-l{font:600 12px var(--ui);color:var(--soft);margin:0 0 6px}
-.shp-msg{margin:0;padding:12px 14px;background:#0b0f17;border:1px solid var(--fl);font:15px/1.45 var(--ui);color:var(--ink)}
-.shp-msg small{display:block;margin-top:6px;color:var(--cyan);font-size:12px}
-.shp-b{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.shp-b li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border:1px solid var(--fl);font:600 11px var(--ui);color:var(--soft)}
-.shp-b i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--ui);font-style:normal;color:#fff}
 footer .f-by{display:flex;align-items:center;gap:12px;margin:0;color:var(--fs);font-size:14px}
 footer .f-by img{height:22px;width:auto}
-.chl-h small{font:600 12px var(--ui);text-transform:none;color:var(--soft)}
-.chl ul{display:grid}
-.chl li{display:grid;grid-template-columns:40px 1fr auto;grid-template-areas:"av who vs" "av who st";column-gap:12px;row-gap:4px;align-items:center;padding:14px 0;border-bottom:1px solid var(--fl)}
-.chl li:last-child{border-bottom:0;padding-bottom:2px}
-.chl .av{grid-area:av;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2a3140;font:700 15px/1 var(--fd)}
-.chl .av.dash{background:none;border:1.5px dashed #3a4559;color:var(--fs);font-size:20px}
-.chl li>div{grid-area:who}.chl li>div b{display:block;font:700 19px/1.05 var(--fd);text-transform:uppercase}.chl li>div small{color:var(--fs);font-size:14px}
-.chl .vs{grid-area:vs;justify-self:end;font:700 14px/1 var(--fd);color:var(--soft);white-space:nowrap}
-.chl .vs em{font-style:normal;font-size:22px;color:var(--ink)}.chl .vs em.me{color:var(--cyan)}.chl .vs em.them{color:var(--cyan)}
-.chl .st{grid-area:st;justify-self:end;font:700 12px/1 var(--fd);text-transform:uppercase;padding:4px 6px;border:1px solid var(--fl);color:var(--fs);white-space:nowrap}
-.chl .st.turn{border-color:rgba(87,233,246,.5);color:var(--cyan)}.chl .st.up{border-color:rgba(87,233,246,.5);color:var(--cyan)}
 /* minds strip */
-.minds{padding:clamp(40px,6vw,64px) 0;border-bottom:1px solid var(--fl);background:linear-gradient(90deg,rgba(43,123,255,.1),transparent 60%),var(--bg2)}
-.mn{display:grid;gap:22px;align-items:center}
-@media(min-width:900px){.mn{grid-template-columns:auto 1fr auto;gap:40px}}
-.mnl{height:56px;width:auto}
-.mnt .eye{margin-bottom:8px}.mnt h2{font-size:clamp(34px,4vw,48px)}
-.mnt p{color:var(--fs);font-size:17px;margin-top:8px;max-width:40em}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tags li{padding:6px 10px;border:1px solid var(--fl);background:#0b0f17;font:700 14px/1 var(--fd);text-transform:uppercase;color:var(--fs)}
 /* faq */
@@ -395,7 +372,6 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
   .js .hero.go .fx.d1{transition-delay:.35s}.js .hero.go .fx.d2{transition-delay:.5s}.js .hero.go .fx.d3{transition-delay:.65s}.js .hero.go .fx.d4{transition-delay:.8s}
   .live i::after{animation:pu 2s infinite}
   @keyframes pu{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
-  .cap .bar i::after{animation:sh 2.6s 2.2s infinite}
   @keyframes sh{to{transform:translateX(100%)}}
   .btn.shine::before{animation:shn 4.5s 2.5s infinite}
   @keyframes shn{0%{transform:translateX(-120%)}22%,100%{transform:translateX(120%)}}
@@ -410,7 +386,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
   .js .hero.go .chip.c1{transition-delay:1s}.js .hero.go .chip.c2{transition-delay:1.3s}.js .hero.go .chip.c3{transition-delay:1.6s}
   .js .chl li{opacity:0;transform:translateX(18px);transition:opacity .6s var(--ease) var(--d),transform .6s var(--ease) var(--d)}
   .js .chl.in li{opacity:1;transform:none}
-  .tick .tr{animation:mq 42s linear infinite}
+  .tick .tr{animation:mq 60s linear infinite}
   .tick:hover .tr{animation-play-state:paused}
   @keyframes mq{to{transform:translateX(-50%)}}
 }
@@ -464,7 +440,6 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 .ak-err{margin-top:12px;border-radius:12px;text-align:left;font-size:15px}
 @media(prefers-reduced-motion:reduce){.ak-spin{animation-duration:2.4s}}
 
-.shp-og{margin:0 0 14px;border:1px solid var(--fl);background:#0b0f17;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px -28px rgba(87,233,246,.6)}.shp-og img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}.shp-og span{display:grid;gap:3px;padding:10px 12px 12px;border-top:1px solid var(--fl)}.shp-og b{font:600 16px/1.2 var(--ui);color:var(--ink)}.shp-og small{font:14px/1.3 var(--ui);color:var(--soft)}.shp-og em{font:600 12px/1 var(--ui);font-style:normal;color:var(--cyan)}
 
 /* ===== Photo hero background with scan overlay (replaces the background video) ===== */
 .kbg{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none;z-index:-2;background:#0b0c10}
@@ -484,16 +459,59 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 .kb-dot.d1{left:45%;top:32%}.kb-dot.d2{left:56.5%;top:44%}
 .kb-tag{position:absolute;font:700 clamp(12px,1.05cqw,16px)/1 var(--ft);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 6px;background:rgba(14,16,21,.84);border:2px solid #57E9F6;color:#57E9F6;white-space:nowrap}
 .kb-tag.r{border-color:#FF4D5E;color:#FF8A95}
-.kb-tag.t1{left:56%;top:13%}.kb-tag.t2{left:24%;top:50%}
+.kb-tag.t1{left:59%;top:48%}.kb-tag.t2{right:57.5%;top:32%;transform:translateY(-50%)}
+.kb-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.kb-ln line{stroke:#57E9F6;stroke-width:2;vector-effect:non-scaling-stroke}.kb-ln line:first-child{stroke:#FF4D5E}
 .kb-bm{position:absolute;left:73%;top:60%;padding:12px 16px 10px;background:rgba(14,16,21,.84);border:1px solid rgba(87,233,246,.45);color:#fff;font-family:var(--ft);line-height:1}
 .kb-bm small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9ced8;margin-bottom:6px}
 .kb-bm b{font-size:clamp(34px,3.4cqw,52px);color:#57E9F6;font-weight:700}.kb-bm b i{font-style:normal;font-size:.45em;color:#c9ced8;margin-left:2px}
 @media (prefers-reduced-motion:reduce){.kb-br::after{animation:none;opacity:0}}
 
-.hero-bg .kbg{--kw:66%;--kr:-9%;--kshade:linear-gradient(90deg,var(--bg) 8%,rgba(20,22,27,.55) 38%,transparent 60%),linear-gradient(0deg,var(--bg) 2%,transparent 30%)}
+.hero-bg .kbg{--kw:64%;--kr:-6%;--kshade:linear-gradient(90deg,var(--bg) 10%,rgba(20,22,27,.55) 40%,transparent 62%),linear-gradient(0deg,var(--bg) 2%,transparent 26%)}
+.hero-bg .kb-bm{left:70%;top:64%}
 .hero-bg::after{display:none}
-@media(min-width:960px){.hero-bg .kb-tag{display:none}}
-@media(max-width:959px){.hero-bg .kbg .kb{width:185%}.hero-bg .kbg .kb-tag{display:none}.hero-bg .kbg .kb-ov{opacity:.6}.hero-bg .kbg{--kw:185%;--kr:-58%;--ky:0;--kty:0;--kshade:linear-gradient(180deg,rgba(20,22,27,.3),rgba(20,22,27,.7) 30%,var(--bg) 55%)}}
+@media(max-width:1199px){.hero-bg .kb-tag,.hero-bg .kb-bm,.hero-bg .kb-ln{display:none}}
+@media(max-width:959px){.hero-bg .kbg .kb{width:185%}.hero-bg .kbg .kb-tag,.hero-bg .kbg .kb-ln{display:none}.hero-bg .kbg .kb-ov{opacity:.6}.hero-bg .kbg{--kw:185%;--kr:-58%;--ky:0;--kty:0;--kshade:linear-gradient(180deg,rgba(20,22,27,.3),rgba(20,22,27,.7) 30%,var(--bg) 55%)}}
+
+
+/* the Mind: chat styled like the Minds app (Manrope, blue bubbles, white user bubbles, orange send) */
+.mindsec{--mf:'Manrope',system-ui,sans-serif}
+.mtl{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.mtl li{font:600 14px/1 var(--mf);color:#fff;padding:10px 14px;border-radius:999px;background:rgba(75,99,201,.18);box-shadow:inset 0 0 0 1px rgba(122,143,230,.4)}
+.mby{display:flex;align-items:center;gap:8px;margin-top:22px;font:600 13px/1 var(--mf);color:var(--fs)}.mby img{height:24px;width:auto}
+.mchat{border:1px solid #2a3b78;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121a3a,#0b1024 70%);box-shadow:0 40px 80px -40px rgba(75,99,201,.75);font-family:var(--mf);max-width:520px;width:100%;justify-self:center}
+.mc-hd{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mc-av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#EEF0FB;box-shadow:0 0 0 2px #F7A84A}
+.mc-hd b{display:block;font:800 18px/1.1 var(--mf);color:#fff;letter-spacing:-.01em}.mc-hd small{font:500 12.5px/1.3 var(--mf);color:rgba(255,255,255,.62)}
+.mc-msgs{position:relative;display:grid;gap:10px;padding:16px 14px 6px;align-content:start}
+.mchat .msg{max-width:84%;margin:0;padding:11px 15px;border-radius:18px;font:500 14.5px/1.55 var(--mf);opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.mchat .msg.show{opacity:1;transform:none}
+.mchat .msg.m{justify-self:start;background:linear-gradient(160deg,#5a70d6,#3d55bd);color:#fff;border-bottom-left-radius:6px}
+.mchat .msg.u{justify-self:end;background:#fff;color:#1E2330;border-bottom-right-radius:6px}
+.mchat .mc-clip{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px}
+.mc-clip img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.mc-clip span{font:700 14px/1.2 var(--mf)}.mc-clip small{display:block;font:500 12px/1.3 var(--mf);color:#5b6275;margin-top:2px}
+.mchat .typing{position:absolute;left:14px;display:none;gap:5px;padding:13px 15px;border-radius:18px;border-bottom-left-radius:6px;background:linear-gradient(160deg,#5a70d6,#3d55bd);width:max-content}
+.mchat .typing.show{display:flex}
+.mc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 12px;opacity:0;transition:opacity .5s var(--ease)}
+.mc-chips.show{opacity:1}
+.mc-chips span{font:600 13px/1 var(--mf);color:#fff;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mc-ask{display:flex;gap:8px;align-items:center;padding:12px 14px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.mc-ask span{flex:1;font:500 15px/1 var(--mf);color:rgba(255,255,255,.5);padding:14px 18px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16)}
+.mc-ask b{font:800 15px/1 var(--mf);color:#fff;padding:15px 22px;border-radius:999px;background:linear-gradient(#FCA044 0%,#FD8D1D 55%,#E87C0C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -8px rgba(190,90,0,.7)}
+@media (prefers-reduced-motion:reduce){.mchat .msg,.mc-chips{transition:none}}
+/* Minds card: same as the main site, following hellominds.ai (Manrope, sentence case, Minds blue panel, orange pill) */
+.mstudio{--mf:'Manrope',system-ui,sans-serif;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:30px;background:linear-gradient(160deg,#5a70d6 0%,#4B63C9 45%,#2c47a8 100%);border-radius:20px;padding:32px 34px;color:#fff;box-shadow:0 30px 60px -30px rgba(13,62,147,.8)}
+.mav{display:flex;padding-left:16px}
+.mav img{width:84px;height:84px;border-radius:50%;margin-left:-16px;object-fit:cover;background:#EEF0FB;border:3px solid #F7A84A;box-shadow:0 0 0 3px #4b63c9,0 8px 20px -6px rgba(0,0,0,.45)}
+.mstudio .mlogo{height:30px;width:auto;margin-bottom:12px;display:block}
+.mstudio .mtx h3{font:800 26px/1.15 var(--mf);letter-spacing:-.01em;margin:0;color:#fff;text-transform:none}
+.mstudio .mtx p{font:500 15.5px/1.55 var(--mf);color:rgba(255,255,255,.86);margin-top:10px;max-width:640px}
+.mtags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.mtags li{font:600 13px/1 var(--mf);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.mcta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;font:800 17px/1 var(--mf);color:#fff;text-decoration:none;white-space:nowrap;text-transform:none;
+  background:linear-gradient(#FCA044 0%,#FD8D1D 55%,#E87C0C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -8px rgba(190,90,0,.7);transition:transform .15s,filter .15s}
+.mcta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+@media(max-width:820px){.mstudio{grid-template-columns:1fr;gap:16px;padding:26px 22px}.mcta{width:100%}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -519,134 +537,51 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 </header>
 
 <div class="sub"><div class="wrap"><span class="brand">FSC MMA <i>Mind</i></span><span class="tag">Season one</span>
-  <span class="act"><button class="btn sm me-off" type="button" data-reg>Pre-register</button><span class="regd me-on">✓ Registered</span></span></div></div>
+  <span class="act"><button class="btn sm me-off" type="button" data-reg>Pre-register</button><span class="regd me-on">✓ You're in</span></span></div></div>
 
 <main>
   <section class="hero" aria-labelledby="h">
-    <div class="hero-bg"><div class="kbg" aria-hidden="true"><div class="kb"><img src="/a/kick_bw.jpg" alt="" decoding="async" fetchpriority="high"></div><i class="kb-shade"></i><div class="kb kb-ov"><i class="kb-br"></i><i class="kb-dot d1"></i><i class="kb-dot d2"></i><span class="kb-tag t1">Kick speed 94%</span><span class="kb-tag r t2">Guard · fix this</span></div></div></div>
+    <div class="hero-bg"><div class="kbg" aria-hidden="true"><div class="kb"><img src="/a/kick_bw.jpg" alt="" decoding="async" fetchpriority="high"></div><i class="kb-shade"></i><div class="kb kb-ov"><i class="kb-br"></i><i class="kb-dot d1"></i><i class="kb-dot d2"></i><svg class="kb-ln" viewBox="0 0 1000 558" preserveAspectRatio="none" aria-hidden="true"><line x1="450" y1="178.6" x2="425" y2="178.6"/><line x1="565" y1="245.5" x2="590" y2="268"/></svg><span class="kb-tag t1">Kick speed 94%</span><span class="kb-tag r t2">Guard · fix this</span><span class="kb-bm"><small>Your score</small><b>8.7<i>/10</i></b></span></div></div></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <p class="live fx"><i aria-hidden="true"></i><span id="opens">Pre-registration now open</span></p>
         <h1 class="h" id="h"><span class="ln"><span>Train against</span></span><span class="ln"><span class="blue">Fightstar's best</span></span></h1>
         <p class="lead fx d1">Film your moves on your phone. The FSC MMA Mind, built from 7 Fightstar fighters, scores every clip out of 10, tells you what to fix, and ranks you against everyone. Top the table and you're backstage at The O2.</p>
-        <div class="ctas fx d2"><button class="btn go shine me-off" type="button" data-reg>Pre-register free</button><span class="regd me-on" style="min-height:56px">✓ You're registered. We'll email you.</span><a class="btn ol" href="#how">How it works</a></div>
-        <div class="cap fx d3"><div class="t"><span><b id="taken">3,847</b>of 10,000 season one places taken</span><span class="hot"><span id="left">6,153</span> left</span></div><div class="bar"><i id="capbar"></i></div></div>
+        <div class="ctas fx d2"><button class="btn go shine me-off" type="button" data-reg>Pre-register free</button><button class="btn go me-on" type="button" data-share>Bring your mates</button><a class="btn ol" href="#how">How it works</a></div>
+        <p class="capn fx d3"><b class="me-off">Free · 18+ · UK</b><b class="regd-k me-on">✓ You're in</b><span class="me-off">Pre-register and we'll email you the moment season one goes live.</span><span class="me-on">We'll email you the moment season one goes live. Send your mates the link so they're ready too.</span></p>
       </div>
-      <div class="ph-wrap fx d2"><div class="ph-fl">
-        <div class="phone"><div class="scr"><div class="shot on"><video class="cam" src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span class="scan" aria-hidden="true"></span><img class="on" src="/a/app_score_live.png" alt="The FSC MMA Mind scoring a roundhouse kick 8.7 out of 10"></div></div></div>
-        <div class="chip c1" aria-hidden="true"><b id="chipScore">8.7</b><small>Your head kick<br>out of 10</small></div>
-        <div class="chip c2" aria-hidden="true"><b>9.9</b><small>Karson to beat</small></div>
-        <div class="chip c3" aria-hidden="true"><img class="mk" src="/a/mind_fighter.png" alt=""><small><b style="font-size:17px;color:var(--ink);display:block">The fix</b>Keep your guard up</small></div>
-      </div></div>
     </div>
   </section>
 
-  <div class="tick" aria-label="The 10 moves"><div class="tr"><div class="row"><span>1-2 roll</span><i aria-hidden="true">✦</i><span>Step-back combo</span><i aria-hidden="true">✦</i><span>Jab to body hook</span><i aria-hidden="true">✦</i><span>Jab-cross head kick</span><i aria-hidden="true">✦</i><span>Uppercut combo</span><i aria-hidden="true">✦</i><span>Right kicks</span><i aria-hidden="true">✦</i><span>Switch kick combo</span><i aria-hidden="true">✦</i><span>Body hook combo</span><i aria-hidden="true">✦</i><span>Spinning elbow combo</span><i aria-hidden="true">✦</i><span>Flying knee</span><i aria-hidden="true">✦</i></div><div class="row" aria-hidden="true"><span>1-2 roll</span><i aria-hidden="true">✦</i><span>Step-back combo</span><i aria-hidden="true">✦</i><span>Jab to body hook</span><i aria-hidden="true">✦</i><span>Jab-cross head kick</span><i aria-hidden="true">✦</i><span>Uppercut combo</span><i aria-hidden="true">✦</i><span>Right kicks</span><i aria-hidden="true">✦</i><span>Switch kick combo</span><i aria-hidden="true">✦</i><span>Body hook combo</span><i aria-hidden="true">✦</i><span>Spinning elbow combo</span><i aria-hidden="true">✦</i><span>Flying knee</span><i aria-hidden="true">✦</i></div></div></div>
-
-  <section class="band" aria-labelledby="g-h">
-    <div class="wrap">
-      <div class="head split"><div><p class="eye rvl">Why pre-register</p><h2 class="h sec-h rvl" id="g-h">Get in <span class="blue">before it opens</span></h2></div>
-        <p class="lead rvl">Season one is capped at 10,000 fighters. Sign up now and you're set for day one.</p></div>
-      <ol class="gets">
-        <li class="rvl" style="--d:0ms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><strong>Your place is saved</strong><span>Pre-registering takes one of the 10,000 places, so you're in when season one opens.</span></li>
-        <li class="rvl" style="--d:120ms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><strong>First to know</strong><span>We'll email you the moment uploads open, so you can get your first score in early.</span></li>
-        <li class="rvl" style="--d:240ms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><strong>Ready on day one</strong><span>Your AIR Kit account is your login. On launch day, sign in and start filming. No second sign-up.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band alt" aria-labelledby="f-h">
-    <div class="wrap">
-      <div class="head split"><div><p class="eye rvl">The fighters behind the Mind</p><h2 class="h sec-h rvl" id="f-h">Learn from <span class="blue">Fightstar's best</span></h2></div>
-        <p class="lead rvl">The FSC MMA Mind is built from the techniques of 7 Fightstar fighters. Each one sets the benchmark on their signature move.</p></div>
-      <ul class="fcs" id="fcs"><li class="fc rvl" style="--d:0ms" data-tilt><div class="fci"><img src="/a/fd_mullen.jpg" alt="Tom Mullen" loading="lazy" style="object-position:45% 20%"></div><span class="fcd" aria-hidden="true">Striker</span>
-  <div class="fct"><small>Three moves this season</small><strong>Tom Mullen</strong><span>Signature move · <b>Body hook combo</b></span><em><b>9.9</b>benchmark</em></div></li><li class="fc rvl" style="--d:90ms" data-tilt><div class="fci"><img src="/a/fd_harrison.jpg" alt="Liam Harrison" loading="lazy" style="object-position:55% 20%"></div><span class="fcd" aria-hidden="true">Muay Thai</span>
-  <div class="fct"><small>8x Thai boxing world champion</small><strong>Liam Harrison</strong><span>Signature move · <b>Uppercut combo</b></span><em><b>9.8</b>benchmark</em></div></li><li class="fc rvl" style="--d:180ms" data-tilt><div class="fci"><img src="/a/fd_karson.jpg" alt="Karson" loading="lazy" style="object-position:50% 22%"></div><span class="fcd" aria-hidden="true">Kickboxer</span>
-  <div class="fct"><small>Kicks</small><strong>Karson</strong><span>Signature move · <b>Jab-cross head kick</b></span><em><b>9.9</b>benchmark</em></div></li></ul>
-      <div class="dots" id="fdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      <p class="more7 rvl"><i aria-hidden="true"><span></span><span></span><span></span></i>Plus 7 more Fightstar fighters, announced at launch.</p>
-    </div>
-  </section>
+  <div class="tick" aria-label="The fighters: Tom Mullen, Liam Harrison, Karson, Nathan Jones, Sabir Hussein, Billy Broster and Jamie Aryes"><div class="tr"><div class="row" aria-hidden="true"><span>Tom Mullen</span><i aria-hidden="true">✦</i><span>Liam Harrison</span><i aria-hidden="true">✦</i><span>Karson</span><i aria-hidden="true">✦</i><span>Nathan Jones</span><i aria-hidden="true">✦</i><span>Sabir Hussein</span><i aria-hidden="true">✦</i><span>Billy Broster</span><i aria-hidden="true">✦</i><span>Jamie Aryes</span><i aria-hidden="true">✦</i><span>Tom Mullen</span><i aria-hidden="true">✦</i><span>Liam Harrison</span><i aria-hidden="true">✦</i><span>Karson</span><i aria-hidden="true">✦</i><span>Nathan Jones</span><i aria-hidden="true">✦</i><span>Sabir Hussein</span><i aria-hidden="true">✦</i><span>Billy Broster</span><i aria-hidden="true">✦</i><span>Jamie Aryes</span><i aria-hidden="true">✦</i></div><div class="row" aria-hidden="true"><span>Tom Mullen</span><i aria-hidden="true">✦</i><span>Liam Harrison</span><i aria-hidden="true">✦</i><span>Karson</span><i aria-hidden="true">✦</i><span>Nathan Jones</span><i aria-hidden="true">✦</i><span>Sabir Hussein</span><i aria-hidden="true">✦</i><span>Billy Broster</span><i aria-hidden="true">✦</i><span>Jamie Aryes</span><i aria-hidden="true">✦</i><span>Tom Mullen</span><i aria-hidden="true">✦</i><span>Liam Harrison</span><i aria-hidden="true">✦</i><span>Karson</span><i aria-hidden="true">✦</i><span>Nathan Jones</span><i aria-hidden="true">✦</i><span>Sabir Hussein</span><i aria-hidden="true">✦</i><span>Billy Broster</span><i aria-hidden="true">✦</i><span>Jamie Aryes</span><i aria-hidden="true">✦</i></div></div></div>
 
   <section class="band" id="how" aria-labelledby="hw-h">
     <div class="wrap">
       <div class="head"><p class="eye rvl">How it works</p><h2 class="h sec-h rvl" id="hw-h">Film it. Get scored. <span class="blue">Top the table.</span></h2></div>
-      <div class="how">
-        <ol class="steps">
-          <li class="step rvl" data-shot="0"><span class="n">01</span><div><strong>Pick a move, film it</strong><span>Choose one of the 10 moves. Prop your phone up with your whole body in shot and film 5 to 20 seconds. A guide shows you where to put the phone.</span></div><div class="si"><img src="/a/app_film.jpg" alt="" loading="lazy"></div></li>
-          <li class="step rvl" data-shot="1"><span class="n">02</span><div><strong>Get your score</strong><span>Scored out of 10 against the pro who owns that move, broken down into speed, technique, balance, guard and power. 5 tries per move, only your best counts.</span></div><div class="si"><div class="shot"><video class="cam lz" data-src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="scan" aria-hidden="true"></span><img class="on" src="/a/app_score_live.png" alt="" loading="lazy"></div></div></li>
-          <li class="step rvl" data-shot="2"><span class="n">03</span><div><strong>Fix it with the Mind</strong><span>The FSC MMA Mind tells you the one thing to fix, and you can ask it anything about your clip.</span></div><div class="si"><img src="/a/app_fix.jpg" alt="" loading="lazy"></div></li>
-          <li class="step rvl" data-shot="3"><span class="n">04</span><div><strong>Top the table</strong><span>Your best on all 10 moves makes a total out of 100. Share your scores with your mates, and climb.</span></div><div class="si"><img src="/a/app_table.jpg" alt="" loading="lazy"></div></li>
-        </ol>
-        <div class="how-ph"><div class="phone"><div class="scr" id="howScr">
-          <img class="on" src="/a/app_film.jpg" alt="Setting up the shot"><div class="shot"><video class="cam lz" data-src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="scan" aria-hidden="true"></span><img class="on" src="/a/app_score_live.png" alt="A score out of 10" loading="lazy"></div><img src="/a/app_fix.jpg" alt="The fix from the Mind" loading="lazy"><img src="/a/app_table.jpg" alt="The leaderboard" loading="lazy"></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" aria-labelledby="m-h">
-    <div class="wrap mind">
-      <div>
-        <p class="eye rvl">Your coach</p>
-        <h2 class="h sec-h rvl" id="m-h">Meet the <span class="blue">FSC MMA Mind</span></h2>
-        <p class="lead rvl">One AI built from 7 Fightstar fighters. It watches your clip, scores it, and coaches you like it's in your corner.</p>
-        <ul class="mpts">
-          <li class="rvl" style="--d:0ms"><span><b>Scores every clip</b> against the pro's benchmark</span></li>
-          <li class="rvl" style="--d:90ms"><span><b>Finds the one thing</b> costing you the most points</span></li>
-          <li class="rvl" style="--d:180ms"><span><b>Answers your questions</b> about any try, any time</span></li>
-        </ul>
-      </div>
-      <div class="chat rvl" id="chat">
-        <div class="hd"><img src="/a/mind_fighter.png" alt=""><div><b>FSC MMA Mind</b><small>Talking about your head kick · 8.7</small></div></div>
-        <div class="msgs">
-          <p class="msg m">Solid head kick. <b>8.7 out of 10.</b> Your hip turns over well, but your guard drops as the kick comes back.</p>
-          <p class="msg u">How do I fix it?</p>
-          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="msg m"><b>The fix:</b> keep your rear hand glued to your cheek the whole time, and snap the leg back to stance before you put it down. Film it again and you're in the 9s.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="mv-h">
-    <div class="wrap">
-      <div class="head split"><div><p class="eye rvl">Season one</p><h2 class="h sec-h rvl" id="mv-h">10 moves. <span class="blue">10 scores to beat.</span></h2></div>
-        <p class="lead rvl">Striking, kicks, clinch and grappling. Each move comes from a Fightstar fighter, and their score is the one you're chasing.</p></div>
-      <ol class="mvs"><li class="mv rvl" style="--d:0ms"><div class="mvv"><video data-src="/a/v_nathan.mp4" poster="/a/t_nathan.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">01</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>1-2 roll</strong><small>Nathan Jones</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:70ms"><div class="mvv"><video data-src="/a/v_sabir.mp4" poster="/a/t_sabir.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">02</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>Step-back combo</strong><small>Sabir Hussein</small><b><em>9.7</em> to beat</b></div></li><li class="mv rvl" style="--d:140ms"><div class="mvv"><video data-src="/a/v_broster.mp4" poster="/a/t_broster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">03</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>Jab to body hook</strong><small>Billy Broster</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:210ms"><div class="mvv"><video data-src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">04</span><span class="mvc">Kicks</span></div>
-  <div class="mvt"><strong>Jab-cross head kick</strong><small>Karson</small><b><em>9.9</em> to beat</b></div></li><li class="mv rvl" style="--d:280ms"><div class="mvv"><video data-src="/a/v_harrison.mp4" poster="/a/t_harrison.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">05</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>Uppercut combo</strong><small>Liam Harrison</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:0ms"><div class="mvv"><video data-src="/a/v_jkick.mp4" poster="/a/t_jkick.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">06</span><span class="mvc">Kicks</span></div>
-  <div class="mvt"><strong>Right kicks</strong><small>Jamie Aryes</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:70ms"><div class="mvv"><video data-src="/a/v_jcombo.mp4" poster="/a/t_jcombo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">07</span><span class="mvc">Kicks</span></div>
-  <div class="mvt"><strong>Switch kick combo</strong><small>Jamie Aryes</small><b><em>9.7</em> to beat</b></div></li><li class="mv rvl" style="--d:140ms"><div class="mvv"><video data-src="/a/v_mullen.mp4" poster="/a/t_mullen.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">08</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>Body hook combo</strong><small>Tom Mullen</small><b><em>9.9</em> to beat</b></div></li><li class="mv rvl" style="--d:210ms"><div class="mvv"><video data-src="/a/v_elbow.mp4" poster="/a/t_elbow.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">09</span><span class="mvc">Striking</span></div>
-  <div class="mvt"><strong>Spinning elbow combo</strong><small>Tom Mullen</small><b><em>9.6</em> to beat</b></div></li><li class="mv rvl" style="--d:280ms"><div class="mvv"><video data-src="/a/v_fknee.mp4" poster="/a/t_fknee.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">10</span><span class="mvc">Knees</span></div>
-  <div class="mvt"><strong>Flying knee</strong><small>Tom Mullen</small><b><em>9.8</em> to beat</b></div></li></ol>
-      <p class="mock" style="margin-top:14px">Mockup: fighters, moves and clips come from the FSC fighter videos and their technical breakdown.</p>
-    </div>
-  </section>
-
-  <section class="band alt" aria-labelledby="mt-h">
-    <div class="wrap mates">
-      <div>
-        <p class="eye rvl">Bring your mates</p>
-        <h2 class="h sec-h rvl" id="mt-h">Get your mates in. <span class="blue">Train together.</span></h2>
-        <p class="lead rvl">Places are capped at 10,000, so send your mates the link now. On launch day, share your scores with your own message on WhatsApp, X, Facebook or Instagram.</p>
-        <ul class="mpts">
-          <li class="rvl" style="--d:0ms"><span><b>Your words.</b> Write your own message, or use ours</span></li>
-          <li class="rvl" style="--d:90ms"><span><b>Just for fun.</b> Sharing doesn't affect the prize</span></li>
-        </ul>
-        <div class="ctas rvl"><button class="btn go me-off" type="button" data-reg>Pre-register free</button><button class="btn go me-on" type="button" data-share>Send your mates the link</button></div>
-      </div>
-      <div class="shp rvl" aria-label="Example: sharing with friends">
-        <p class="chl-h"><span>Share with friends</span><small>Example · launch day</small></p>
-        <p class="shp-l" style="margin-top:14px">What your friends see</p><div class="shp-og"><img src="/a/share_og.jpg" alt="FSC MMA Mind: train against Fightstar's best" loading="lazy"><span><b>Train against Fightstar's best</b><small>Film your moves. Get scored out of 10. Free to join.</small><em>mmamind.fightstarchampionship.com</em></span></div>
-        <p class="shp-l">Your message</p>
-        <p class="shp-msg">I just scored 8.7 on the jab-cross head kick on the FSC MMA Mind. Think you can beat it?<small>mmamind.fightstarchampionship.com</small></p>
-        <ul class="shp-b" aria-hidden="true"><li><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</li><li><i style="background:#000;border:1px solid #3a3f4a"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z" fill="#fff"/></svg></i>X</li><li><i style="background:#1877F2"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M14.2 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7.3v3.6h3.1V24z" fill="#fff"/></svg></i>Facebook</li><li><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</li><li><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy</li></ul>
-      </div>
+      <ol class="how4" id="how4">
+        <li class="h4 rvl" style="--d:0ms"><div class="h4-v v1" id="h3d" data-c3a="" data-c3b="" role="img" aria-label="3D guide: a fighter throws the jab-cross head kick, with the phone 2 to 3 metres back at waist height"><img class="v1-po" src="/a/app_film.jpg" alt="" loading="lazy"><span class="v-tag">3D guide · drag to turn</span></div><span class="h4-n">Step 1</span><strong>Shoot it</strong><p>Pick one of the 10 moves and film it on your phone: whole body in shot, 5 to 20 seconds. You get 5 tries per move.</p></li>
+        <li class="h4 rvl" style="--d:110ms"><div class="h4-v v2" data-live="score" role="img" aria-label="A clip is scanned and scored 8.7 out of 10, then the Mind gives the fix">
+          <img class="v2-clip" src="/a/t_karson.jpg" alt="" loading="lazy"><i class="v2-scan"></i><i class="v2-br"></i>
+          <div class="v2-sc"><small>Jab-cross head kick</small><b><span data-n="8.7">0.0</span><i>/10</i></b></div>
+          <p class="v2-b"><img src="/a/mind_fighter.png" alt=""><span><b>The fix:</b> keep your rear hand up as the kick comes back.</span></p></div><span class="h4-n">Step 2</span><strong>Get scored</strong><p>Every move scored out of 10 against the pro who owns it. Ask the FSC MMA Mind how to fix it.</p></li>
+        <li class="h4 rvl" style="--d:220ms"><div class="h4-v v3" data-live="total" role="img" aria-label="Your total climbs to 51.6 out of 100 and your rank rises">
+          <small class="v-k">Your total</small>
+          <b class="v3-t"><span data-n="51.6">0.0</span><i>/100</i></b>
+          <div class="v3-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <small class="v3-m">6 of 10 moves scored</small>
+          <div class="v3-rk"><span>Rank</span><b>#<span data-n="1099" data-from="3847">3,847</span></b><em>&#8593; climbing</em></div></div><span class="h4-n">Step 3</span><strong>Climb the table</strong><p>Your best on all 10 moves makes a total out of 100.</p></li>
+        <li class="h4 rvl" style="--d:330ms"><div class="h4-v v4" data-live="table" role="img" aria-label="You climb the leaderboard to number 1 and win backstage at The O2">
+          <small class="v-k">Season one · overall /100</small>
+          <ol class="v4-l">
+            <li style="--r:0"><b>1</b><span>Connor D.</span><em>95.0</em></li>
+            <li style="--r:1"><b>2</b><span>Jordan K.</span><em>94.5</em></li>
+            <li style="--r:2"><b>3</b><span>Priya S.</span><em>93.8</em></li>
+            <li class="me" style="--r:3"><b>4</b><span>You</span><em data-n="95.4" data-from="93.1">93.1</em></li>
+          </ol>
+          <span class="v4-win">Backstage at The O2</span></div><span class="h4-n">Step 4</span><strong>Top the table</strong><p>Highest total when season one closes on 28 Feb wins backstage at The O2.</p></li>
+      </ol>
+      <div class="dots" id="hdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -662,42 +597,91 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
         <li class="rvl" style="--d:180ms"><b>Backstage during the show</b><span>See what happens behind the scenes while the fights are on.</span></li>
         <li class="rvl" style="--d:270ms"><b>The O2, London</b><span>Fightstar's next O2 event in 2027.</span></li>
       </ul>
-      <div class="win rvl"><b>How to win</b><p>Finish top of the overall leaderboard (your best scores on all 10 moves, out of 100) at 11:59pm on 28 Feb 2027. A tie at the top is settled by a draw.</p><small>Event date in 2027 to be confirmed by Fightstar.</small></div>
+      <div class="win rvl"><b>How to win</b><p>Finish top of the overall leaderboard (your best scores on all 10 moves, out of 100) at 11:59pm UK time on 28 Feb 2027. A tie at the top is settled by a draw.</p><small>Event date in 2027 to be confirmed by Fightstar.</small></div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="fq-h">
-    <div class="wrap">
-      <div class="head"><p class="eye rvl">Questions</p><h2 class="h sec-h rvl" id="fq-h">Good to know</h2></div>
-      <div class="faq rvl">
-        <details><summary>When does it open?<i aria-hidden="true"></i></summary><div class="a"><div><p id="faq-open">We'll confirm the date very soon. Pre-register now and you'll get an email the moment season one opens.</p></div></div></details>
-        <details><summary>Is it free?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. There's nothing to pay, now or later.</p></div></div></details>
-        <details><summary>Who can join?<i aria-hidden="true"></i></summary><div class="a"><div><p>Anyone 18 or over in the UK. Season one is capped at 10,000 fighters. When the places are gone, you can join the waitlist.</p></div></div></details>
-        <details><summary>What do I need?<i aria-hidden="true"></i></summary><div class="a"><div><p>A phone and enough space to throw the move with your whole body in shot. Clips are 5 to 20 seconds, and any level is welcome.</p></div></div></details>
-        <details><summary>What is AIR Kit?<i aria-hidden="true"></i></summary><div class="a"><div><p>AIR Kit is how you sign in to the FSC MMA Mind. Pre-registering creates your account, and you use the same sign-in when season one opens.</p></div></div></details>
-        <details><summary>Who sees my clips?<i aria-hidden="true"></i></summary><div class="a"><div><p>Only you. Your clips are used to score your moves and are never shown to other players. Friends only see a score if you choose to share it.</p></div></div></details>
-        <details><summary>What do you do with my email?<i aria-hidden="true"></i></summary><div class="a"><div><p>We use it to save your place and send you one email when season one opens. Season reminders only come if you tick the box. We never sell it. If you don't sign in within 60 days of launch, we delete it and release your place. Full details are in the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a>.</p></div></div></details>
-        <details><summary>Can I change my mind?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. You can delete your account at any time and your place is released.</p></div></div></details>
+  <section class="band alt mindsec" aria-labelledby="m-h">
+    <div class="wrap mind">
+      <div>
+        <p class="eye rvl">Your coach</p>
+        <h2 class="h sec-h rvl" id="m-h">Meet the <span class="blue">FSC MMA Mind</span></h2>
+        <p class="lead rvl">Send it a clip. It scores you against the pro, tells you the one thing to fix, and answers anything you ask.</p>
+        <ul class="mtl rvl"><li>Built from 7 Fightstar fighters</li><li>One clear fix per try</li><li>Ask it anything</li></ul>
+        <p class="mby rvl">Powered by <img src="/a/minds_logo_white.png" alt="Minds" loading="lazy"></p>
+      </div>
+      <div class="mchat rvl" id="chat" aria-label="Example chat with the FSC MMA Mind">
+        <div class="mc-hd"><img class="mc-av" src="/a/mind_fighter.png" alt=""><span><b>FSC MMA Mind</b><small>AI coach · built from 7 Fightstar fighters</small></span></div>
+        <div class="mc-msgs">
+          <div class="msg u mc-clip"><img src="/a/t_karson.jpg" alt="" loading="lazy"><span>Jab-cross head kick<small>Try 4 of 5</small></span></div>
+          <p class="msg m"><b>8.7 out of 10.</b> Your hip turns over well, but your guard drops as the kick comes back.</p>
+          <p class="msg u">How do I fix it?</p>
+          <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="msg m">Keep your rear hand glued to your cheek, and snap the leg back before you land. Do that and you're in the 9s.</p>
+        </div>
+        <div class="mc-chips" aria-hidden="true"><span>How does Karson do it?</span><span>What next?</span></div>
+        <div class="mc-ask" aria-hidden="true"><span>Ask the Mind…</span><b>Send</b></div>
       </div>
     </div>
   </section>
 
-  <section class="minds" aria-labelledby="mn-h">
-    <div class="wrap mn rvl">
-      <img src="/a/minds_logo_white.png" alt="Minds by Animoca Brands" class="mnl">
-      <div class="mnt"><p class="eye">Build your corner</p><h2 class="h" id="mn-h">Load more <span class="blue">Minds</span></h2>
-        <p>The FSC MMA Mind handles your technique. Awaken more Minds for the rest of your training. It takes about a minute and needs no coding.</p>
-        <ul class="tags"><li>Nutrition</li><li>Strength &amp; conditioning</li><li>Recovery</li><li>Your coach or gym</li></ul></div>
-      <a class="btn ol go" href="https://app.hellominds.ai/" target="_blank" rel="noopener">Create a Mind</a>
+  <section class="band" id="fighters" aria-labelledby="f-h">
+    <div class="wrap">
+      <div class="head split"><div><p class="eye rvl">Season one</p><h2 class="h sec-h rvl" id="f-h">Learn from <span class="blue">Fightstar's best</span></h2></div>
+        <p class="lead rvl">10 moves from 7 Fightstar fighters. Each one sets the score you're chasing.</p></div>
+      <ol class="mvs"><li class="mv rvl" style="--d:0ms"><div class="mvv"><video data-src="/a/v_nathan.mp4" poster="/a/t_nathan.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">01</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>1-2 roll</strong><small>Nathan Jones</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:70ms"><div class="mvv"><video data-src="/a/v_sabir.mp4" poster="/a/t_sabir.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">02</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>Step-back combo</strong><small>Sabir Hussein</small><b><em>9.7</em> to beat</b></div></li><li class="mv rvl" style="--d:140ms"><div class="mvv"><video data-src="/a/v_broster.mp4" poster="/a/t_broster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">03</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>Jab to body hook</strong><small>Billy Broster</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:210ms"><div class="mvv"><video data-src="/a/v_karson.mp4" poster="/a/t_karson.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">04</span><span class="mvc">Kicks</span></div>
+  <div class="mvt"><strong>Jab-cross head kick</strong><small>Karson</small><b><em>9.9</em> to beat</b></div></li><li class="mv rvl" style="--d:280ms"><div class="mvv"><video data-src="/a/v_harrison.mp4" poster="/a/t_harrison.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">05</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>Uppercut combo</strong><small>Liam Harrison</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:0ms"><div class="mvv"><video data-src="/a/v_jkick.mp4" poster="/a/t_jkick.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">06</span><span class="mvc">Kicks</span></div>
+  <div class="mvt"><strong>Right kicks</strong><small>Jamie Aryes</small><b><em>9.8</em> to beat</b></div></li><li class="mv rvl" style="--d:70ms"><div class="mvv"><video data-src="/a/v_jcombo.mp4" poster="/a/t_jcombo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">07</span><span class="mvc">Kicks</span></div>
+  <div class="mvt"><strong>Switch kick combo</strong><small>Jamie Aryes</small><b><em>9.7</em> to beat</b></div></li><li class="mv rvl" style="--d:140ms"><div class="mvv"><video data-src="/a/v_mullen.mp4" poster="/a/t_mullen.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">08</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>Body hook combo</strong><small>Tom Mullen</small><b><em>9.9</em> to beat</b></div></li><li class="mv rvl" style="--d:210ms"><div class="mvv"><video data-src="/a/v_elbow.mp4" poster="/a/t_elbow.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">09</span><span class="mvc">Striking</span></div>
+  <div class="mvt"><strong>Spinning elbow combo</strong><small>Tom Mullen</small><b><em>9.6</em> to beat</b></div></li><li class="mv rvl" style="--d:280ms"><div class="mvv"><video data-src="/a/v_fknee.mp4" poster="/a/t_fknee.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="mvn">10</span><span class="mvc">Knees</span></div>
+  <div class="mvt"><strong>Flying knee</strong><small>Tom Mullen</small><b><em>9.8</em> to beat</b></div></li></ol>
+      <p class="mock" style="margin-top:14px">Mockup: fighters, moves and clips come from the FSC fighter videos and their technical breakdown.</p>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="fq-h">
+    <div class="wrap">
+      <div class="head"><p class="eye rvl">Questions</p><h2 class="h sec-h rvl" id="fq-h">Good to know</h2></div>
+      <div class="faq rvl">
+        <details><summary>When does it open?<i aria-hidden="true"></i></summary><div class="a"><div><p id="faq-open">We'll confirm the date very soon. Pre-register now and you'll get an email the moment season one goes live.</p></div></div></details>
+        <details><summary>Is it free?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. Season one is free to play.</p></div></div></details>
+        <details><summary>Who can join?<i aria-hidden="true"></i></summary><div class="a"><div><p>Anyone 18 or over who lives in the UK. There's no limit, so bring your whole gym.</p></div></div></details>
+        <details><summary>What do I need?<i aria-hidden="true"></i></summary><div class="a"><div><p>A phone and enough space to throw the move with your whole body in shot. 5 to 20 seconds of video is plenty (30 seconds max), and any level is welcome.</p></div></div></details>
+        <details><summary>Do I sign up again on launch day?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes, it takes a minute. Pre-registering just gets you the email, and it has the link you need the moment season one goes live.</p></div></div></details>
+        <details><summary>Who sees my clips?<i aria-hidden="true"></i></summary><div class="a"><div><p>Only you. Your clips are used to score your moves and are never shown to other players. Other players only see your display name and scores on the leaderboard.</p></div></div></details>
+        <details><summary>What do you do with my email?<i aria-hidden="true"></i></summary><div class="a"><div><p>We use it only to send you one email when season one goes live. We never sell it or use it for anything else. Full details are in the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice, section 12</a>.</p></div></div></details>
+        <details><summary>Can I change my mind?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. The email has an unsubscribe link, or you can ask us to remove you using the contact details in the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice</a>.</p></div></div></details>
+      </div>
     </div>
   </section>
 
   <section class="final" aria-labelledby="fn-h">
     <img class="bg" src="/a/win.jpg" alt="" loading="lazy">
     <div class="wrap">
-      <h2 class="h rvl" id="fn-h">Save your <span class="blue">place</span></h2>
-      <p class="lead rvl"><b id="left2" style="color:var(--ink)">6,153</b> of 10,000 season one places left. Free, 18+, takes a minute.</p>
+      <h2 class="h rvl" id="fn-h"><span class="me-off">Be first <span class="blue">in</span></span><span class="me-on">You're&nbsp;<span class="blue">in</span></span></h2>
+      <p class="lead rvl"><span class="me-off">Pre-register and we'll email you the moment season one goes live. Free, 18+, takes ten seconds.</span><span class="me-on">We'll email you the moment season one goes live. Training's better with company, so get your mates on the list too.</span></p>
       <div class="ctas rvl"><button class="btn go shine me-off" type="button" data-reg>Pre-register free</button><button class="btn me-on" type="button" data-share>Bring your mates</button></div>
+    </div>
+  </section>
+
+  <section class="mmore-s" aria-label="Minds by Animoca Brands">
+    <div class="wrap mmore">
+      <p class="mmore-h rvl">Want more than technique?</p>
+      <div class="mstudio rvl">
+        <div class="mav" aria-hidden="true"><img src="/a/mind_fitness.webp" alt="" loading="lazy"><img src="/a/mind_chef.webp" alt="" loading="lazy"><img src="/a/mind_learning.webp" alt="" loading="lazy"></div>
+        <div class="mtx">
+          <img class="mlogo" src="/a/minds_logo_white.png" alt="Minds by Animoca Brands" loading="lazy">
+          <h3>Your whole corner, one Mind at a time</h3>
+          <p>The FSC MMA Mind handles your technique. Create more Minds for the rest of your training: personal AI companions for nutrition, strength and conditioning, recovery, or one built around your own coach and gym. No coding required.</p>
+          <ul class="mtags"><li>Nutrition</li><li>Strength &amp; conditioning</li><li>Recovery</li><li>Your coach or gym</li></ul>
+        </div>
+        <a class="mcta" href="https://app.hellominds.ai/" target="_blank" rel="noopener">Create a Mind</a>
+      </div>
     </div>
   </section>
 </main>
@@ -715,7 +699,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
   </div>
 </footer>
 
-<div class="dock" id="dock"><p class="t"><b><span id="left3">6,153</span> places left</b>Season one · free · 18+</p><button class="btn go" type="button" data-reg>Pre-register</button></div>
+<div class="dock" id="dock"><p class="t"><b>Be first in</b>Season one · free · 18+</p><button class="btn go" type="button" data-reg>Pre-register</button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-h"><div class="dlg" id="dlg"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="demo-r" type="button" id="demoReset" title="Demo only: clears your pre-registration in this browser">Demo: reset</button>
@@ -724,16 +708,14 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 (()=>{
 /* ===== settings ===== */
 const OPENS='';                 // e.g. '2027-01-09T12:00:00Z' shows "Season one opens 9 January". Empty = "Pre-registration now open"
-const CAP=10000, Q=new URLSearchParams(location.search), FULL_DEMO=Q.has('full');  // add ?full=1 to the URL to demo the waitlist
-let TAKEN=FULL_DEMO?CAP:null;  // places given out, from /api/prereg (null until it answers)
+const Q=new URLSearchParams(location.search);
 const KEY='fsc-prereg';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const n0=n=>Math.round(n).toLocaleString('en-GB');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let me=null;try{me=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(me&&me.v!==2){me=null;try{localStorage.removeItem(KEY)}catch(e){}}  // drop sign-ups from the old demo, which were never saved
-const taken=()=>TAKEN??0, left=()=>Math.max(0,CAP-taken()), full=()=>left()<=0;
+if(!me||!me.email||(me.v!==2&&me.v!==3)){me=null;try{localStorage.removeItem(KEY)}catch(e){}}
 
 /* count-up: fmt turns the running value into text */
 function count(el,to,fmt,dur=1600,from=0){
@@ -743,34 +725,21 @@ function count(el,to,fmt,dur=1600,from=0){
   const step=now=>{const t=Math.min(1,(now-t0)/dur);el.textContent=fmt(from+(to-from)*ease(t));if(t<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
-function paint(anim){
+function paint(){
   document.body.classList.toggle('reg',!!me);
-  if(anim){count($('#taken'),taken(),n0,1800,taken()*.7);count($('#left'),left(),n0,1800,CAP)}
-  else{$('#taken').textContent=n0(taken());const L=$('#left');if(L)L.textContent=n0(left())}
-  const l2=$('#left2'),l3=$('#left3');if(l2)l2.textContent=n0(left());if(l3)l3.textContent=n0(left());
-  if(full()){
-    document.querySelectorAll('[data-reg]').forEach(b=>{b.textContent=b.closest('.sub')||b.closest('.dock')?'Join waitlist':'Join the waitlist'});
-    $('.cap .hot').textContent='Full';
-    $('#dock .t').innerHTML='<b>Season one is full</b>Join the waitlist · free';
-    if(l2)l2.parentElement.textContent="All 10,000 season one places are taken. Join the waitlist and we'll email you if one opens up.";
-    $('#opens').textContent='Season one is full · waitlist open';
-  }
-  setTimeout(()=>{$('#capbar').style.width=(taken()/CAP*100).toFixed(1)+'%'},anim?400:0);
   if(OPENS){const d=new Date(OPENS),days=Math.ceil((d-Date.now())/864e5),when=d.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
     $('#opens').textContent=days>0?`Season one opens ${when} · ${days} day${days===1?'':'s'} to go`:'Season one is open';
-    $('#faq-open').textContent=`Season one opens on ${when}. Pre-register now and you'll get an email the moment it does.`}
+    $('#faq-open').textContent=`Season one opens on ${when}. Pre-register now and you'll get an email the moment it goes live.`}
 }
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
 
-/* live count of places given out */
-if(!FULL_DEMO)fetch('/api/prereg',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.taken==='number'){TAKEN=d.taken;paint(true)}}).catch(()=>{});
 if(!Q.has('demo')){const r=$('#demoReset');if(r)r.style.display='none'}
 
 /* header height for the sticky bits */
 const setH=()=>document.documentElement.style.setProperty('--hdr',$('header.top').offsetHeight+'px');setH();addEventListener('resize',setH);
 
 /* hero entrance */
-requestAnimationFrame(()=>requestAnimationFrame(()=>{$('.hero').classList.add('go');paint(true);setTimeout(()=>count($('#chipScore'),8.7,v=>v.toFixed(1),1300),RM?0:1000)}));
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('.hero').classList.add('go');paint()}));
 
 /* scroll reveals */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -785,24 +754,58 @@ const hv=null;
 if(hv){if(RM)hv.pause();else new IntersectionObserver(([x])=>{x.isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv)}
 
 /* how it works: sticky phone follows the step in view */
-const shots=$$('#howScr>*');
-const sio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){$$('.step').forEach(s=>s.classList.toggle('cur',s===x.target));const k=+x.target.dataset.shot;shots.forEach((im,i)=>im.classList.toggle('on',i===k))}}),{rootMargin:'-45% 0px -45% 0px'});
-$$('.step').forEach(s=>sio.observe(s));
+
+/* How it works: live cards. Each plays a short loop while on screen; the 3D guide loads when card 1 is near. */
+(()=>{
+  const fmt=(v,f,big)=>big?Math.round(v).toLocaleString('en-GB'):v.toFixed(f);
+  const tween=(el,dur)=>{const to=+el.dataset.n,from=+(el.dataset.from||0),f=+(el.dataset.f||0),big=to>=1000||from>=1000,t0=performance.now();
+    if(RM){el.textContent=fmt(to,f,big);return}
+    const st=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e,f,big);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+  const reset=el=>{el.querySelectorAll('[data-n]').forEach(n=>{const from=+(n.dataset.from||0),f=+(n.dataset.f||0);n.textContent=fmt(from,f,from>=1000)})};
+  const L={
+    score(el,at){el.classList.remove('p1','p2','p3');reset(el);
+      at(200,()=>el.classList.add('p1'));
+      at(2900,()=>{el.classList.add('p2');tween(el.querySelector('[data-n]'),900)});
+      at(4200,()=>el.classList.add('p3'));return 8000},
+    total(el,at){el.classList.remove('p2');reset(el);const seg=[...el.querySelectorAll('.v3-seg i')];seg.forEach(i=>i.classList.remove('on'));
+      [0,1,2,3,7,8].forEach((k,j)=>at(300+j*350,()=>seg[k].classList.add('on')));
+      at(300,()=>tween(el.querySelector('.v3-t [data-n]'),2100));
+      at(2500,()=>{el.classList.add('p2');tween(el.querySelector('.v3-rk [data-n]'),1500)});return 7000},
+    table(el,at){el.classList.remove('p3');reset(el);const li=[...el.querySelectorAll('.v4-l li')],me=li[3];
+      li.forEach((x,i)=>{x.style.setProperty('--r',i);x.querySelector('b').textContent=i+1});
+      at(700,()=>tween(me.querySelector('[data-n]'),2200));
+      const mv=r=>{li.forEach((x,i)=>{if(x===me)return;const nr=i<r?i:i+1;x.style.setProperty('--r',nr);x.querySelector('b').textContent=nr+1});me.style.setProperty('--r',r);me.querySelector('b').textContent=r+1};
+      at(1300,()=>mv(2));at(2100,()=>mv(1));at(2900,()=>mv(0));
+      at(3600,()=>el.classList.add('p3'));return 7500}
+  };
+  $$('[data-live]').forEach(el=>{let on=false,ts=[],loop=0;
+    const stop=()=>{ts.forEach(clearTimeout);ts=[];clearTimeout(loop)};
+    const run=()=>{stop();const at=(t,f)=>ts.push(setTimeout(f,RM?0:t));const len=L[el.dataset.live](el,at);if(!RM)loop=setTimeout(()=>{if(on)run()},len)};
+    new IntersectionObserver(([x])=>{on=x.isIntersecting;if(on)run();else stop()},{threshold:.4}).observe(el)});
+  const g=$('#h3d');if(g){let asked=false;new IntersectionObserver(([x],o)=>{if(!x.isIntersecting||asked)return;asked=true;o.disconnect();
+    if(window.Coach3D)Coach3D.mount(g,'round');else{window.__c3q={sel:'#h3d',id:'round'};const sc=document.createElement('script');sc.type='module';sc.src='/a/coach3d.js';document.body.appendChild(sc)}},{rootMargin:'300px'}).observe(g)}
+})();
+
+const h4=$('#how4'),hd=$$('#hdots i');
+h4&&h4.addEventListener('scroll',()=>{const c=[...h4.children],mid=h4.scrollLeft+h4.clientWidth/2;let k=0,bd=1e9;c.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;k=i}});hd.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
 
 /* fighters carousel dots (phones) */
-const fcs=$('#fcs'),fd=$$('#fdots i');
-fcs.addEventListener('scroll',()=>{const c=[...fcs.children],mid=fcs.scrollLeft+fcs.clientWidth/2;let k=0,bd=1e9;c.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;k=i}});fd.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
 
 /* the Mind: chat plays out when it scrolls in */
 const chat=$('#chat');let chatDone=false;
 new IntersectionObserver(([x])=>{if(!x.isIntersecting||chatDone)return;chatDone=true;
-  const m=$$('#chat .msg'),ty=$('#chat .typing');
-  if(RM){m.forEach(e=>e.classList.add('show'));return}
-  setTimeout(()=>m[0].classList.add('show'),500);
-  setTimeout(()=>m[1].classList.add('show'),1800);
-  setTimeout(()=>ty.classList.add('show'),2500);
-  setTimeout(()=>{ty.classList.remove('show');m[2].classList.add('show')},4100);
-},{threshold:.35}).observe(chat);
+  const m=$$('#chat .msg'),ty=$('#chat .typing'),sg=$('#chat .mc-chips');
+  if(RM){m.forEach(e=>e.classList.add('show'));sg.classList.add('show');return}
+  const at=(t,f)=>setTimeout(f,t);
+  at(300,()=>m[0].classList.add('show'));
+  const tyAt=n=>{ty.style.top=m[n].offsetTop+'px';ty.classList.add('show')};
+  at(900,()=>tyAt(1));
+  at(2000,()=>{ty.classList.remove('show');m[1].classList.add('show')});
+  at(3100,()=>m[2].classList.add('show'));
+  at(3700,()=>tyAt(3));
+  at(5000,()=>{ty.classList.remove('show');m[3].classList.add('show')});
+  at(5700,()=>sg.classList.add('show'));
+},{threshold:.25}).observe(chat);
 
 /* fighter cards: gentle tilt on desktop pointers */
 if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches)$$('[data-tilt]').forEach(c=>{
@@ -836,125 +839,55 @@ const close=()=>{tok++;$('#sheet').classList.remove('on');document.body.style.ov
 
 function start(){
   if(me) return done();
-  open(`<p class="eye">FSC MMA Mind · Season one</p><h2 class="h" id="s-h">${full()?'Join the waitlist':'Save your place'}</h2>
-    <ul class="l"><li>${full()?"All 10,000 places are taken. We'll email you if one opens up":'One of the 10,000 season one places, saved for you'}</li><li>An email the moment season one opens</li><li>The same sign-in on launch day, so you're ready to film</li></ul>
-    <button class="btn go full" type="button" data-air>Continue with AIR Kit</button>
-    <p class="sm" style="text-align:center;margin-top:12px"><button type="button" class="lnk" data-email>Or save your place with just your email</button></p>
+  open(`<p class="eye">FSC MMA Mind · Season one</p><h2 class="h" id="s-h">Get the launch email</h2>
+    <ul class="l"><li>One email the moment season one goes live</li><li>No spam. Unsubscribe any time</li></ul>
+    <form class="form" id="f" novalidate>
+      <label>Email<input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com"></label>
+      <label class="cb"><input type="checkbox" name="age"><span>I'm 18 or over</span></label>
+      <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="err" id="err" role="alert" hidden></div>
+      <button class="btn go full" type="submit">Notify me</button>
+      <p class="note">We'll only use your email to tell you when season one goes live. Unsubscribe any time. <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice</a></p>
+    </form>
     <p class="sm" style="text-align:center">Free · 18+ only · UK</p>`);
 }
-/* ===== AIR Kit sign-in =====
-   "Continue with AIR Kit" opens AIR's own login window (Google, an email code or a wallet) and gives back the
-   person's AIR account: the same AIR account Minds links its users to. If AIR doesn't share an email, or AIR
-   can't load on this address (only addresses on the partner's allowed list can use it), people can still save
-   a place with just their email. Sign-ups are saved by /api/prereg (netlify/functions/prereg.mts). */
-const AIR_PARTNER='ad7f3ca9-e86b-4f28-96f2-00e5a9ebfab5';  // AIR Kit partner "FSC MMA Mind" (sandbox)
-const AIR_ENV='sandbox';                                   // switch to 'production' with a production partner ID from AIR
+/* Sign-ups are saved by /api/prereg (netlify/functions/prereg.mts). */
 const okEmail=e=>e.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const shake=(msg,focus)=>{const e=$('#err');if(!e)return;e.hidden=false;e.textContent=msg;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');focus&&focus.focus()};
-let draft='',src='email',airId=null,air$=null;
-function loadAir(){
-  return air$||(air$=new Promise((ok,no)=>{
-    if(window.Airkit)return ok(window.Airkit);
-    const s=document.createElement('script');s.src='/a/airkit.umd.js';
-    s.onload=()=>window.Airkit?ok(window.Airkit):no(new Error('AIR Kit did not load'));s.onerror=()=>no(new Error('AIR Kit did not load'));
-    document.head.appendChild(s);
-  }).then(async A=>{
-    const svc=new A.AirService({partnerId:AIR_PARTNER});
-    // AIR's setup can stall (e.g. on an address that isn't on the partner's allowed list): give up after 15s
-    await Promise.race([svc.init({buildEnv:AIR_ENV==='production'?A.BUILD_ENV.PRODUCTION:A.BUILD_ENV.SANDBOX}),
-      new Promise((_,no)=>setTimeout(()=>no(new Error('AIR Kit took too long to start')),15000))]);
-    return svc;
-  }).catch(e=>{air$=null;throw e}));
-}
-const busy=t=>open(`<div class="ak-wait" role="status"><span class="ak-spin" aria-hidden="true"></span><p>${t}</p></div>`,true);
-const userStopped=e=>!!e&&(e.category==='user'||/cancel|closed|reject/i.test(`${e.code||''} ${e.name||''} ${e.message||''}`));
-async function air(){
-  busy('Opening AIR Kit…');const my=tok;
-  let svc;
-  try{svc=await loadAir()}catch(e){console.warn('AIR Kit',e);if(my===tok)emailOnly("AIR Kit sign-in isn't available right now, so save your place with your email instead.");return}
-  if(my!==tok)return;          // they closed the sheet while AIR was loading
-  close();                     // AIR's own window takes over from here
-  try{
-    if(!svc.isLoggedIn)await svc.login();
-    const u=(await svc.getUserInfo())||{},usr=u.user||{};
-    src='air';airId=usr.id||null;
-    const em=String(usr.email||'').trim();
-    if(okEmail(em)){draft=em;details()}
-    else emailOnly("You're signed in with AIR Kit. Add the email we should send your season one news to.",true);
-  }catch(e){
-    if(userStopped(e))return start();
-    console.warn('AIR Kit',e);src='email';airId=null;
-    emailOnly("AIR Kit sign-in didn't work this time, so save your place with your email instead.");
-  }
-}
-async function airOut(){src='email';airId=null;draft='';try{if(air$){const s=await air$;if(s.isLoggedIn)await s.logout()}}catch(e){}}
-function emailOnly(note,keepAir){
-  if(!keepAir){src='email';airId=null}
-  open(`<p class="eye">FSC MMA Mind · Season one</p><h2 class="h" id="s-h">Your email</h2>
-    ${note?`<p class="sm">${esc(note)}</p>`:''}
-    <form class="form" id="fe" novalidate>
-      <label>Email<input type="email" name="em" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(draft)}"></label>
-      <div class="err" id="err" hidden></div>
-      <button class="btn go full" type="submit">Continue</button>
-    </form>
-    ${keepAir?'':'<p class="sm" style="text-align:center;margin-top:14px">Got an AIR Kit account? <button type="button" class="lnk" data-air>Use AIR Kit instead</button></p>'}`,true);
-}
-function emailNext(f){
-  const em=f.em.value.trim();
-  if(!okEmail(em))return shake(em?"That email doesn't look right. Check it and try again.":'Please enter your email.',f.em);
-  draft=em;details();
-}
-function details(){
-    open(`<p class="eye">${src==='air'?'Signed in with AIR Kit':'Almost done'}</p><h2 class="h" id="s-h">Nearly there</h2>
-    <p class="who">${src==='air'?'Signed in as':'Saving your place for'} <b>${esc(draft)}</b> <button type="button" class="lnk" ${src==='air'?'data-airout':'data-email'}>${src==='air'?'Not you?':'Change'}</button></p>
-    <form class="form" id="f" novalidate>
-      <label>First name<input type="text" name="fn" autocomplete="given-name" maxlength="30" placeholder="Shown on the table as e.g. Sam C."></label>
-      <label class="cb"><input type="checkbox" name="age"><span>I'm 18 or over</span></label>
-      <label class="cb"><input type="checkbox" name="terms"><span>I accept the <a href="/#terms" target="_blank" rel="noopener">Terms</a> and have read the <a href="/#privacy/p12" target="_blank" rel="noopener">Privacy notice</a></span></label>
-      <p class="note">${full()?`We'll email <b>${esc(draft)}</b> if a place opens up. That's part of joining the waitlist.`:`We'll send one email to <b>${esc(draft)}</b> when season one opens. That's part of pre-registering.`}</p>
-      <label class="cb"><input type="checkbox" name="mkt"><span>Also send me reminders during the season<small>Optional. Mid-season and closing reminders only.</small></span></label>
-      <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="err" id="err" hidden></div>
-      <button class="btn go full" type="submit">${full()?'Join the waitlist':'Save my place'}</button>
-    </form>`,true);
-}
 let saving=false;
 async function submit(f){
   if(saving)return;
-  const fn=f.fn.value.trim();
-  const miss=[!fn&&'add your first name',!f.age.checked&&"confirm you're 18 or over",!f.terms.checked&&'accept the Terms'].filter(Boolean);
-  if(miss.length)return shake('Please '+(miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0])+'.');
+  const em=f.em.value.trim();
+  if(!okEmail(em))return shake(em?"That email doesn't look right. Check it and try again.":'Please enter your email.',f.em);
+  if(!f.age.checked)return shake("Please confirm you're 18 or over.",f.age);
   const btn=f.querySelector('button[type=submit]'),label=btn.textContent,my=tok;
   saving=true;btn.disabled=true;btn.textContent='Saving…';
   try{
     const r=await fetch('/api/prereg',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({email:draft,fn,age:true,terms:true,mkt:f.mkt.checked,src,airId,hp:f.hp.value})});
+      body:JSON.stringify({email:em,age:true,hp:f.hp.value})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.ok)throw new Error(d.error||String(r.status));
-    me={v:2,fn:d.existing&&d.fn?d.fn:fn,email:draft,mkt:f.mkt.checked,wait:!!d.wait,place:d.place,at:Date.now()};
+    me={v:3,email:em,at:Date.now()};
     try{localStorage.setItem(KEY,JSON.stringify(me))}catch(err){}
-    if(!d.existing&&TAKEN!=null&&!FULL_DEMO)TAKEN++;
-    paint(false);if(my===tok)done(!d.existing);
+    paint();if(my===tok)done(!d.existing);
   }catch(err){
     if(my!==tok)return;
     btn.disabled=false;btn.textContent=label;
-    shake(err.message==='email'?"That email doesn't look right. Go back and check it.":"We couldn't save your place just now. Check your connection and try again.");
+    shake(err.message==='email'?"That email doesn't look right. Check it and try again.":"We couldn't save that just now. Check your connection and try again.");
   }finally{saving=false}
 }
 function done(first){
   const burst=first&&!RM?`<span class="burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--r:${Math.round(i*360/14)}deg"></i>`).join('')}</span>`:'';
   open(`<div class="done">${burst}<span class="badge"><svg viewBox="0 0 52 52" fill="none" stroke="#57E9F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 27l8 8 16-17"/></svg></span>
-    <h2 class="h" id="s-h">${first?"You're in, ":'Welcome back, '}${esc(me.fn)}</h2>
-    ${me.wait?`<p class="sm">All 10,000 places are taken. You're on the waitlist and we'll email ${esc(me.email||'you')} if one opens up.</p>`
-      :`<p class="big" id="place">#${n0(me.place)}</p><p class="of">Your place of 10,000</p><p class="sm">We'll email ${me.email?`<b>${esc(me.email)}</b>`:'you'} the moment season one opens. Sign in with AIR Kit and start filming.</p>`}
+    <h2 class="h" id="s-h">${first===false?"You're already in":"You're in"}</h2>
+    <p class="sm">We'll email <b>${esc(me.email)}</b> the moment season one goes live. Then it's you against Fightstar's best.</p>
     <p class="eye" style="margin-top:24px;justify-content:center;color:var(--fs)">Bring your mates</p>
     <div class="shr s5"><button type="button" data-via="WhatsApp"><i style="background:#25D366"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.7 7.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.3.9 1.6 1 .2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.2.1.9-.2 1.6-.3.7-1.5 1.3-2.1 1.4-.6.1-1.3.1-2.1-.2-.5-.2-1.1-.4-1.9-.8-3.3-1.4-5.3-4.7-5.5-4.9-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6z" fill="#fff"/></svg></i>WhatsApp</button><button type="button" data-via="X"><i style="background:#000;border:1px solid #3a3f4a"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z" fill="#fff"/></svg></i>X</button><button type="button" data-via="Facebook"><i style="background:#1877F2"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><path d="M14.2 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.6H7.3v3.6h3.1V24z" fill="#fff"/></svg></i>Facebook</button><button type="button" data-via="Instagram"><i style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg></i>Instagram</button><button type="button" data-via="Copy link"><i style="background:#2a2a32"><svg viewBox="0 0 24 24" width="60%" height="60%" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="2"/></svg></i>Copy</button></div>
     <button class="btn ol full" type="button" data-x style="margin-top:16px">Done</button></div>`,!first);
-  if(first&&!me.wait)count($('#place'),me.place,v=>'#'+n0(v),900,me.place-40);
 }
 const url=()=>location.origin+'/register/';
-const shareMsg=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places.`;
-const shareText=()=>`I've pre-registered for the FSC MMA Mind. Train against Fightstar's best and win backstage at The O2. Only 10,000 places: ${url()}`;
+const shareMsg=()=>`I've pre-registered for the FSC MMA Mind: film your moves, get scored out of 10 against Fightstar's best, and top the table to win backstage at The O2. It's free. Get on the list:`;
+const shareText=shareMsg;
 async function share(){
   if(navigator.share){try{await navigator.share({title:'FSC MMA Mind',text:shareText(),url:url()});return}catch(e){if(e&&e.name==='AbortError')return}}
   if(!me) return start();
@@ -964,17 +897,14 @@ async function share(){
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('[data-reg]'))return start();
-  if(t.closest('[data-air]'))return air();
-  if(t.closest('[data-email]'))return emailOnly();
-  if(t.closest('[data-airout]')){airOut();return emailOnly()}
   if(t.closest('[data-x]')||t.id==='sheet')return close();
   if(t.closest('[data-share]'))return share();
   if(t.closest('[data-copy]')){try{navigator.clipboard.writeText(url())}catch(err){}toast('Link copied. Send it to your mates.');return}
   const via=t.closest('[data-via]');if(via){window.FSCShare&&FSCShare.go(via.dataset.via,shareMsg(),url(),toast);return}
   const b=t.closest('.burger');if(b){const h=$('header.top'),o=!h.classList.contains('open');h.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
-  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;airOut();paint(false);close();toast('Cleared from this browser. Your saved place stays on our list.')}
+  if(t.id==='demoReset'){try{localStorage.removeItem(KEY)}catch(err){}me=null;paint();close();toast('Cleared from this browser. Your email stays on our list.')}
 });
-document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}else if(e.target.id==='fe'){e.preventDefault();emailNext(e.target)}});
+document.addEventListener('submit',e=>{if(e.target.id==='f'){e.preventDefault();submit(e.target)}});
 addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('on'))return;
   if(e.key==='Escape')return close();
   if(e.key==='Tab'){const f=[...$('#dlg').querySelectorAll('a[href],button,input')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;
