@@ -941,6 +941,7 @@ summary{padding:12px 0;min-height:48px;align-items:center}
 #demo .splash:has(.sp-kb)::before{display:none}
 @media (max-width:1300px){#demo .sp-kb .kb-tag,#demo .sp-kb .kb-bm,#demo .sp-kb .kb-ln{display:none}}
 @media (max-width:640px){#demo .sp-kb .kb{width:185%}#demo .sp-kb .kb-tag,#demo .sp-kb .kb-ln{display:none}#demo .sp-kb .kb-ov{opacity:.6}#demo .sp-kb{--kw:185%;--kr:-58%;--ky:0;--kty:0;--kshade:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.75) 32%,#000 58%)}#demo .sp-kb .kb-bm{display:none}}
+#legal h2[id]{scroll-margin-top:110px}
 </style>
 <style id="fm-demo">
 /* ===== FSC MMA Mind demo (guided flow v2): scoped to #demo, site styles reset inside it ===== */
@@ -2610,7 +2611,7 @@ let prompted=false;
 const route=()=>{
   const lgm=location.hash.match(/^#(terms|privacy)(?:\/(\w+))?$/),lg=!!lgm;
   $('#legal').classList.toggle('on',lg);
-  if(lg){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');const k=lgm[1];$('#lg-terms').hidden=k!=='terms';$('#lg-privacy').hidden=k!=='privacy';$$('.lg-tab').forEach(a=>a.classList.toggle('on',a.dataset.lg===k));const doc=$('#lg-'+k);$('#lg-nav').innerHTML='<b>On this page</b>'+[...doc.querySelectorAll('h2')].map(h=>`<a href="javascript:void 0" data-lgto="${h.id}">${h.textContent}</a>`).join('');$$('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.nav==='fm'));scrollTo(0,0);const at=lgm[2]&&document.getElementById(lgm[2]);if(at)setTimeout(()=>at.scrollIntoView(),60);return}
+  if(lg){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');const k=lgm[1];$('#lg-terms').hidden=k!=='terms';$('#lg-privacy').hidden=k!=='privacy';$$('.lg-tab').forEach(a=>a.classList.toggle('on',a.dataset.lg===k));const doc=$('#lg-'+k);$('#lg-nav').innerHTML='<b>On this page</b>'+[...doc.querySelectorAll('h2')].map(h=>`<a href="javascript:void 0" data-lgto="${h.id}">${h.textContent}</a>`).join('');$$('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.nav==='fm'));scrollTo(0,0);const at=lgm[2]&&document.getElementById(lgm[2]);if(at){/* repeat: on a fresh load the browser resets scroll after the first jump */let moved=false;const mv=()=>{moved=true};addEventListener('wheel',mv,{once:true,passive:true});addEventListener('touchstart',mv,{once:true,passive:true});[60,350,900].forEach(t=>setTimeout(()=>{if(!moved)at.scrollIntoView({behavior:'instant'})},t))}return}
   const fm=location.hash==='#fighter-mind';
   if(/^#demo(\/|$)/.test(location.hash)){$('#home').classList.remove('on');$('#fighter-mind').classList.remove('on');return}
   $('#home').classList.toggle('on',!fm);$('#fighter-mind').classList.toggle('on',fm);
