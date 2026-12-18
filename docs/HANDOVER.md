@@ -52,7 +52,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 
 ### Upload and session
 - The **My 10 moves** grid shows each technique with best score and uploads used (`x/5`).
-- The uploader checks size and length in the browser, and **again on the server**. Limits are still open (D03): build to **60s / 100MB, MP4 or MOV** until confirmed.
+- The uploader checks size and length in the browser, and **again on the server**. Limits are confirmed (D03, FAQ-18): **30s / 100MB, MP4 or MOV only**.
 - Upload goes **directly from the browser to storage** (signed URL), never through the API. Show progress and retry, because arena Wi-Fi will be bad.
 - A failed or interrupted upload **never uses an attempt**. Only one upload can be in progress per technique per user.
 - The **Session screen** shows:
@@ -141,7 +141,7 @@ The live list is on the tracker's **Open decisions** tab. These are the ones tha
 | # | Decision | Owner | Working assumption |
 | --- | --- | --- | --- |
 | D02 | Login method | Jacky | AIR Kit |
-| D03 | Max upload size and length | Roy + Kass + Jacky | 60s / 100MB until confirmed |
+| D03 | Max upload size and length | Roy + Kass + Jacky | Confirmed: 30s / 100MB, MP4 or MOV only (FAQ-18) |
 | D04 | Domain / subdomain | Martin + Fightstar | Own subdomain on fightstarchampionship.com |
 | D05 | Who manages GitHub for the production build | Jacky | Jacky |
 | D06 | AWS account and budget | Martin + Mo | Blocks staging |
@@ -208,7 +208,7 @@ Views are switched by URL hash: `#home`, `#fighter-mind`, `#demo`, `#terms`, `#p
 | `F` | the 10 fighters (sample data; 7 are placeholders) |
 | `M` | the 10 moves |
 | `S.att` | each move's uploads (up to 5, each with its own score, metrics and chat; `del` marks a deleted clip) |
-| `LIM` | `{mb:100, sec:60, tries:5}` |
+| `LIM` | `{mb:100, sec:30, tries:5, season:50}` |
 | `window.FSC` | caps, counters and close date |
 | `openShare()` | the share sheet (Perfect 10 wording on a 10/10) |
 | `V.clip` | the session screen with its 5 slots |

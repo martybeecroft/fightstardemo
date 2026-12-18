@@ -2368,7 +2368,7 @@ footer .f-by img{height:22px;width:auto}
 
         <h2 id="t4">4. Uploading your training clips</h2>
         <ul>
-          <li>Clips must be 60 seconds or shorter and no larger than 100MB, in MP4 or MOV format.</li>
+          <li>Clips must be 30 seconds or shorter and no larger than 100MB, in MP4 or MOV format.</li>
           <li>You can upload up to 5 clips per technique per season, 50 in total. All of your clips are kept in your account for the season so you can rewatch them and ask the FSC MMA Mind about each one. Your best score on each technique counts. You can delete any clip at any time; a deleted clip no longer counts towards your score, and it still uses one of your 5 tries.</li>
           <li>Only upload clips of yourself. Do not upload clips showing other people unless they have agreed to it, and never anyone under 18.</li>
           <li>Clips must not contain nudity, violence against others, hateful content, or anything illegal.</li>
@@ -2787,7 +2787,7 @@ const isDesk=()=>matchMedia('(min-width:900px)').matches;
 /* ---------- season (server rules, mocked) ---------- */
 const SEASON={end:Date.UTC(2027,1,28,23,59,0),cap:10000,taken:3847,links:10000,linksUsed:4212,players:3847};
 const daysLeft=()=>Math.max(0,Math.ceil((SEASON.end-Date.now())/864e5));
-const LIM={tries:5,season:50,mb:100,sec:60};
+const LIM={tries:5,season:50,mb:100,sec:30};
 
 /* ---------- state ---------- */
 const KEY='fscfm-v2';
@@ -3104,7 +3104,7 @@ V.film=(id)=>{
         <li>${I.phone}<div><b>Prop your phone at waist height</b><small>Lean it on a bottle or bag.</small></div></li>
         <li>${I.body}<div><b>Head to feet in the frame</b><small>2–3 metres back.</small></div></li>
         <li>${I.one}<div>${REAL.has(id)?'<b>Just you, turned about 45°</b><small>Lead shoulder towards the lens, so both punches show. Good light, no one else.</small>':'<b>Just you, facing the camera</b><small>Good light, no one else.</small>'}</div></li>
-        <li>${I.time}<div><b>5 to 20 seconds is plenty</b><small>Max 60s · 100MB · MP4 or MOV.</small></div></li>
+        <li>${I.time}<div><b>5 to 20 seconds is plenty</b><small>Max ${LIM.sec}s · ${LIM.mb}MB · MP4 or MOV.</small></div></li>
       </ul>
       <p class="rule"><b>${l} of 5 tries left</b> on this move. Only your best counts. A failed upload never uses a try.</p>
       <div id="ferr" hidden></div>
@@ -3506,11 +3506,11 @@ function onFile(input){
   if(!f) return;
   const okType=/video\/(mp4|quicktime)/.test(f.type)||/\.(mp4|mov)$/i.test(f.name);
   if(!okType) return fileError("That file type won't work",'Please use an MP4 or MOV video.');
-  if(f.size>LIM.mb*1024*1024) return fileError('That clip is too big',`It's ${Math.round(f.size/1048576)}MB. The limit is 100MB. Trim it or film a shorter clip.`);
+  if(f.size>LIM.mb*1024*1024) return fileError('That clip is too big',`It's ${Math.round(f.size/1048576)}MB. The limit is ${LIM.mb}MB. Trim it or film a shorter clip.`);
   const url=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.muted=true;
   let done=false;
   const ok=()=>{if(done)return;done=true;
-    if(isFinite(v.duration)&&v.duration>LIM.sec+0.5){URL.revokeObjectURL(url);return fileError('That clip is too long',`It's ${Math.round(v.duration)} seconds. Trim it to 60 seconds or less.`)}
+    if(isFinite(v.duration)&&v.duration>LIM.sec+0.5){URL.revokeObjectURL(url);return fileError('That clip is too long',`It's ${Math.round(v.duration)} seconds. Trim it to ${LIM.sec} seconds or less.`)}
     startUpload(id,{name:f.name,size:f.size,url})};
   v.onloadedmetadata=ok;v.onerror=ok;setTimeout(ok,2500);v.src=url;
 }
@@ -3777,7 +3777,7 @@ function camRetake(){
 }
 function camUse(){
   const id=CAM.id,blob=CAM.blob,url=CAM.url;if(!blob)return;
-  if(blob.size>LIM.mb*1048576){toast('That clip is over 100MB. Film a shorter one.');return camRetake()}
+  if(blob.size>LIM.mb*1048576){toast(`That clip is over ${LIM.mb}MB. Film a shorter one.`);return camRetake()}
   CAM.url=null;camClose(true);
   const ext=/mp4/.test(blob.type)?'mp4':'webm';
   startUpload(id,{name:`${id}_take_${tries(id).length+1}.${ext}`,size:blob.size,url});
