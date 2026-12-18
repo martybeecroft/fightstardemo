@@ -465,6 +465,35 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 @media(prefers-reduced-motion:reduce){.ak-spin{animation-duration:2.4s}}
 
 .shp-og{margin:0 0 14px;border:1px solid var(--fl);background:#0b0f17;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px -28px rgba(87,233,246,.6)}.shp-og img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}.shp-og span{display:grid;gap:3px;padding:10px 12px 12px;border-top:1px solid var(--fl)}.shp-og b{font:600 16px/1.2 var(--ui);color:var(--ink)}.shp-og small{font:14px/1.3 var(--ui);color:var(--soft)}.shp-og em{font:600 12px/1 var(--ui);font-style:normal;color:var(--cyan)}
+
+/* ===== Photo hero background with scan overlay (replaces the background video) ===== */
+.kbg{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none;z-index:-2;background:#0b0c10}
+.kbg .kb{position:absolute;top:var(--ky,50%);right:var(--kr,-4%);width:max(var(--kw,68%),calc(100cqh*1.3));aspect-ratio:1000/558;transform:translateY(var(--kty,-50%))}
+.kbg .kb img{display:block;width:100%;height:100%;opacity:var(--ko,.9);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
+.kbg .kb-shade{position:absolute;inset:0;background:var(--kshade)}
+.kbg .kb-ov{z-index:1}
+.kb-br{position:absolute;left:33%;top:9%;width:41%;height:66%;--c:#57E9F6;--l:clamp(22px,3.2cqw,46px);
+  background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) 3px,linear-gradient(var(--c),var(--c)) 0 0/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px var(--l);
+  background-repeat:no-repeat;filter:drop-shadow(0 0 6px rgba(87,233,246,.55));overflow:hidden}
+.kb-br::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(87,233,246,.7),transparent);animation:kbscan 4.5s ease-in-out infinite}
+@keyframes kbscan{0%,100%{top:0;opacity:0}12%,88%{opacity:1}50%{top:calc(100% - 2px)}}
+.kb-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#57E9F6;box-shadow:0 0 0 5px rgba(87,233,246,.22),0 0 18px #57E9F6}
+.kb-dot.d1{left:45%;top:32%}.kb-dot.d2{left:56.5%;top:44%}
+.kb-tag{position:absolute;font:700 clamp(12px,1.05cqw,16px)/1 var(--ft);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 6px;background:rgba(14,16,21,.84);border:2px solid #57E9F6;color:#57E9F6;white-space:nowrap}
+.kb-tag.r{border-color:#FF4D5E;color:#FF8A95}
+.kb-tag.t1{left:56%;top:13%}.kb-tag.t2{left:24%;top:50%}
+.kb-bm{position:absolute;left:73%;top:60%;padding:12px 16px 10px;background:rgba(14,16,21,.84);border:1px solid rgba(87,233,246,.45);color:#fff;font-family:var(--ft);line-height:1}
+.kb-bm small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9ced8;margin-bottom:6px}
+.kb-bm b{font-size:clamp(34px,3.4cqw,52px);color:#57E9F6;font-weight:700}.kb-bm b i{font-style:normal;font-size:.45em;color:#c9ced8;margin-left:2px}
+@media (prefers-reduced-motion:reduce){.kb-br::after{animation:none;opacity:0}}
+
+.hero-bg .kbg{--kw:66%;--kr:-9%;--kshade:linear-gradient(90deg,var(--bg) 8%,rgba(20,22,27,.55) 38%,transparent 60%),linear-gradient(0deg,var(--bg) 2%,transparent 30%)}
+.hero-bg::after{display:none}
+@media(min-width:960px){.hero-bg .kb-tag{display:none}}
+@media(max-width:959px){.hero-bg .kbg .kb{width:185%}.hero-bg .kbg .kb-tag{display:none}.hero-bg .kbg .kb-ov{opacity:.6}.hero-bg .kbg{--kw:185%;--kr:-58%;--ky:0;--kty:0;--kshade:linear-gradient(180deg,rgba(20,22,27,.3),rgba(20,22,27,.7) 30%,var(--bg) 55%)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -494,7 +523,7 @@ body.reg .me-on{display:inline-flex!important}body.reg .me-off{display:none!impo
 
 <main>
   <section class="hero" aria-labelledby="h">
-    <div class="hero-bg"><video src="/a/v_mullen.mp4" poster="/a/t_mullen.jpg" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="hero-bg"><div class="kbg" aria-hidden="true"><div class="kb"><img src="/a/kick_bw.jpg" alt="" decoding="async" fetchpriority="high"></div><i class="kb-shade"></i><div class="kb kb-ov"><i class="kb-br"></i><i class="kb-dot d1"></i><i class="kb-dot d2"></i><span class="kb-tag t1">Kick speed 94%</span><span class="kb-tag r t2">Guard · fix this</span></div></div></div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap">
       <div>

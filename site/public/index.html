@@ -905,6 +905,36 @@ summary{padding:12px 0;min-height:48px;align-items:center}
 .phl video{position:absolute;left:0;top:7.11%;width:100%;height:25.76%;object-fit:cover}
 .phl img{position:relative;display:block;width:100%;height:100%}
 .p-phone .phl{position:relative}
+
+/* ===== Photo hero background with scan overlay (replaces the background video) ===== */
+#demo .kbg{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none;z-index:-2;background:#0b0c10}
+#demo .kbg .kb{position:absolute;top:var(--ky,50%);right:var(--kr,-4%);width:max(var(--kw,68%),calc(100cqh*1.3));aspect-ratio:1000/558;transform:translateY(var(--kty,-50%))}
+#demo .kbg .kb img{display:block;width:100%;height:100%;opacity:var(--ko,.9);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
+#demo .kbg .kb-shade{position:absolute;inset:0;background:var(--kshade)}
+#demo .kbg .kb-ov{z-index:1}
+#demo .kb-br{position:absolute;left:33%;top:9%;width:41%;height:66%;--c:#57E9F6;--l:clamp(22px,3.2cqw,46px);
+  background:linear-gradient(var(--c),var(--c)) 0 0/var(--l) 3px,linear-gradient(var(--c),var(--c)) 0 0/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px var(--l),
+  linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px var(--l);
+  background-repeat:no-repeat;filter:drop-shadow(0 0 6px rgba(87,233,246,.55));overflow:hidden}
+#demo .kb-br::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(87,233,246,.7),transparent);animation:kbscan 4.5s ease-in-out infinite}
+@keyframes kbscan{0%,100%{top:0;opacity:0}12%,88%{opacity:1}50%{top:calc(100% - 2px)}}
+#demo .kb-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#57E9F6;box-shadow:0 0 0 5px rgba(87,233,246,.22),0 0 18px #57E9F6}
+#demo .kb-dot.d1{left:45%;top:32%}#demo .kb-dot.d2{left:56.5%;top:44%}
+#demo .kb-tag{position:absolute;font:700 clamp(12px,1.05cqw,16px)/1 var(--ft);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 6px;background:rgba(14,16,21,.84);border:2px solid #57E9F6;color:#57E9F6;white-space:nowrap}
+#demo .kb-tag.r{border-color:#FF4D5E;color:#FF8A95}
+#demo .kb-tag.t1{left:56%;top:13%}#demo .kb-tag.t2{left:24%;top:50%}
+#demo .kb-bm{position:absolute;left:73%;top:60%;padding:12px 16px 10px;background:rgba(14,16,21,.84);border:1px solid rgba(87,233,246,.45);color:#fff;font-family:var(--ft);line-height:1}
+#demo .kb-bm small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9ced8;margin-bottom:6px}
+#demo .kb-bm b{font-size:clamp(34px,3.4cqw,52px);color:#57E9F6;font-weight:700}#demo .kb-bm b i{font-style:normal;font-size:.45em;color:#c9ced8;margin-left:2px}
+@media (prefers-reduced-motion:reduce){#demo .kb-br::after{animation:none;opacity:0}}
+
+#demo .sp-kb .kb-tag.t2{left:47%;top:56%}#demo .sp-kb .kb-bm{left:66%;top:62%}
+#demo .sp-kb{--kw:64%;--kr:-10%;--kshade:linear-gradient(90deg,#000 10%,rgba(0,0,0,.5) 40%,transparent 62%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 26%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
+#demo .splash:has(.sp-kb)::before{display:none}
+@media (max-width:1300px){#demo .sp-kb .kb-tag,#demo .sp-kb .kb-bm{display:none}}
+@media (max-width:640px){#demo .sp-kb .kb{width:185%}#demo .sp-kb .kb-tag{display:none}#demo .sp-kb .kb-ov{opacity:.6}#demo .sp-kb{--kw:185%;--kr:-58%;--ky:0;--kty:0;--kshade:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.75) 32%,#000 58%)}#demo .sp-kb .kb-bm{display:none}}
 </style>
 <style id="fm-demo">
 /* ===== FSC MMA Mind demo (guided flow v2): scoped to #demo, site styles reset inside it ===== */
@@ -3226,9 +3256,9 @@ V.home=()=>{
       <div class="rgrid">${M.map((m,i)=>{const b=best(m.id),n=tries(m.id).length,scoring=UP&&UP.id===m.id&&!UP.done;return `<button data-to="move/${m.id}" class="${b!=null?'got':''} ${scoring?'scoring':''}" aria-label="${esc(m.n)}, ${b==null?'not tried':'best '+f1(b)}">${fimg(m)}<span class="no">${pad2(i+1)}</span>${b!=null?`<span class="sc ${b>=10?'ten':''}">${f1(b)}</span>`:''}<span class="nm">${m.n}<small>${scoring?'Scoring…':n?n+' of 5 tries':'Not tried'}</small></span></button>`}).join('')}</div>
 `;
   }
-  if(!sc) return {after:()=>{const v=$('.sp-bg');if(!v)return;if(LITE()||reduced){v.removeAttribute('autoplay')}else{v.src=v.dataset.src;v.play().catch(()=>{})}},html:`
+  if(!sc) return {html:`
     <section class="splash">
-      <video class="sp-bg" data-src="${CLIP('karson')}" poster="${THUMB(M.find(m=>m.id==='round'))}" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="kbg sp-kb" aria-hidden="true"><div class="kb"><img src="a/kick_bw.jpg" alt="" decoding="async" fetchpriority="high"></div><i class="kb-shade"></i><div class="kb kb-ov"><i class="kb-br"></i><i class="kb-dot d1"></i><i class="kb-dot d2"></i><span class="kb-tag t1">Kick speed 94%</span><span class="kb-tag r t2">Guard · fix this</span><span class="kb-bm"><small>Benchmark</small><b>9.9<i>/10</i></b></span></div></div>
       <div class="wrap sp-in">
         <p class="sp-eye">FSC MMA Mind · Season one</p>
         <h1 class="sp-h"><span>Welcome,</span><span class="c">${esc(name)}</span></h1>
