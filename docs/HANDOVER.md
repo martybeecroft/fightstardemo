@@ -32,7 +32,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | Uploads | **5 per technique, 50 per user** in total |
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
 | Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
-| Sign-up cap | **No cap** (changed 18 Dec 2026 with Plan B; the earlier 10,000 + waitlist from Martin is dropped). No waitlist. At 50 uploads each, every 10,000 players is up to **500,000 clips**, so storage and scoring must scale with sign-ups |
+| Sign-up cap | **10,000** sign-ups, then waitlist (confirmed by Martin, Dec 2026). Pre-registration (Plan B, `/register`) has **no cap** and doesn't hold a place. At 50 uploads each, plan storage and scoring for up to **500,000 clips** |
 | Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads and scores after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
 | Prize | Two backstage passes (winner + guest) to Fightstar's next O2 event in 2027: meet the fighters before the show, backstage during it. Travel not included |
 | Winner | **Top of the overall leaderboard** at close. A tie at the top is settled by a random draw between those tied. **No entries or tickets** |
@@ -121,14 +121,14 @@ DELETE /account                      removes clips, scores and chats
 
 ### Data model (sketch)
 ```
-user          id, login_id, first_name, email, gym, skill_level, status (active|banned),
+user          id, login_id, first_name, email, gym, skill_level, status (active|waitlist|banned),
               is_18_plus, terms_version, marketing_opt_in, created_at
 technique     id, display_order, name, fighter_name, benchmark_score, benchmark_video_url
 attempt       id, user_id, technique_id, attempt_number (1-5), s3_key, duration, size,
               status, total_score, sub_scores (json), key_moments (json), created_at
 best_score    user_id, technique_id, best_attempt_id, best_score
 chat_message  id, user_id, attempt_id | technique_id, role, content, created_at
-season        ends_at_utc
+season        signup_cap, signups_used, ends_at_utc
 season_result leaderboard snapshot at close, tie-break draw record, winner contact status
 ```
 
@@ -223,7 +223,7 @@ If uploads can't open on the launch date, `site/public/register/index.html` is a
 - **After sign-up:** the sheet turns into "You're in" with share buttons and Done. Returning visitors see "✓ You're in" and a Bring your mates button in the hero and final section.
 - **Link previews:** og:/twitter: tags on both pages point at `a/share_og_prereg.jpg` / `a/share_og.jpg` with `?v=2` (bump it when a card is redrawn so WhatsApp, Facebook and X refetch). Instagram has no web share link: phones get the story image through the share menu.
 - **Sign-up:** one sheet with an email field and a required "I'm 18 or over" tick, then "You're in" and share buttons. No account, no AIR Kit, no first name, no Terms tick (Terms are accepted at the real sign-up on launch day).
-- **No limit:** there's no cap on pre-registration and no place number, counter or waitlist on the page. People sign up properly once season one goes live.
+- **No limit on pre-registering:** no place number, counter or waitlist on the page. Season one itself is still capped at 10,000 accounts; the pre-register page doesn't mention the cap. People sign up properly once season one goes live.
 - **Backend:** `site/netlify/functions/prereg.mts` saves `{ email, age, at }` to Netlify Blobs (one record per email). Export: `/api/prereg?export=csv` with the `PREREG_EXPORT_KEY` password (set it in Netlify). Earlier sign-ups from the saved-place flow are in the same store and export with the rest.
 - **Still to do:** send the one launch email from the export (with an unsubscribe link), and delete the list afterwards. Set the opening date in `OPENS` at the top of the page script, or leave it empty for "Pre-registration now open".
 - **Privacy:** section 12 of the draft Privacy notice covers pre-registration (linked from the sign-up as `/#privacy/p12`).

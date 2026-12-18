@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fightstar × FSC MMA Mind – Editable mockup</title>
-<meta name="description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to play, 18+, UK.">
+<meta name="description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to join, 10,000 places.">
 <meta name="theme-color" content="#0A0C12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FSC MMA Mind">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="FSC MMA Mind: train against Fightstar's best">
-<meta property="og:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to play, 18+, UK.">
+<meta property="og:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to join, 10,000 places.">
 <meta property="og:url" content="https://fsc-fighter-mind.netlify.app/">
-<meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg?v=3">
+<meta property="og:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FSC MMA Mind: train against Fightstar's best">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FSC MMA Mind: train against Fightstar's best">
-<meta name="twitter:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to play, 18+, UK.">
-<meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg?v=3">
+<meta name="twitter:description" content="Film your moves on your phone. Get scored out of 10 by an AI built from 7 Fightstar fighters. Free to join, 10,000 places.">
+<meta name="twitter:image" content="https://fsc-fighter-mind.netlify.app/a/share_og.jpg?v=4">
 <meta name="twitter:image:alt" content="FSC MMA Mind: train against Fightstar's best">
 <script src="a/share.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2586,7 +2586,7 @@ footer .f-by img{height:22px;width:auto}
       <h2 class="h h2" id="fq-h">Good to <span class="blue">know</span></h2>
       <div class="faq">
         <details><summary>Is it free?<i aria-hidden="true"></i></summary><div class="a"><div><p>Yes. Season one is free to play.</p></div></div></details>
-        <details><summary>Who can join?<i aria-hidden="true"></i></summary><div class="a"><div><p>Anyone 18 or over who lives in the UK. There's no limit on players, so bring your whole gym.</p></div></div></details>
+        <details><summary>Who can join?<i aria-hidden="true"></i></summary><div class="a"><div><p>Anyone 18 or over who lives in the UK. Season one has 10,000 places. Once they're gone, new sign-ups join a waitlist.</p></div></div></details>
         <details><summary>What do I need?<i aria-hidden="true"></i></summary><div class="a"><div><p>A phone and enough space to throw the move with your whole body in shot. 5 to 20 seconds of video is plenty (30 seconds max, MP4 or MOV, up to 100MB), and any level is welcome.</p></div></div></details>
         <details><summary>How many tries do I get?<i aria-hidden="true"></i></summary><div class="a"><div><p>5 tries on each of the 10 moves, 50 in the season. Only your best score on each move counts, and a failed upload never uses a try.</p></div></div></details>
         <details><summary>Who sees my clips?<i aria-hidden="true"></i></summary><div class="a"><div><p>Only you. Your clips are used to score your moves and are never shown to other players. Other players only see your display name and scores on the leaderboard.</p></div></div></details>
@@ -2651,8 +2651,10 @@ footer .f-by img{height:22px;width:auto}
       <button data-dr="homeNew">7 · Home (new)</button>
       <button data-dr="homeRet">7 · Home (returning)</button>
       <button data-dr="ranks">8 · Table</button>
+      <button data-dr="waitlist">Waitlist</button>
     </div>
     <p class="dr-h">States</p>
+    <label class="dr-c"><input type="checkbox" data-flag="waitlist"> Sign-ups full (10,000 reached)</label>
     <label class="dr-c"><input type="checkbox" data-flag="closed"> Season closed (after 28 Feb)</label>
     <label class="dr-c"><input type="checkbox" data-flag="unscorable"> Next clip can't be scored</label>
     <label class="dr-c"><input type="checkbox" data-flag="drop"> Drop connection on next upload</label>
@@ -2686,7 +2688,7 @@ footer .f-by img{height:22px;width:auto}
           <li>You must be 18 or over.</li>
           <li>Season one is open to residents of the United Kingdom (other territories to be confirmed).</li>
           <li>One account per person. Accounts are personal and cannot be transferred.</li>
-          <li>There's no limit on the number of players in season one.</li>
+          <li>Season one is capped at 10,000 accounts. Once the cap is reached, new sign-ups join a waitlist for a future season.</li>
         </ul>
 
         <h2 id="t3">3. Season one</h2>
@@ -2889,11 +2891,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG={k:'a/fd_kenu.jpg',i:'a/fd_ihor.jpg',mo:'a/fd_modestas.jpg',mu:'a/fd_mullen.jpg',lh:'a/fd_harrison.jpg',ka:'a/fd_karson.jpg',ja:'a/fd_jamie.jpg',na:'a/fd_nathan.jpg',sa:'a/fd_sabir.jpg',bb:'a/fd_broster.jpg',pt:'a/roundel_pt.png',nu:'a/roundel_nu.png',mk:'a/roundel_mk.png',
  s1:'a/app_film.jpg',s2:'a/app_fix.jpg',s3:'a/app_total.jpg',s4:'a/app_table.jpg'};
-const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),
+const FSC=window.FSC={end:new Date('2027-02-28T23:59:59Z'),cap:10000,taken:3847,icap:10000,isent:4212,
  days(){return Math.max(0,Math.ceil((this.end-new Date())/864e5))},
- paint(){const d=this.days();
-  document.querySelectorAll('[data-cap="signup"]').forEach(el=>{el.innerHTML=`<div class="capbar"><div class="ct"><span><b>Free to play</b> · 18+ · UK · no limit on players</span><span class="hot">${d} days left</span></div><div class="ce">Season one ends <b>11:59pm, 28 Feb 2027</b> · 10 moves · 5 tries each</div></div>`});
-  document.querySelectorAll('[data-cap="invites"]').forEach(el=>{el.innerHTML=`<span>Send it to as many mates as you like. They join free (18+, UK).</span>`});
+ paint(){const n=x=>x.toLocaleString('en-GB'),left=this.cap-this.taken,il=this.icap-this.isent,d=this.days(),pct=Math.min(100,this.taken/this.cap*100);
+  document.querySelectorAll('[data-cap="signup"]').forEach(el=>{el.innerHTML=left>0?`<div class="capbar"><div class="ct"><span><b>${n(this.taken)} / ${n(this.cap)}</b> season one places taken</span><span class="hot">Only ${n(left)} left</span></div><div class="cb"><i style="width:${pct}%"></i></div><div class="ce">Capped at ${n(this.cap)} fighters · season one ends <b>11:59pm, 28 Feb 2027</b> · ${d} days left</div></div>`:`<div class="capbar"><div class="ct"><span><b>Season one is full</b></span><span class="hot">Waitlist open</span></div><div class="ce">All ${n(this.cap)} places are taken. Join the waitlist for season two.</div></div>`});
+  document.querySelectorAll('[data-cap="invites"]').forEach(el=>{el.innerHTML=il>0?`<span class="hot">${n(il)} left</span><span><b>${n(this.isent)} of ${n(this.icap)}</b> season one mate invites sent. When they're gone, they're gone.</span>`:`<span class="hot">Sold out</span><span>All ${n(this.icap)} season one mate invites have been sent.</span>`});
   document.querySelectorAll('[data-cap="ends"]').forEach(el=>{el.innerHTML=`<span class="hot">${d} days left</span><span>Season one ends <b>11:59pm, 28 February 2027</b>. 5 tries per move. Only your best score on each move counts.</span>`})}};
 let store={};try{store=JSON.parse(localStorage.getItem('fscfm')||'{}')}catch(e){}
 const S={user:store.user||null,opp:store.opp||'',chal:[],mate:0,move:4,mind:'all',per:'w',more:new Set()};
@@ -2958,13 +2960,14 @@ segs('#lb-mind','mind','m');
 const MY=[8.9,8.2,8.4,8.7,10.0,9.1];
 /* challenge a mate: one share link per move. No accept/decline, no expiry, no win state. */
 const shareChallenge=window.shareChallenge=(moveName,score,onShared)=>{
+ if(FSC.isent>=FSC.icap){toast('All 10,000 season one challenge links have gone.');return}
  const code=Math.random().toString(36).slice(2,8).toUpperCase(),url=`fsc-fighter-mind.netlify.app/c/${code}`;
  const txt=`Beat my ${(+score).toFixed(1)} ${moveName.toLowerCase()} on the FSC MMA Mind`;
  const sh=document.getElementById('share');sh.querySelector('#sh-txt').textContent=txt;sh.querySelector('#sh-url').textContent=url;
  const full=encodeURIComponent(txt+': https://'+url);
  sh.querySelector('#sh-wa').href='https://wa.me/?text='+full;sh.querySelector('#sh-sms').href='sms:?&body='+full;
  sh.querySelector('#sh-mail').href='mailto:?subject='+encodeURIComponent(txt)+'&body='+full;
- let done=false;const fin=how=>{if(done)return;done=true;sh.classList.remove('on');toast(`${how}. Your mate joins when they open it (demo).`);onShared&&onShared(code)};
+ let done=false;const fin=how=>{if(done)return;done=true;FSC.isent++;FSC.paint();sh.classList.remove('on');toast(`${how}. Your mate joins when they open it (demo).`);onShared&&onShared(code)};
  sh.querySelector('#sh-copy').onclick=()=>{try{navigator.clipboard.writeText('https://'+url).catch(()=>{})}catch(e){}fin('Link copied')};
  ['#sh-wa','#sh-sms','#sh-mail'].forEach(k=>sh.querySelector(k).onclick=()=>setTimeout(()=>fin('Link shared'),50));
  sh.classList.add('on')};
@@ -3043,7 +3046,7 @@ $('#m-tab').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if
 $('#m-x').addEventListener('click',closeM);$('#m-later').addEventListener('click',closeM);
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeM()});
-const signIn=(name,isNew)=>{S.user={name};save();closeM();paintUser();drawC();drawX();toast('Signed in as '+name)};
+const signIn=(name,isNew)=>{if(isNew){if(FSC.taken>=FSC.cap){toast('Season one is full. You are on the waitlist.');return}FSC.taken++;FSC.paint()}S.user={name};save();closeM();paintUser();drawC();drawX();toast('Signed in as '+name)};
 $$('[data-quick]').forEach(b=>b.addEventListener('click',()=>signIn('Fighter')));
 $('#m-f').addEventListener('submit',e=>{e.preventDefault();const em=$('#m-e').value.trim(),err=$('#m-err');
   if(mode==='up'&&!$('#m-n').value.trim()){err.textContent='Add your first name.';$('#m-n').focus();return}
@@ -3112,14 +3115,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesk=()=>matchMedia('(min-width:900px)').matches;
 
 /* ---------- season (server rules, mocked) ---------- */
-const SEASON={end:Date.UTC(2027,1,28,23,59,0),players:3847};
+const SEASON={end:Date.UTC(2027,1,28,23,59,0),cap:10000,taken:3847,links:10000,linksUsed:4212,players:3847};
 const daysLeft=()=>Math.max(0,Math.ceil((SEASON.end-Date.now())/864e5));
 const LIM={tries:5,season:50,mb:100,sec:30};
 
 /* ---------- state ---------- */
 const KEY='fscfm-v2';
 const blank=()=>({seen:true,user:null,wait:null,att:{},ch:[],chat:{},prof:null,profDone:false,asks:0,lastRank:null,linksUsed:0,
-  flags:{closed:false,unscorable:false,drop:false}});
+  flags:{waitlist:false,closed:false,unscorable:false,drop:false}});
 // No saved progress: every page load starts as a brand-new fan. Clear anything an older build stored.
 try{localStorage.removeItem(KEY)}catch(e){}
 let S=blank();S.seen=false;
@@ -3142,6 +3145,8 @@ const bestIx=id=>{const t=tries(id);let b=-1,bi=-1;t.forEach((a,i)=>{if(!a.del&&
 const total=()=>Math.round(M.reduce((a,m)=>a+(best(m.id)||0),0)*10)/10;
 const scoredN=()=>M.filter(m=>best(m.id)!=null).length;
 const nextUntried=()=>M.find(m=>!tries(m.id).length);
+
+const linksLeft=()=>SEASON.links-SEASON.linksUsed-S.linksUsed;
 
 /* rank model: ~3,847 players on the season table */
 const N=SEASON.players;
@@ -3203,7 +3208,9 @@ const I={
 
 /* ---------- small renderers ---------- */
 function capHTML(){
-  return `<div class="capbar"><div class="ct"><span><b>Free to play</b> · 18+ · UK</span><span class="hot">${daysLeft()} days left</span></div></div>`;
+  if(S.flags.waitlist) return `<div class="capbar"><div class="ct"><span><b>Season one is full</b></span><span class="hot">Waitlist open</span></div><div class="bar"><i style="width:100%"></i></div></div>`;
+  const l=SEASON.cap-SEASON.taken;
+  return `<div class="capbar"><div class="ct"><span><b>${n0(l)} places left</b> of ${n0(SEASON.cap)}</span><span class="hot">${daysLeft()} days left</span></div><div class="bar"><i style="width:${SEASON.taken/SEASON.cap*100}%"></i></div></div>`;
 }
 function dots(id){const u=tries(id).length;return `<span class="dots" aria-label="${u} of 5 tries used">${[0,1,2,3,4].map(i=>`<i class="${i<u?'u':''}"></i>`).join('')}</span>`}
 function slotsHTML(id,sel){
@@ -3570,7 +3577,7 @@ V.home=()=>{
         <button class="btn pri sp-go" data-to="moves">${closed()?'See the moves':'Next: choose your move'} <span aria-hidden="true">›</span></button>
         <p class="sp-hint">or press Enter</p>
       </div>
-      <div class="wrap sp-foot"><span>Free to play · 18+ · UK · no limit on players</span>${closed()?'<span class="days">Season closed</span>':`<span class="days">${daysLeft()} days left</span>`}</div>
+      <div class="wrap sp-foot"><span>Free to play · 18+ · UK · ${n0(SEASON.cap-SEASON.taken)} of ${n0(SEASON.cap)} places left</span>${closed()?'<span class="days">Season closed</span>':`<span class="days">${daysLeft()} days left</span>`}</div>
     </section>`};
   return {after:()=>{if(rk){S.lastRank=rk;save()}},html:`
     ${closed()?`<div class="banner"><div class="wrap"><b>Season one has closed</b>Uploads closed at 11:59pm on 28 Feb 2027. The table is final.</div></div>`:''}
@@ -3639,7 +3646,7 @@ function challengeList(list){
     const inner=`<span class="ai">${c.who?esc(c.who[0]):'?'}</span><span><b>${c.who?esc(c.who):'Your challenge link'}</b><small>${line}</small></span>${st}`;
     return `<li>${inner}</li>`}).join('')}</ul>`;
 }
-const capLinks=()=>'';
+const capLinks=()=>`<div class="capbar"><div class="ct"><span><b>${n0(linksLeft())}</b> of ${n0(SEASON.links)} challenge links left this season</span>${linksLeft()<1000?'<span class="hot">Going fast</span>':''}</div><div class="bar"><i style="width:${(1-linksLeft()/SEASON.links)*100}%"></i></div></div>`;
 V.mates=()=>{
   const sc=M.filter(m=>best(m.id)!=null);
   return {html:`<div class="wrap page"><div class="narrow">
@@ -3647,7 +3654,7 @@ V.mates=()=>{
     <p class="lead sm">Send a mate a link. See who's ahead.</p>
     ${capLinks()}
     ${!sc.length?`<div class="card" style="margin-top:18px"><h3 class="h h4">Score a move first</h3><p class="muted sm" style="margin:4px 0 12px">You can only challenge a mate on a move you've scored.</p><button class="btn pri" data-to="moves">Pick a move</button></div>`
-      :`<button class="btn pri full-m" style="margin-top:18px" data-act="pickChallenge" ${closed()?'disabled':''}>Challenge a mate</button>`}
+      :`<button class="btn pri full-m" style="margin-top:18px" data-act="pickChallenge" ${closed()||linksLeft()<=0?'disabled':''}>Challenge a mate</button>`}
     ${S.ch.length?`<h3 class="sub">Your challenges</h3>${challengeList(S.ch)}`:sc.length?(()=>{const top=sc.slice().sort((x,y)=>best(y.id)-best(x.id))[0];return `<div class="hc-top"><span><small>Your strongest move to send</small><b>${top.n}</b></span><em>${f1(best(top.id))}</em></div>
       <h3 class="sub">How challenges work</h3>
       <ol class="hc"><li><b>1</b><span><strong>Pick a move you've scored</strong>Your best score on it is the one to beat.</span></li>
@@ -3677,6 +3684,7 @@ V.c=(code)=>{
   const m=mv(c.mv),fn=c.who.split(' ')[0],lc=m.n.toLowerCase(),mine=S.user?best(m.id):null,took=S.ch.some(x=>x.code===code);
   let cta;
   if(closed()) cta=`<div class="done-st"><b>Season one has ended</b><span>Challenges are closed. See who topped the table.</span></div><button class="btn ghost full" data-to="ranks">See the final table</button>`;
+  else if(!S.user&&S.flags.waitlist) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Join the waitlist</button><p class="muted sm center">All 10,000 places are taken. We'll email you if one opens.</p>`;
   else if(!S.user) cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">Take the challenge</button><p class="muted sm center">Free · 18+ · UK · <button class="lnk" data-act="acceptInv" data-code="${code}" data-login="1">I have an account</button></p>`;
   else cta=`<button class="btn pri full" data-act="acceptInv" data-code="${code}">${mine!=null&&mine>c.s?(took?'See your challenges':'Add to your challenges'):mine!=null?`Beat ${esc(fn)}'s ${f1(c.s)}`:`Film your ${lc}`}</button>`;
   const steps=[!S.user&&['Sign up free','With AIR Kit. 18+, UK. Takes a minute.'],['Film your '+lc,'On your phone. 5 tries, only your best counts.'],["See who's ahead",`You and ${esc(fn)} both see your best scores on this move.`]].filter(Boolean);
@@ -3694,11 +3702,18 @@ V.c=(code)=>{
       <p class="inv-pro">Scored out of 10 by the FSC MMA Mind against ${esc(m.fn)}, who sets the benchmark at <b>${f1(m.bm)}</b>.</p>
       <div class="btns inv-cta">${cta}</div>
       <ol class="inv-steps">${steps.map((x,k)=>`<li><b>${k+1}</b><span><strong>${x[0]}</strong>${x[1]}</span></li>`).join('')}</ol>
-      ${closed()?'':`<div class="inv-prize"><small>Season one prize</small><b>Backstage at The O2</b><span>Top of the table at 11:59pm, 28 Feb 2027 wins. ${daysLeft()} days left.</span></div>`}
+      ${closed()?'':`<div class="inv-prize"><small>Season one prize</small><b>Backstage at The O2</b><span>Top of the table at 11:59pm, 28 Feb 2027 wins. ${daysLeft()} days left${S.user?'':` · ${n0(SEASON.cap-SEASON.taken)} places left`}.</span></div>`}
       <p class="muted sm" style="margin-top:14px">${esc(fn)} only sees your best score on the ${lc}. Never your clips.</p>
     </div></div></div>`};
 };
 
+
+V.waitlist=()=>({html:`<div class="wrap page"><div class="narrow">
+  <p class="eye c">Season one is full</p><h1 class="h h2">You're on the waitlist</h1>
+  <div class="card" style="margin-top:18px"><p class="eye">Your place</p><b class="h h1">#${S.wait?S.wait.pos:312}</b><p class="muted sm" style="margin-top:8px">All 10,000 season one places are taken. If a place opens up, we'll email you straight away.</p></div>
+  <p class="lead sm">You can still watch the 10 moves.</p>
+  <button class="btn pri full-m" data-to="moves">Watch the 10 moves</button>
+</div></div>`});
 
 /* ---------- render + router ---------- */
 let curRoute='';
@@ -3725,8 +3740,7 @@ function render(){
   if(!S.seen){S.seen=true;ensureUser();save()}   // first visit: a brand-new signed-in fan, so the guided first run shows
   let {r,a,b}=parse();
   if(window.__dmOpen){const o=window.__dmOpen;window.__dmOpen=null;if(o.move&&mv(o.move)){r='move';a=o.move;history.replaceState(null,'','#demo/move/'+a)}}
-  if(r==='waitlist'){r=S.user?'home':'moves';history.replaceState(null,'','#demo/'+r)}
-  if(!r) r=S.user?'home':'moves';
+  if(!r) r=S.user?'home':(S.wait?'waitlist':'moves');
   if(r==='mates'||r==='c'){r=S.user?'home':'moves';history.replaceState(null,'','#demo/'+r)}
   if(['home','mates','film','clip'].includes(r)&&!S.user){
     if(r==='film'){NEXT='film/'+a;r='move';setTimeout(()=>openSignup(),50)}
@@ -3779,12 +3793,14 @@ function confetti(gold){
 
 /* sign-up: asked at the moment it's needed (first try), not up front */
 function openSignup(login){
+  const full=S.flags.waitlist;
   openSheet(`<div id="su">${MIND}
     <h2 class="h h2" style="margin-top:10px">${login?'Welcome back':'Sign up to get your score'}</h2>
     <ul class="gets"><li>Your score out of 10 on every move</li><li>Coaching from the FSC MMA Mind</li><li>A place on the table, and a shot at backstage at The O2</li></ul>
     ${login?'':capHTML()}
     <div class="btns" style="margin-top:20px"><button class="btn pri full" data-act="airkit">Continue with AIR Kit</button>
-    ${login?'':`<p class="muted sm center">Free · 18+ · UK · <button class="lnk" data-act="airkit" data-login="1">I have an account</button></p>`}</div></div>`);
+    ${login?'':`<p class="muted sm center">Free · 18+ · UK · <button class="lnk" data-act="airkit" data-login="1">I have an account</button></p>`}</div>
+    ${full&&!login?`<p class="muted sm center" style="margin-top:6px">Places are full, so you'll join the waitlist.</p>`:''}</div>`);
 }
 function airkit(login){
   $('#su').innerHTML=`<div class="air"><span class="spin"></span>Connecting to AIR Kit…</div>`;
@@ -3799,7 +3815,7 @@ function airkit(login){
         <label class="cb"><input type="checkbox" name="mkt"><span>Email me reminders during the season<small>Optional. Mid-season and closing reminders only.</small></span></label>
       </div>
       <div id="suErr" class="err" hidden></div>
-      <button class="btn pri full" type="submit" style="margin-top:18px">Start training</button>
+      <button class="btn pri full" type="submit" style="margin-top:18px">${S.flags.waitlist?'Join the waitlist':'Start training'}</button>
     </form>`;
     $('#su input[name=fn]').focus();
   },900);
@@ -3808,6 +3824,7 @@ function submitSignup(f){
   const fn=f.fn.value.trim(),err=$('#suErr');
   const miss=[!fn&&'your first name',!f.age.checked&&"that you're 18 or over",!f.terms.checked&&'that you accept the Terms'].filter(Boolean);
   if(miss.length){err.hidden=false;err.innerHTML=`<b>One more thing</b>Please add ${miss.join(', and ')}.`;return}
+  if(S.flags.waitlist){S.wait={name:fn,pos:312};save();closeSheet();NEXT=null;PENDINV=null;go('waitlist');return}
   S.user={name:fn,mkt:f.mkt.checked,terms:'draft-2026-12',at:Date.now()};S.wait=null;save();
   if(PENDINV){const c=INV[PENDINV];addInv(PENDINV);PENDINV=null;if(c){closeSheet();toast(`You're in, ${esc(fn)}. Now beat ${c.who.split(' ')[0]}'s ${f1(c.s)}.`);NEXT=null;go('move/'+c.mv);return}}
   closeSheet();toast(`You're in, ${esc(fn)}. Let's get your first score.`);
@@ -4224,7 +4241,7 @@ function finish(){
   go(`clip/${id}/${n}`);
 }
 
-/* challenge link: share sheet only, no limit */
+/* challenge link: 1 of 10,000 per new link; share sheet only */
 function openShare(id){
   const m=id?mv(id):null,b=m?best(id):null,p10=b!=null&&b>=10;
   const msg=m&&b!=null?(p10?`I just scored a perfect 10 on the ${m.n.toLowerCase()} on the FSC MMA Mind. Think you can match it?`:`I just scored ${f1(b)} on the ${m.n.toLowerCase()} on the FSC MMA Mind. Think you can beat it?`)
@@ -4391,6 +4408,7 @@ function review(k){
     case 'ranks':go('ranks');break;
     case 'mates':if(!S.user)returning();go('mates');break;
     case 'invite':{const f=S.flags;S=blank();S.flags=f;save();go('c/SAM87');break}
+    case 'waitlist':S.user=null;S.wait={name:'Sam',pos:312};save();go('waitlist');break;
     case 'mateOpens':{const c=S.ch.find(x=>!x.who);if(!c){toast('No unopened links. Send a challenge first.');return}
       c.who=NAMES[Math.floor(Math.random()*NAMES.length)];c.them=Math.round((best(c.mv)+(Math.random()-.35)*1.4)*10)/10;c.them=Math.min(10,Math.max(5,c.them));save();
       toast(`${c.who} opened your link and has scored ${f1(c.them)}.`,'See it','mates');render();break}
