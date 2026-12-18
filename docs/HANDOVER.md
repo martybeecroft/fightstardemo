@@ -32,7 +32,7 @@ The **tracker is the source of truth** for tasks, owners, status and open decisi
 | Uploads | **5 per technique, 50 per user** in total |
 | Clips kept | **All 5 clips per technique are kept.** Users can rewatch any upload, see its score and ask the Mind about it. Each clip keeps its own chat |
 | Best score | A user's best score per technique never goes down. Overall score = sum of the 10 best scores (out of 100) |
-| Sign-up cap | **10,000** sign-ups, then waitlist (confirmed by Martin, Dec 2026). At 50 uploads each, plan storage and scoring for up to **500,000 clips** |
+| Sign-up cap | **No cap** (changed 18 Dec 2026 with Plan B; the earlier 10,000 + waitlist from Martin is dropped). No waitlist. At 50 uploads each, every 10,000 players is up to **500,000 clips**, so storage and scoring must scale with sign-ups |
 | Close | **11:59pm UK time (GMT), Sun 28 Feb 2027.** Server refuses new uploads and scores after that, and the leaderboard freezes. Use server time in Europe/London, never the phone clock |
 | Prize | Two backstage passes (winner + guest) to Fightstar's next O2 event in 2027: meet the fighters before the show, backstage during it. Travel not included |
 | Winner | **Top of the overall leaderboard** at close. A tie at the top is settled by a random draw between those tied. **No entries or tickets** |
@@ -121,14 +121,14 @@ DELETE /account                      removes clips, scores and chats
 
 ### Data model (sketch)
 ```
-user          id, login_id, first_name, email, gym, skill_level, status (active|waitlist|banned),
+user          id, login_id, first_name, email, gym, skill_level, status (active|banned),
               is_18_plus, terms_version, marketing_opt_in, created_at
 technique     id, display_order, name, fighter_name, benchmark_score, benchmark_video_url
 attempt       id, user_id, technique_id, attempt_number (1-5), s3_key, duration, size,
               status, total_score, sub_scores (json), key_moments (json), created_at
 best_score    user_id, technique_id, best_attempt_id, best_score
 chat_message  id, user_id, attempt_id | technique_id, role, content, created_at
-season        signup_cap, signups_used, ends_at_utc
+season        ends_at_utc
 season_result leaderboard snapshot at close, tie-break draw record, winner contact status
 ```
 
